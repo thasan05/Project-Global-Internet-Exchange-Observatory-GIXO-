@@ -1,0 +1,2001 @@
+{
+  "auditedAt": "2026-12-01T20:04:35.777Z",
+  "ixpdb": {
+    "providerListStatus": 200,
+    "providerCount": 1144,
+    "withIxfExport": 403,
+    "withTrafficUrl": 65,
+    "trafficListCount": 68,
+    "providerKeys": [
+      "id",
+      "pdb_id",
+      "name",
+      "city",
+      "country",
+      "organization_id",
+      "apis",
+      "participant_count",
+      "location_count",
+      "updated",
+      "manrs",
+      "website",
+      "looking_glass"
+    ],
+    "detailStatus": 200,
+    "detailKeys": [
+      "id",
+      "pdb_id",
+      "name",
+      "city",
+      "country",
+      "organization_id",
+      "apis",
+      "participant_count",
+      "location_count",
+      "updated",
+      "manrs",
+      "website",
+      "looking_glass"
+    ],
+    "participantsSampleStatus": 200,
+    "participantsSampleKeys": [
+      "asn",
+      "name",
+      "ipv6",
+      "ip_addresses"
+    ],
+    "allParticipantsStatus": 200,
+    "allParticipantsCount": 23435,
+    "docsStatus": 200
+  },
+  "peeringdb": {
+    "ixStatus": 200,
+    "ixCount": 1336,
+    "withUrlStats": 779,
+    "withIxfUrl": 0,
+    "ixKeys": [
+      "id",
+      "org_id",
+      "name",
+      "aka",
+      "name_long",
+      "city",
+      "country",
+      "region_continent",
+      "media",
+      "notes",
+      "proto_unicast",
+      "proto_multicast",
+      "proto_ipv6",
+      "website",
+      "social_media",
+      "url_stats",
+      "tech_email",
+      "tech_phone",
+      "policy_email",
+      "policy_phone",
+      "sales_phone",
+      "sales_email",
+      "net_count",
+      "fac_count",
+      "ixf_net_count",
+      "ixf_last_import",
+      "ixf_import_request",
+      "ixf_import_request_status",
+      "service_level",
+      "terms",
+      "status_dashboard",
+      "logo",
+      "created",
+      "updated",
+      "status"
+    ],
+    "endpoints": {
+      "ixlan": {
+        "status": 200,
+        "ms": 704,
+        "keys": [
+          "id",
+          "ix_id",
+          "name",
+          "descr",
+          "mtu",
+          "dot1q_support",
+          "rs_asn",
+          "arp_sponge",
+          "ixf_ixp_member_list_url_visible",
+          "ixf_ixp_import_enabled",
+          "created",
+          "updated",
+          "status"
+        ]
+      },
+      "netixlan": {
+        "status": 200,
+        "ms": 260,
+        "keys": [
+          "id",
+          "net_id",
+          "ix_id",
+          "name",
+          "ixlan_id",
+          "notes",
+          "speed",
+          "asn",
+          "ipaddr4",
+          "ipaddr6",
+          "is_rs_peer",
+          "bfd_support",
+          "operational",
+          "net_side_id",
+          "ix_side_id",
+          "meta",
+          "created",
+          "updated",
+          "status"
+        ]
+      },
+      "net": {
+        "status": 200,
+        "ms": 714,
+        "keys": [
+          "id",
+          "org_id",
+          "name",
+          "aka",
+          "name_long",
+          "website",
+          "social_media",
+          "asn",
+          "looking_glass",
+          "route_server",
+          "irr_as_set",
+          "info_type",
+          "info_types",
+          "info_prefixes4",
+          "info_prefixes6",
+          "info_traffic",
+          "info_ratio",
+          "info_scope",
+          "info_unicast",
+          "info_multicast",
+          "info_ipv6",
+          "info_never_via_route_servers",
+          "ix_count",
+          "fac_count",
+          "notes",
+          "netixlan_updated",
+          "netfac_updated",
+          "poc_updated",
+          "policy_url",
+          "policy_general",
+          "policy_locations",
+          "policy_ratio",
+          "policy_contracts",
+          "allow_ixp_update",
+          "ixp_update_exclude",
+          "status_dashboard",
+          "rir_status",
+          "rir_status_updated",
+          "logo",
+          "meta",
+          "created",
+          "updated",
+          "status"
+        ]
+      },
+      "ixfac": {
+        "status": 200,
+        "ms": 710,
+        "keys": [
+          "id",
+          "name",
+          "city",
+          "country",
+          "ix_id",
+          "fac_id",
+          "created",
+          "updated",
+          "status"
+        ]
+      },
+      "fac": {
+        "status": 200,
+        "ms": 695,
+        "keys": [
+          "id",
+          "org_id",
+          "org_name",
+          "campus_id",
+          "name",
+          "aka",
+          "name_long",
+          "website",
+          "social_media",
+          "clli",
+          "rencode",
+          "npanxx",
+          "notes",
+          "net_count",
+          "ix_count",
+          "carrier_count",
+          "sales_email",
+          "sales_phone",
+          "tech_email",
+          "tech_phone",
+          "available_voltage_services",
+          "diverse_serving_substations",
+          "property",
+          "region_continent",
+          "status_dashboard",
+          "logo",
+          "created",
+          "updated",
+          "status",
+          "address1",
+          "address2",
+          "city",
+          "country",
+          "state",
+          "zipcode",
+          "floor",
+          "suite",
+          "latitude",
+          "longitude"
+        ]
+      },
+      "org": {
+        "status": 200,
+        "ms": 725,
+        "keys": [
+          "id",
+          "name",
+          "aka",
+          "name_long",
+          "website",
+          "social_media",
+          "notes",
+          "logo",
+          "address1",
+          "address2",
+          "city",
+          "country",
+          "state",
+          "zipcode",
+          "floor",
+          "suite",
+          "latitude",
+          "longitude",
+          "created",
+          "updated",
+          "status"
+        ]
+      }
+    },
+    "sampleUrlStats": [
+      {
+        "id": 1,
+        "name": "Equinix Ashburn",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 2,
+        "name": "Equinix Chicago",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 3,
+        "name": "Equinix Dallas",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 4,
+        "name": "Equinix Los Angeles",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 5,
+        "name": "Equinix San Jose",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 7,
+        "name": "Equinix Palo Alto",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 9,
+        "name": "Equinix Atlanta",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      },
+      {
+        "id": 11,
+        "name": "Equinix Seattle",
+        "url_stats": "https://ix.equinix.com/home/locations-and-traffic/#traffic"
+      }
+    ]
+  },
+  "pch": {
+    "docsStatus": 200,
+    "discoveredApiLinks": [
+      "https://www.pch.net/api/ixp/directory/(STATUS",
+      "https://www.pch.net/api/ixp/directory/Active",
+      "https://www.pch.net/api/ixp/subnets/IXP_ID",
+      "https://www.pch.net/api/ixp/subnets/IXP_ID(?format=csv",
+      "/api/ixp/directory",
+      "https://www.pch.net/api/ixp/subnets/160",
+      "https://www.pch.net/api/ixp/subnet_details/IXP_ID",
+      "https://www.pch.net/api/ixp/subnet_details/IXP_ID(?subnet=CIDR_NOTATION",
+      "/api/ixp/subnets/IXP_ID",
+      "https://www.pch.net/api/ixp/subnet_details/160",
+      "https://www.pch.net/api/ixp/subnet_details/160?subnet=80.249.208.0/21"
+    ],
+    "activeStatus": 200,
+    "activeCount": 911,
+    "sampleKeys": [
+      "id",
+      "ctry",
+      "cit",
+      "reg",
+      "name",
+      "url",
+      "stat",
+      "date",
+      "prfs",
+      "lat",
+      "lon",
+      "prts",
+      "traf",
+      "avg",
+      "trgh",
+      "ipv6_avg",
+      "pch",
+      "updt",
+      "tc_rank",
+      "tw_rank",
+      "pc_rank",
+      "pr_rank",
+      "pw_rank",
+      "tr_rank",
+      "prts_url",
+      "q9",
+      "iata",
+      "regct"
+    ],
+    "sampleRow": {
+      "id": "2",
+      "ctry": "Argentina",
+      "cit": "Buenos Aires",
+      "reg": "Latin America",
+      "name": "CABASE IXP Buenos Aires",
+      "url": "https://ixp.cabase.org.ar/ixp-buenos-aires.php",
+      "stat": "Active",
+      "date": "19980401",
+      "prfs": "93193",
+      "lat": "-34.57000",
+      "lon": "-58.42000",
+      "prts": "180",
+      "traf": "4000000000",
+      "avg": "2100000000",
+      "trgh": "1800000000",
+      "ipv6_avg": "0.000000",
+      "pch": "Yes",
+      "updt": "2015-02-15",
+      "tc_rank": "1",
+      "tw_rank": "37",
+      "pc_rank": "1",
+      "pr_rank": "10",
+      "pw_rank": "96",
+      "tr_rank": "3",
+      "prts_url": "https://ixp.cabase.org.ar/ixp-buenos-aires.php",
+      "q9": "No",
+      "iata": "EZE",
+      "regct": 147
+    },
+    "detailStatus": 200,
+    "subnetsStatus": 200,
+    "withTrafficCount": 634
+  },
+  "isocPulse": {
+    "/api/docs": {
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "preview": " <!DOCTYPE html> <html> <head> <link rel=\"shortcut icon\" href=\"/static/ninja/favicon.8d5ab72e19e7.png\"> <title>Internet Society Pulse API</title> <meta name=\"viewport\" content=\"width=device-width, initial-sca"
+    },
+    "/api/openapi.json": {
+      "status": 200,
+      "ct": "application/json",
+      "preview": "{\"openapi\": \"3.1.0\", \"info\": {\"title\": \"Internet Society Pulse API\", \"version\": \"1.1.0\", \"description\": \"<b>An API making available various data sources from the Pulse platform.</b>\\n <h2>Authentication</h2>\\n <p>T"
+    },
+    "/api/ixp/stats": {
+      "status": 401,
+      "ct": "application/json; charset=utf-8",
+      "preview": "{\"detail\": \"Unauthorized\"}"
+    },
+    "/api/ixp/": {
+      "status": 404,
+      "ct": "text/html; charset=utf-8",
+      "preview": " <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"/> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title>ISOC Pulse</title> <link rel=\"canonica"
+    },
+    "/api/ixps": {
+      "status": 404,
+      "ct": "text/html; charset=utf-8",
+      "preview": " <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"/> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title>ISOC Pulse</title> <link rel=\"canonica"
+    }
+  },
+  "ixfSample": [
+    {
+      "ixpId": 1494,
+      "name": "3AM (3AM Network)",
+      "url": "https://3am.network/export.json",
+      "status": 200,
+      "ms": 109,
+      "parsed": {
+        "version": "0.7",
+        "timestamp": "2026-11-21T20:48:06Z",
+        "ixpCount": 1,
+        "memberCount": 28,
+        "sampleMemberKeys": [
+          "asnum",
+          "member_type",
+          "name",
+          "ixp_manager",
+          "url",
+          "contact_email",
+          "peering_policy",
+          "member_since",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 1203,
+      "name": "ACIX (Africa Congo Internet eXchange)",
+      "url": "https://portal.de-cix.net/customer_fih",
+      "status": 200,
+      "ms": 959,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T16:06:42Z",
+        "ixpCount": 1,
+        "memberCount": 17,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_policy_list",
+          "url_peering_policy",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 323,
+      "name": "ACT-IX (IX Australia (Canberra ACT))",
+      "url": "https://portal.internet.asn.au/api/participants.json",
+      "status": 200,
+      "ms": 626,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:19:27.831548Z",
+        "ixpCount": 7,
+        "memberCount": 270,
+        "sampleMemberKeys": [
+          "name",
+          "asnum",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 1151,
+      "name": "AF-CIX (African Cloud Interconnection Exchange)",
+      "url": "https://portal.de-cix.net/customer_los",
+      "status": 200,
+      "ms": 1187,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T15:15:11Z",
+        "ixpCount": 1,
+        "memberCount": 46,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_policy_list",
+          "url_peering_policy",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 586,
+      "name": "AKL-IX (New Zealand Internet Exchange, Auckland)",
+      "url": "https://portal.ix.nz/api/participants.json",
+      "status": 200,
+      "ms": 663,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:33:45.342020Z",
+        "ixpCount": 3,
+        "memberCount": 108,
+        "sampleMemberKeys": [
+          "name",
+          "asnum",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 1498,
+      "name": "ALPSiX",
+      "url": "https://portal.de-cix.net/customer_klu",
+      "status": 200,
+      "ms": 1184,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T18:33:01Z",
+        "ixpCount": 1,
+        "memberCount": 1,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_policy_list",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 981,
+      "name": "Amaravati IX",
+      "url": "https://amr-ix.net/assets/files/members.json",
+      "status": 200,
+      "ms": 184,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2022-01-07T10:32:37Z",
+        "ixpCount": 1,
+        "memberCount": 19,
+        "sampleMemberKeys": [
+          "asnum",
+          "connection_list"
+        ]
+      }
+    },
+    {
+      "ixpId": 2,
+      "name": "AMS-IX",
+      "url": "https://stats.ams-ix.net/exports/members.json",
+      "status": 200,
+      "ms": 1357,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:55:15Z",
+        "ixpCount": 14,
+        "memberCount": 1114,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_db",
+          "contact_email",
+          "connection_list",
+          "url",
+          "peering_policy",
+          "policyurl"
+        ]
+      }
+    },
+    {
+      "ixpId": 1214,
+      "name": "AMS-IX Bangkok",
+      "url": "https://stats.ams-ix.net/exports/members.json",
+      "status": 200,
+      "ms": 1353,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:55:15Z",
+        "ixpCount": 14,
+        "memberCount": 1114,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_db",
+          "contact_email",
+          "connection_list",
+          "url",
+          "peering_policy",
+          "policyurl"
+        ]
+      }
+    },
+    {
+      "ixpId": 61,
+      "name": "AMS-IX Caribbean",
+      "url": "https://stats.ams-ix.net/exports/members.json",
+      "status": 200,
+      "ms": 1337,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:55:15Z",
+        "ixpCount": 14,
+        "memberCount": 1114,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_db",
+          "contact_email",
+          "connection_list",
+          "url",
+          "peering_policy",
+          "policyurl"
+        ]
+      }
+    },
+    {
+      "ixpId": 549,
+      "name": "AMS-IX Djibouti",
+      "url": "https://stats.ams-ix.net/exports/members.json",
+      "status": 200,
+      "ms": 1371,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:55:15Z",
+        "ixpCount": 14,
+        "memberCount": 1114,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_db",
+          "contact_email",
+          "connection_list",
+          "url",
+          "peering_policy",
+          "policyurl"
+        ]
+      }
+    },
+    {
+      "ixpId": 1430,
+      "name": "AMS-IX Eastern Caribbean",
+      "url": "https://stats.ams-ix.net/exports/members.json",
+      "status": 200,
+      "ms": 1318,
+      "parsed": {
+        "version": "1.0",
+        "timestamp": "2026-12-01T19:55:15Z",
+        "ixpCount": 14,
+        "memberCount": 1114,
+        "sampleMemberKeys": [
+          "asnum",
+          "name",
+          "peering_db",
+          "contact_email",
+          "connection_list",
+          "url",
+          "peering_policy",
+          "policyurl"
+        ]
+      }
+    }
+  ],
+  "ixpManagerGrapher": {
+    "totalTested": 68,
+    "http200Count": 54,
+    "validMrtgJsonCount": 54,
+    "failedOrNonJsonCount": 14,
+    "results": [
+      {
+        "ixp": 70,
+        "url": "https://www.inex.ie/ixp/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1068,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155287,
+          860690528264,
+          860765277696,
+          860690528264,
+          860765277696
+        ]
+      },
+      {
+        "ixp": 71,
+        "url": "https://www.bcix.de/ixp/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1611,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155325,
+          994790284216,
+          995550216032,
+          994790284216,
+          995550216032
+        ]
+      },
+      {
+        "ixp": 72,
+        "url": "https://portal.uixp.co.ug/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1653,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155347,
+          26109934608,
+          26112113344,
+          26109934608,
+          26112113344
+        ]
+      },
+      {
+        "ixp": 73,
+        "url": "https://portal.sthix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 10102,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "fetch failed"
+      },
+      {
+        "ixp": 74,
+        "url": "https://portal.hix.org.zw/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1786,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          31775976,
+          31866432,
+          31775976,
+          31866432
+        ]
+      },
+      {
+        "ixp": 95,
+        "url": "https://ixpmanager.bknix.co.th/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 340,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155331,
+          113080355464,
+          110414791808,
+          113080355464,
+          110414791808
+        ]
+      },
+      {
+        "ixp": 97,
+        "url": "https://www.inex.ie/ixp/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1304,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155287,
+          253419131576,
+          253419790416,
+          253419131576,
+          253419790416
+        ]
+      },
+      {
+        "ixp": 98,
+        "url": "https://www.inex.ie/ixp/grapher/infrastructure?id=3&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1301,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155287,
+          328556088,
+          328659472,
+          328556088,
+          328659472
+        ]
+      },
+      {
+        "ixp": 99,
+        "url": "https://my.namex.it/grapher/ixp?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1168,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          897329022064,
+          896833131824,
+          897329022064,
+          896833131824
+        ]
+      },
+      {
+        "ixp": 100,
+        "url": "https://ixpmanager.crix.cr/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2012,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          491545930280,
+          492055531104,
+          491545930280,
+          492055531104
+        ]
+      },
+      {
+        "ixp": 101,
+        "url": "https://portal.gr-ix.gr/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1312,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          755472590208,
+          755476306648,
+          755472590208,
+          755476306648
+        ]
+      },
+      {
+        "ixp": 105,
+        "url": "https://portal.gr-ix.gr/grapher/infrastructure?id=3&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1725,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          19755316368,
+          19755210104,
+          19755316368,
+          19755210104
+        ]
+      },
+      {
+        "ixp": 106,
+        "url": "https://manager.minap.it/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1115,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          476257444023,
+          476128910063,
+          476257444023,
+          476128910063
+        ]
+      },
+      {
+        "ixp": 113,
+        "url": "https://ix.nap.africa/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2050,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155448,
+          1459000059592,
+          1500953859608,
+          1459000059592,
+          1500953859608
+        ]
+      },
+      {
+        "ixp": 115,
+        "url": "https://ix.nap.africa/grapher/infrastructure?id=3&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2326,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155448,
+          387196029704,
+          386029909792,
+          387196029704,
+          386029909792
+        ]
+      },
+      {
+        "ixp": 119,
+        "url": "https://ix.nap.africa/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2023,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155449,
+          5232727841112,
+          5245464441080,
+          5232727841112,
+          5245464441080
+        ]
+      },
+      {
+        "ixp": 202,
+        "url": "https://ixp.gabix.ga/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": false,
+        "status": 403,
+        "ms": 887,
+        "ct": "text/html",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null
+      },
+      {
+        "ixp": 203,
+        "url": "https://portal.sthix.net/grapher/infrastructure?id=4&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 12007,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "Timeout after 12000ms"
+      },
+      {
+        "ixp": 204,
+        "url": "https://portal.sthix.net/grapher/infrastructure?id=3&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 12003,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "Timeout after 12000ms"
+      },
+      {
+        "ixp": 206,
+        "url": "https://portal.sthix.net/grapher/infrastructure?id=5&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 12004,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "Timeout after 12000ms"
+      },
+      {
+        "ixp": 207,
+        "url": "https://portal.intered.org.pa/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1376,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155407,
+          108842603592,
+          104229917776,
+          108842603592,
+          104229917776
+        ]
+      },
+      {
+        "ixp": 259,
+        "url": "https://portal.do-ix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1068,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          35114358800,
+          11011723672,
+          35114358800,
+          11011723672
+        ]
+      },
+      {
+        "ixp": 317,
+        "url": "https://ixpmanager.ohioix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1679,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          261752213982,
+          258506824626,
+          261752213982,
+          258506824626
+        ]
+      },
+      {
+        "ixp": 346,
+        "url": "https://manager.ropnix.com/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 22,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "fetch failed"
+      },
+      {
+        "ixp": 358,
+        "url": "https://portal.cloudsingularity.exchange/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 10156,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "fetch failed"
+      },
+      {
+        "ixp": 373,
+        "url": "https://my.speed-ix.net/grapher/ixp?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 3085,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          893857111399,
+          892006613799,
+          893857111399,
+          892006613799
+        ]
+      },
+      {
+        "ixp": 378,
+        "url": "https://bfixmanager.bfix.bf/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1488,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          7047432,
+          16938320,
+          7047432,
+          16938320
+        ]
+      },
+      {
+        "ixp": 380,
+        "url": "https://bfixmanager.bfix.bf/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1201,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 383,
+        "url": "https://portal.lonap.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 847,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 401,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155511,
+          2750593997336,
+          2750758520672,
+          2750593997336,
+          2750758520672
+        ]
+      },
+      {
+        "ixp": 393,
+        "url": "https://portal.sthix.net/grapher/infrastructure?id=4&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 12000,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "Timeout after 12000ms"
+      },
+      {
+        "ixp": 396,
+        "url": "https://portal.pit.bo/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2050,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          58681906640,
+          58554390776,
+          58681906640,
+          58554390776
+        ]
+      },
+      {
+        "ixp": 397,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2002,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          375792172176,
+          375706398344,
+          375792172176,
+          375706398344
+        ]
+      },
+      {
+        "ixp": 400,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=10&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1912,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 401,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=9&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1573,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 402,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=7&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 457,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 403,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=8&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2077,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 404,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=6&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 460,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 408,
+        "url": "https://ixpmanager.frys-ix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 811,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          1549498442334,
+          1557684351333,
+          1549498442334,
+          1557684351333
+        ]
+      },
+      {
+        "ixp": 422,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=13&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 845,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 426,
+        "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=15&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 469,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 431,
+        "url": "https://portal.ix.py/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1923,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          21969628856,
+          20668219864,
+          21969628856,
+          20668219864
+        ]
+      },
+      {
+        "ixp": 437,
+        "url": "https://portal.ixsal.sv/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 10629,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "fetch failed"
+      },
+      {
+        "ixp": 454,
+        "url": "https://ixp.nnenix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1483,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155276,
+          8007844672,
+          8024161744,
+          8007844672,
+          8024161744
+        ]
+      },
+      {
+        "ixp": 470,
+        "url": "https://portal.inx.net.za/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 11873,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          121271355398,
+          144050127346,
+          121271355398,
+          144050127346
+        ]
+      },
+      {
+        "ixp": 471,
+        "url": "https://portal.inx.net.za/grapher/infrastructure?id=4&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 12015,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "Timeout after 12000ms"
+      },
+      {
+        "ixp": 473,
+        "url": "https://portal.inx.net.za/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 11782,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          241966411484,
+          241999530827,
+          241966411484,
+          241999530827
+        ]
+      },
+      {
+        "ixp": 478,
+        "url": "https://ixpmanager.bknix.co.th/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 320,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155331,
+          8845720,
+          7852192,
+          8845720,
+          7852192
+        ]
+      },
+      {
+        "ixp": 492,
+        "url": "https://portal.inter-ix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 403,
+        "ms": 734,
+        "ct": "application/json",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null
+      },
+      {
+        "ixp": 508,
+        "url": "https://ixpmng1.aeprovi.org.ec/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1736,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          124085282288,
+          124085030320,
+          124085282288,
+          124085030320
+        ]
+      },
+      {
+        "ixp": 509,
+        "url": "https://ixpmng1.aeprovi.org.ec/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 2518,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          221101609424,
+          221009479208,
+          221101609424,
+          221009479208
+        ]
+      },
+      {
+        "ixp": 513,
+        "url": "https://portal.s-ix.de/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1656,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          271959890656,
+          272182418016,
+          271959890656,
+          272182418016
+        ]
+      },
+      {
+        "ixp": 518,
+        "url": "https://ixpmanager.gnm-ix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1091,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          11751074413013,
+          12760920456962,
+          11751074413013,
+          12760920456962
+        ]
+      },
+      {
+        "ixp": 548,
+        "url": "https://intwww.cix.hr/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 623,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155500,
+          208859359389,
+          208641971689,
+          208859359389,
+          208641971689
+        ]
+      },
+      {
+        "ixp": 556,
+        "url": "https://ixpmanager.sbh-ix.fr/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1662,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          245791720,
+          2081414992,
+          245791720,
+          2081414992
+        ]
+      },
+      {
+        "ixp": 561,
+        "url": "https://socios.ixgdl.com.mx/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1236,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          179047807,
+          179116470,
+          179047807,
+          179116470
+        ]
+      },
+      {
+        "ixp": 575,
+        "url": "https://portal.stix.do/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1528,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "ixp": 606,
+        "url": "https://portal.dd-ix.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 708,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 400,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155500,
+          4875239016,
+          4876282440,
+          4875239016,
+          4876282440
+        ]
+      },
+      {
+        "ixp": 615,
+        "url": "https://portal.andespark-ixp.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 14,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "fetch failed"
+      },
+      {
+        "ixp": 617,
+        "url": "https://portal.ixcde.com.py/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1907,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          84607447384,
+          82302863680,
+          84607447384,
+          82302863680
+        ]
+      },
+      {
+        "ixp": 630,
+        "url": "https://portal.thescax.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 0,
+        "ms": 10596,
+        "ct": "",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null,
+        "error": "fetch failed"
+      },
+      {
+        "ixp": 644,
+        "url": "https://ixpmanager.nap.com.ve/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1702,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 401,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155509,
+          78645674688,
+          77855685880,
+          78645674688,
+          77855685880
+        ]
+      },
+      {
+        "ixp": 656,
+        "url": "https://aix.area31.id/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 351,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          76989875440,
+          71559140136,
+          76989875440,
+          71559140136
+        ]
+      },
+      {
+        "ixp": 705,
+        "url": "https://hkgix.org/grapher/infrastructure?id=2&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 543,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          136897534480,
+          137537794208,
+          136897534480,
+          137537794208
+        ]
+      },
+      {
+        "ixp": 707,
+        "url": "https://portal.pitdominicano.com/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1585,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          159835898744,
+          194236587800,
+          159835898744,
+          194236587800
+        ]
+      },
+      {
+        "ixp": 721,
+        "url": "https://ixp.exchange7.net/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 1147,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 401,
+        "earliestTs": 1455054300,
+        "latestPoint": [
+          1455174216,
+          33318989448,
+          33335985072,
+          33318989448,
+          33335985072
+        ]
+      },
+      {
+        "ixp": 723,
+        "url": "https://nvl-ix.com/grapher/ixp?id=1&period=day&type=log",
+        "ok": true,
+        "status": 200,
+        "ms": 1204,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          361156872,
+          597741072,
+          361156872,
+          597741072
+        ]
+      },
+      {
+        "ixp": 737,
+        "url": "https://portal.vix.vu/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": true,
+        "status": 200,
+        "ms": 900,
+        "ct": "application/json",
+        "kind": "mrtg_json_array",
+        "points": 399,
+        "earliestTs": 1796035800,
+        "latestPoint": [
+          1796155200,
+          298024,
+          78696,
+          298024,
+          78696
+        ]
+      },
+      {
+        "ixp": 739,
+        "url": "https://manage.regpex.tr/grapher/infrastructure?id=1&type=log&period=day",
+        "ok": false,
+        "status": 503,
+        "ms": 831,
+        "ct": "application/json",
+        "kind": "unknown",
+        "points": 0,
+        "earliestTs": null,
+        "latestPoint": null
+      }
+    ]
+  },
+  "grapherUnitCheck": {
+    "docsStatus": 404,
+    "docsSnippet": [
+      "      <a href=\"/grapher/mrtg/\" class=\"md-nav__link\">",
+      "    Backend: MRTG"
+    ],
+    "inexHtmlStatus": 200,
+    "inexSnippet": [
+      "    <img alt=\"IXP Manager Logo\" class=\"tw:inline\" style=\"max-height: 26px !important; margin-right: 1rem !important;\" src=\"https://www.inex.ie/ixp/images/ixp-manager-white.png\">",
+      "                <b>Max&nbsp;&nbsp;&nbsp;&nbsp;</b>",
+      "                <b>Current&nbsp;&nbsp;&nbsp;&nbsp;</b>",
+      "                <b>Max&nbsp;&nbsp;&nbsp;&nbsp;</b>",
+      "                <b>Current&nbsp;&nbsp;&nbsp;&nbsp;</b>",
+      "                <b>Max&nbsp;&nbsp;&nbsp;&nbsp;</b>",
+      "                <b>Current&nbsp;&nbsp;&nbsp;&nbsp;</b>",
+      "                <b>Max&nbsp;&nbsp;&nbsp;&nbsp;</b>"
+    ]
+  },
+  "additionalSources": [
+    {
+      "name": "RIPEstat country-resource-list",
+      "url": "https://stat.ripe.net/data/country-resource-list/data.json?resource=NL",
+      "ok": false,
+      "status": 0,
+      "ms": 15014,
+      "ct": "",
+      "bytes": 0,
+      "error": "Timeout after 15000ms",
+      "preview": ""
+    },
+    {
+      "name": "RIPEstat ixp-country-jedi",
+      "url": "https://stat.ripe.net/data/ixp-country-jedi/data.json?country=NL",
+      "ok": false,
+      "status": 0,
+      "ms": 15012,
+      "ct": "",
+      "bytes": 0,
+      "error": "Timeout after 15000ms",
+      "preview": ""
+    },
+    {
+      "name": "RIPEstat as-overview",
+      "url": "https://stat.ripe.net/data/as-overview/data.json?resource=AS1200",
+      "ok": true,
+      "status": 200,
+      "ms": 6372,
+      "ct": "application/json; charset=utf-8",
+      "bytes": 668,
+      "preview": "{\"messages\":[],\"see_also\":[],\"version\":\"1.3\",\"data_call_name\":\"as-overview\",\"data_call_status\":\"supported - based on 2.1\",\"cached\":true,\"query_id\":\"20261201200542-65bab360-5e4a-42af-9611-abb2dd45a0b1\",\"process_time\":7,\"s"
+    },
+    {
+      "name": "RIPE RIS peers",
+      "url": "https://stat.ripe.net/data/ris-peers/data.json?resource=AS1200",
+      "ok": false,
+      "status": 0,
+      "ms": 15013,
+      "ct": "",
+      "bytes": 0,
+      "error": "Timeout after 15000ms",
+      "preview": ""
+    },
+    {
+      "name": "CAIDA AS Rank GraphQL",
+      "url": "https://api.asrank.caida.org/v2/graphql",
+      "ok": true,
+      "status": 200,
+      "ms": 1220,
+      "ct": "application/json",
+      "bytes": 187,
+      "preview": "{\"data\":{\"asns\":{\"totalCount\":123372,\"edges\":[{\"node\":{\"asn\":\"3356\",\"asnName\":\"LEVEL3\",\"country\":{\"iso\":\"US\"}}},{\"node\":{\"asn\":\"3257\",\"asnName\":\"GTT-BACKBONE\",\"country\":{\"iso\":\"US\"}}}]}}}"
+    },
+    {
+      "name": "CAIDA IXP datasets",
+      "url": "https://publicdata.caida.org/datasets/ixps/",
+      "ok": true,
+      "status": 200,
+      "ms": 1008,
+      "ct": "text/html;charset=ISO-8859-1",
+      "bytes": 5074,
+      "preview": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <html> <head> <title>Index of /datasets/ixps</title> <link rel=\"stylesheet\" href=\"/datasets/styling.css\" type=\"text/css\"> </head> <body> <h1 id=\"indextitle"
+    },
+    {
+      "name": "RouteViews",
+      "url": "https://www.routeviews.org/routeviews/",
+      "ok": true,
+      "status": 200,
+      "ms": 1028,
+      "ct": "text/html; charset=UTF-8",
+      "bytes": 60916,
+      "preview": " <!DOCTYPE html> <html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en-US\"> <head> <meta charset=\"UTF-8\" > <meta name=\"viewport\" content=\"width=device-width, height=device-height, i"
+    },
+    {
+      "name": "MANRS IXP page",
+      "url": "https://manrs.org/ixps/",
+      "ok": true,
+      "status": 200,
+      "ms": 57,
+      "ct": "text/html; charset=UTF-8",
+      "bytes": 114254,
+      "preview": "<!DOCTYPE html><html lang=\"en-US\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"theme-color\" content=\"#0c1c2c\"><meta name='robots' content='index, follow, max"
+    },
+    {
+      "name": "RIPE NCC delegated stats",
+      "url": "https://ftp.ripe.net/pub/stats/ripencc/delegated-ripencc-latest",
+      "ok": true,
+      "status": 200,
+      "ms": 4235,
+      "ct": "application/octet-stream",
+      "bytes": 8325734,
+      "preview": "2|ripencc|1796079599|168228|19700101|20261130|+0100 ripencc|*|ipv4|*|101043|summary ripencc|*|asn|*|40301|summary ripencc|*|ipv6|*|26884|summary ripencc|PS|ipv4|1.178.112.0|4096|20071126|allocated ripencc|PS|ipv4|1.178.1"
+    },
+    {
+      "name": "IX.br JSON/API probe",
+      "url": "https://ix.br/trafego/agregado/",
+      "ok": true,
+      "status": 200,
+      "ms": 1237,
+      "ct": "text/html; charset=UTF-8",
+      "bytes": 17927,
+      "preview": " <!DOCTYPE html> <html lang=\"pt-br\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <title>IX.br</title> <link rel=\"stylesheet\" href=\"/assets/bootstrap/css/bootstrap."
+    },
+    {
+      "name": "AMS-IX stats probe",
+      "url": "https://www.ams-ix.net/ams/documentation/total-stats",
+      "ok": true,
+      "status": 200,
+      "ms": 344,
+      "ct": "text/html; charset=utf-8",
+      "bytes": 1444710,
+      "preview": "<!doctype html> <html lang=\"\"> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta charSet='utf-8' /> <title data-rh=\"true\">Total stats | AMS-IX Ams"
+    },
+    {
+      "name": "DE-CIX stats probe",
+      "url": "https://www.de-cix.net/en/locations/frankfurt/statistics",
+      "ok": true,
+      "status": 200,
+      "ms": 48,
+      "ct": "text/html;charset=UTF-8",
+      "bytes": 92179,
+      "preview": "<!DOCTYPE html><html lang=\"en\"> <!-- This website is powered by Neos, the Open Source Content Application Platform licensed under the GNU/GPL. Neos is based on Flow, a powerful PHP application framework licensed under th"
+    },
+    {
+      "name": "BKNIX stats probe",
+      "url": "https://bknix.co.th/en/statistics/traffic/",
+      "ok": false,
+      "status": 404,
+      "ms": 298,
+      "ct": "text/html; charset=iso-8859-1",
+      "bytes": 314,
+      "preview": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\"> <html><head> <title>404 Not Found</title> </head><body> <h1>Not Found</h1> <p>The requested URL was not found on this server.</p>"
+    },
+    {
+      "name": "LONAP stats probe",
+      "url": "https://www.lonap.net/stats/",
+      "ok": false,
+      "status": 404,
+      "ms": 542,
+      "ct": "text/html",
+      "bytes": 9007,
+      "preview": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js lt-ie9 lt-ie8 lt-ie7\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js lt-ie9 lt-ie8\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js lt-ie9\"> <![endif]--> <!--[i"
+    }
+  ]
+}

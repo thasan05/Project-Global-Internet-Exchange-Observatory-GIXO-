@@ -1,0 +1,74 @@
+{
+  "mrtgDataMethod": "public function data( Graph $graph ): array\n    {\n        try {\n            if( config('grapher.backends.mrtg.dbtype') === 'log' ) {\n                $mrtg = new MrtgFile( $this->resolveFilePath( $graph, 'log' ) );\n                return $mrtg->data( $graph );\n            }\n\n            $rrd = new RrdUtil( $this->resolveFilePath( $graph, 'rrd' ), $graph );\n            return $rrd->data();\n        } catch( FileErrorException $e ) {\n            Log::notice(\"[Grapher] {$this->name()} data(): could not load file {$this->resolveFilePath( $graph, config('grapher.backends.mrtg.dbtype') )}\");\n            return [];\n        }\n    }\n\n    /**\n     * Get the PNG image for a given graph\n     *\n     * {inheritDoc}\n     *\n     * @param Graph $graph\n     *\n     * @return false|string\n     */\n    #[\\Override]\n    public function png( Graph $graph ): false|string\n    {\n        try {\n            if( config('grapher.backends.mrtg.dbtype') === 'log' ) {\n                if( ( $img = @file_get_contents( $this->resolveFilePath( $graph, 'png' ) ) ) === false ) {\n                    // couldn't load the image so return a placeholder\n                    Log::notice( \"[Grapher] {$this->name()} png(): could not load file {$this->resolveFilePath( $graph, 'png' )}\" );\n                    return @file_get_contents( public_path() . \"/images/image-missing.png\" );\n                }\n                return $img;\n            }\n\n            $rrd = new RrdUtil( $this->resolveFilePath( $graph, 'rrd' ), $graph );\n            return @file_get_contents( $rrd->png() );\n        } catch( FileErrorException $e ) {\n            Log::notice(\"[Grapher] {$this->name()} png(): could not load rrd file \" . ( isset( $rrd ) ? $rrd->file() : '???' ) );\n            return ''; // FIXME check handling of this\n        }\n    }\n\n    /**\n     * Get the RRD file for a given graph\n     *\n     * {inheritDoc}\n     *\n     * @param Graph $graph\n     * @return false|string\n     */\n    #[\\Override]\n    public function rrd( Graph $graph ): false|string\n    {\n        try {\n            if( config('grapher.backends.mrtg.dbtype') === 'log' ) {\n                return '';\n            }\n            return file_get_contents( $this->resolveFilePath( $graph, 'rrd' ) );\n        } catch( FileErrorException $e ) {\n            Log::notice(\"[Grapher] {$this->name()} rrd(): could not load file {$this->resolveFilePath( $graph, 'rrd' )}\");\n            return '';\n        }\n    }\n\n    /**\n     * Get the path to the graphing data file (e.g. path to lo",
+  "graphDataMethod": "public function data(): array\n    {\n        if( $this->data === null ) {\n            $this->data = $this->grapher()->remember( $this->cacheKey('data'), function() {\n                return $this->backend()->data($this);\n            });\n        }\n        return $this->data;\n    }\n\n    /**\n     * For a given graph object ($this), find its data via the backend and\n     * return as JSON\n     *\n     * @return string\n     *\n     * @throws\n     */\n    public function log(): string\n    {\n        return json_encode($this->data(), JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);\n    }\n\n    /**\n     * A veritable table of contents for API access to this graph\n     *\n     * @return ((Carbon|float|mixed|null|string)[]|mixed|string)[]\n     *\n     * @throws\n     *\n     * @psalm-return array{class: string, urls?: array<string>, base_url: string, statistics: array{totalin: float, totalout: float, curin: float, curout: float, averagein: float, averageout: float, maxin: float, maxout: float, maxinat: Carbon|null, maxoutat: Carbon|null}, params: array{protocol: mixed, period: mixed, category: mixed, type: mixed, period_start?: Carbon|null, period_end?: Carbon|null}, supports: mixed, backends: array, backend: string}\n     */\n    public function toc(): array\n    {\n        $arr        = [ 'class' => $this->lcClassType() ];\n        $supports   = $this->backend()->supports();\n\n        foreach( $supports[ $this->lcClassType() ][ 'types' ] as $t ) {\n            $arr[ 'urls' ][ $t ] = $this->url( [ 'type' => $t ] );\n        }\n\n        $arr[ 'base_url' ]   = url('grapher/'.$this->lcClassType());\n        $arr[ 'statistics' ] = $this->statistics()->all();\n        $arr[ 'params' ]     = $this->getParamsAsArray();\n        $arr[ 'supports' ]   = $supports[ $this->lcClassType() ];\n        $arr[ 'backends' ]   = ",
+  "decixJsPreview": "import{a as f}from\"./chunks/chunk-JFNPZ5WX.js\";import\"./chunks/chunk-KVMUXFPB.js\";var A=document.querySelectorAll(\".zabbixgraph.zabbixNew\"),a=[],k=[{number:1e3,suffix:\" <span class='unit'>Kbit/s</span>\"},{number:1e6,suffix:\" <span class='unit'>Mbit/s</span>\"},{number:1e9,suffix:\" <span class='unit'>Gbit/s</span>\"},{number:1e12,suffix:\" <span class='unit'>Tbit/s</span>\"}],p,z={root:null,rootMargin:\"0px\",threshold:0};p=new IntersectionObserver(N,z);for(let t of A)p.observe(t);function N(t,n){for(let s of t)s.isIntersecting&&(S(s.target),n.unobserve(s.target))}async function S(t){t.classList.add(\"loading\"),await f([\"core\",\"charts\"]);let n=new am4core.NumberFormatter;n.numberFormat=\"#.00a\",n.bigNumberPrefixes=k;let s=t.querySelector(\".zabbixgraph__config\"),h=s.dataset.trafficUrl,d=s.dataset.timeFrame,x=getComputedStyle(s.querySelector(\".zabbixgraph__color-line\")).color,g=getComputedStyle(s.querySelector(\".zabbixgraph__color-fill\")).color,m=[{number:1e3,suffix:\" Kbit/s\"},{number:1e6,suffix:\" Mbit/s\"},{number:1e9,suffix:\" Gbit/s\"},{number:1e12,suffix:\" Tbit/s\"}],y=t.querySelector(\".zabbixgraph__chartdiv\"),r=am4core.create(y.id,am4charts.XYChart);r.dateFormatter.utc=!0,r.numberFormatter.numberFormat=\"#.a\",r.numberFormatter.bigNumberPrefixes=m;let o=r.xAxes.push(new am4charts.DateAxis);switch(o.tooltipDateFormat=\"HH:mm, d MMMM yyyy zzz\",o.groupData=!0,d){case\"2days\":o.groupIntervals.setAll([{timeUnit:\"minute\",count:10}]);break;case\"1month\":o.groupIntervals.setAll([{timeUnit:\"hour\",count:1}]);break;case\"3months\":case\"6months\":case\"9months\":case\"1year\":case\"2years\":o.groupIntervals.setAll([{timeUnit:\"day\",count:1}]);break;case\"3years\":case\"4years\":case\"5years\":o.groupIntervals.setAll([{timeUnit:\"week\",count:1}]);break;default:o.groupIntervals.setAll([{timeUnit:\"hour\",count:1}]);break}let l=r.yAxes.push(new am4charts.ValueAxis);l.tooltip.disabled=!0,l.numberFormatter.numberFormat=\"#.#a\",l.min=0;let e=r.series.push(new am4charts.LineSeries);e.dataFields.dateX=\"clock\",e.dataFields.valueY=\"value\",e.groupFields.valueY=\"high\",e.tooltipText=\"{valueY}\",e.stroke=am4core.color(x),e.fill=am4core.color(g),e.fillOpacity=1,e.tensionX=.8,e.tensionY=.8,e.minBulletDistance=15,e.tooltip.nu",
+  "probes": [
+    {
+      "url": "https://webstats.de-cix.net/api/traffic/FRA/2days",
+      "status": 404,
+      "ct": "text/html",
+      "len": 146,
+      "preview": "<html> <head><title>404 Not Found</title></head> <body> <center><h1>404 Not Found</h1></center> <hr><center>nginx</center> </body> </html> "
+    },
+    {
+      "url": "https://www.de-cix.net/api/traffic/FRA/2days",
+      "status": 200,
+      "ct": "application/json",
+      "len": 26950,
+      "preview": "{\"meta\":{\"all-time-peak\":22297595572415,\"current\":20315448903030,\"graph-average\":15044579325961,\"graph-peak\":21088904596951},\"traffic\":[{\"clock\":1795982400000,\"value\":20379376305270},{\"clock\":1795982700000,\"value\":20154973385759},{\"clock\":1795983000000,\"value\":20475010610687},{\"clock\":1795983300000,\"value\":20275657490581},{\"clock\":1795983600000,\"value\":19956122162829},{\"clock\":1795983900000,\"value"
+    },
+    {
+      "url": "https://webstats.de-cix.net/",
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "len": 231680,
+      "preview": "<!DOCTYPE html> <html id=\"ng-app\" data-theme-mode=\"light\"> <head> <meta charset=\"utf-8\"> <title>Sign in - Matomo</title> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=EDGE\"/> <meta name=\"viewport\" content=\"initial-scale=1.0\"/> <meta name=\"color-scheme\" content=\"light dark\" /> <meta name=\"generator\" conten"
+    },
+    {
+      "url": "https://stats.ams-ix.net/",
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "len": 6247,
+      "preview": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <title> AMS-IX - Total Traffic </title> <meta name=\"language\" content=\"english\"> <meta name=\"robots\" content=\"INDEX,FOLLOW\"> <meta content=\"text/html; charset=utf-8\" http-equiv=\"content-type\"> <meta content=\" AMS-IX - Total Traffic \" name"
+    },
+    {
+      "url": "https://www.ams-ix.net/api/v1/stats",
+      "status": 200,
+      "ct": "text/html; charset=utf-8",
+      "len": 495266,
+      "preview": "<!doctype html> <html lang=\"\"> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta charSet='utf-8' /> <title data-rh=\"true\"> AMS-IX Amsterdam</title> <meta data-rh=\"true\" property=\"og:title\" content=\" AMS-IX Amsterdam\"/><meta data-rh=\"true\" name=\"twitter:title\" content=\" AMS-IX Amsterdam\"/><meta data-rh=\"true\" prope"
+    },
+    {
+      "url": "https://ix.br/trafego/agregado/sp",
+      "status": 200,
+      "ct": "text/html; charset=UTF-8",
+      "len": 20792,
+      "preview": " <!DOCTYPE html> <html lang=\"pt-br\"> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <title>IX.br</title> <link rel=\"stylesheet\" href=\"/assets/bootstrap/css/bootstrap.min.css\"> <link rel=\"stylesheet\" href=\"/assets/css/style.css?v=1.6\"> <link rel=\"stylesheet\" href=\"https://use.fontawesome.com/releases/v5.8.1/css/all.css\"> <link rel=\"s"
+    },
+    {
+      "url": "https://publicdata.caida.org/datasets/ixps/ixps_v2/",
+      "status": 200,
+      "ct": "text/html;charset=ISO-8859-1",
+      "len": 19503,
+      "preview": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <html> <head> <title>Index of /datasets/ixps/ixps_v2</title> <link rel=\"stylesheet\" href=\"/datasets/styling.css\" type=\"text/css\"> </head> <body> <h1 id=\"indextitle\">Index of /datasets/ixps/ixps_v2</h1> <pre> <a href=\"?C=N;O=D\">Name</a> <a href=\"?C=M;O=A\">Last modified</a> <a href=\"?C=S;O=A\">Size<"
+    },
+    {
+      "url": "https://www.linx.net/about/our-network/network-stats/",
+      "status": 404,
+      "ct": "text/html; charset=UTF-8",
+      "len": 79245,
+      "preview": "<!DOCTYPE html> <html lang=\"en\"> <head> <script id=\"Cookiebot\" src=\"https://consent.cookiebot.com/uc.js\" data-cbid=\"bf456a22-5663-43cd-8f27-56d88ca66cc6\" data-blockingmode=\"auto\" type=\"text/javascript\"></script><!-- Google Tag Manager --> <script type=\"text/plain\" data-cookieconsent=\"statistics\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.j"
+    },
+    {
+      "url": "https://stats.linx.net/",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://portal.linx.net/",
+      "status": 200,
+      "ct": "text/html",
+      "len": 1949,
+      "preview": "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> <title>LINX Portal</title> <link rel=\"icon\" type=\"image/png\" sizes=\"48x48\" href=\"/favicon-48.png\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favico"
+    }
+  ]
+}

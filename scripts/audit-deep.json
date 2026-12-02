@@ -1,0 +1,720 @@
+{
+  "ixpManagerSource": {
+    "app/Services/Grapher/Backend/Mrtg.php": {
+      "status": 200,
+      "len": 26993,
+      "multiplierMatches": [
+        "     * @psalm-return array{ixpports: list<int>, ixpports_maxbytes: float|int<min, max>, infras: array<''|int, Infrastructure|null>, infraports: array<''|int, non-emp",
+        "ty-list<int>>, infraports_maxbytes: array<''|int, float|int<min, max>>, custs: array<int, Customer>, custports: array<int, non-empty-l",
+        "array<''|int, \\IXP\\Models\\Location|null>, locports: array<''|int, non-empty-list<int>>, locports_maxbytes: array<''|int, float|int<min, max>>, sws: array<''|int, \\IXP\\Models\\Switcher|null>, swports: array<",
+        "''|int, list{int,...}>, swports_maxbytes: array<''|int, float|int<min, max>>, cbs: array<int, \\IXP\\Models\\CoreBundle>, cbports: array<int, a",
+        "        $data['ixpports_maxbytes']   = 0;",
+        "        $data['infraports_maxbytes'] = [];",
+        "        $data['locports_maxbytes']   = [];",
+        "        $data['swports_maxbytes']    = [];",
+        "                        $data['swports_maxbytes'][ $s->id ] = 0;",
+        "                        $data['locports_maxbytes'][ $l->id ] = 0;",
+        "                        $data['infraports_maxbytes'][ $i->id ] = 0;",
+        "                    $maxbytes = $pi->detectedSpeed() * 1000000 / 8; // Mbps * bps / to bytes"
+      ]
+    },
+    "app/Services/Grapher/Renderer/Json.php": {
+      "status": 404,
+      "len": 14,
+      "multiplierMatches": []
+    },
+    "app/Http/Controllers/Services/Grapher/ApiController.php": {
+      "status": 404,
+      "len": 14,
+      "multiplierMatches": []
+    },
+    "app/Http/Controllers/Services/Grapher.php": {
+      "status": 200,
+      "len": 5592,
+      "multiplierMatches": []
+    },
+    "app/Services/Grapher/Graph.php": {
+      "status": 200,
+      "len": 28973,
+      "multiplierMatches": [
+        "     * 'Bits' category for graphs",
+        "    public const CATEGORY_BITS     = 'bits';",
+        "    public const CATEGORY_DEFAULT  = self::CATEGORY_BITS;",
+        "        self::CATEGORY_BITS       => self::CATEGORY_BITS,",
+        "     * Useful array of just bits and packets categories for graphs",
+        "    public const CATEGORIES_BITS_PKTS = [",
+        "        self::CATEGORY_BITS     => self::CATEGORY_BITS,",
+        "        self::CATEGORY_BITS       => 'Bits',",
+        "     * Useful array of just bits and packets categories for graphs",
+        "    public const CATEGORIES_BITS_PKTS_DESCS = [",
+        "        self::CATEGORY_BITS     => 'Bits',",
+        "    public function data(): array"
+      ]
+    },
+    "app/Services/Grapher/Graph/Infrastructure.php": {
+      "status": 200,
+      "len": 5507,
+      "multiplierMatches": []
+    }
+  },
+  "inexHtmlNumbers": [],
+  "ixpManagerMrtgDocs": {
+    "status": 200,
+    "snippets": [
+      "..\",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+\".\"+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+\".\"+e,JSON.str",
+      "    <a href=\"../..\" title=\"IXP Manager Documentation\" class=\"md-header__button md-logo\" aria-label=\"IXP Manager Documentation\" data-md-component=\"logo\">",
+      "        <div class=\"md-search\" data-md-component=\"search\" role=\"dialog\">",
+      "    <a href=\"../..\" title=\"IXP Manager Documentation\" class=\"md-nav__button md-logo\" aria-label=\"IXP Manager Documentation\" data-md-component=\"logo\">",
+      "      <a href=\"../../usage/dblogs/\" class=\"md-nav__link\">",
+      "    Database Logging",
+      "<p>Per-second graphs are generated for bits, packets, errors, discards and broadcasts at 5min intervals. <strong>IXP Manager</strong>'s <em>Grapher</em> system can",
+      "<div class=\"highlight\"><pre><span></span><code># The MRTG database type to use - either log or rrd:",
+      "# Where to store log/rrd/png files. This is from the perspective",
+      "GRAPHER_BACKEND_MRTG_LOGDIR=&quot;/srv/mrtg&quot;"
+    ]
+  },
+  "isocPulse": {
+    "title": "Internet Society Pulse API",
+    "version": "1.1.0",
+    "securitySchemes": {
+      "GlobalAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "allPaths": [
+      "/concentration/provider/market/{market}",
+      "/concentration/country/market/{market}",
+      "/concentration/shares/market/{market}",
+      "/ixp/country",
+      "/ixp/info",
+      "/ixp/stats",
+      "/net-loss",
+      "/resilience",
+      "/shutdowns",
+      "/https",
+      "/https/country/{country}",
+      "/http",
+      "/http3",
+      "/ipv6",
+      "/ipv6/country/{country}",
+      "/ipv6/network/{asn}",
+      "/dnssec/adoption",
+      "/dnssec/adoption/country/{country}",
+      "/dnssec/adoption/domains/{country}",
+      "/dnssec/validation",
+      "/dnssec/validation/country/{country}",
+      "/tls",
+      "/tls13",
+      "/rov",
+      "/roa",
+      "/roa/country/{country}"
+    ],
+    "ixpSchemas": {
+      "/ixp/country": {
+        "get": {
+          "operationId": "getIXPStatsPerCountry",
+          "summary": "Per-country IXP stats",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "start_date",
+              "schema": {
+                "description": "First date for which you want the data, in YYYY-MM-DD format.",
+                "examples": [
+                  "2024-03-10"
+                ],
+                "format": "date",
+                "q": "date__gte",
+                "title": "Start date",
+                "type": "string"
+              },
+              "required": false,
+              "description": "First date for which you want the data, in YYYY-MM-DD format.",
+              "examples": [
+                "2024-03-10"
+              ]
+            },
+            {
+              "in": "query",
+              "name": "end_date",
+              "schema": {
+                "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+                "examples": [
+                  "2024-03-10"
+                ],
+                "format": "date",
+                "q": "date__lte",
+                "title": "End date",
+                "type": "string"
+              },
+              "required": false,
+              "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+              "examples": [
+                "2024-03-10"
+              ]
+            },
+            {
+              "in": "query",
+              "name": "country",
+              "schema": {
+                "description": "ISO 3166 alpha-2 code for the country",
+                "title": "Country",
+                "type": "string"
+              },
+              "required": false,
+              "description": "ISO 3166 alpha-2 code for the country"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DataResponse_PerCountryStatsResponse_"
+                  }
+                },
+                "text/csv": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Unprocessable Content",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            }
+          },
+          "description": "Query for per-country stats related to IXPs",
+          "tags": [
+            "IXP"
+          ],
+          "security": [
+            {
+              "GlobalAuth": []
+            }
+          ]
+        }
+      },
+      "/ixp/info": {
+        "get": {
+          "operationId": "getIXPInfo",
+          "summary": "Info about IXPs",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "isoc_id",
+              "schema": {
+                "description": "ISOC ID number for IXP",
+                "title": "Isoc Id",
+                "type": "integer"
+              },
+              "required": false,
+              "description": "ISOC ID number for IXP"
+            },
+            {
+              "in": "query",
+              "name": "peeringdb_id",
+              "schema": {
+                "description": "PeeringDB ID number for IXP",
+                "title": "Peeringdb Id",
+                "type": "integer"
+              },
+              "required": false,
+              "description": "PeeringDB ID number for IXP"
+            },
+            {
+              "in": "query",
+              "name": "country",
+              "schema": {
+                "description": "ISO 3166 alpha-2 code for the country",
+                "title": "Country",
+                "type": "string"
+              },
+              "required": false,
+              "description": "ISO 3166 alpha-2 code for the country"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DataResponse_IXP_"
+                  }
+                },
+                "text/csv": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "isoc_id": {
+                          "type": "int",
+                          "description": "ISOC ID number for IXP"
+                        },
+                        "peeringdb_id": {
+                          "type": "int",
+                          "description": "PeeringDB ID number for IXP"
+                        },
+                        "name": {
+                          "type": "str",
+                          "description": "IXP name"
+                        },
+                        "country_code": {
+                          "type": "str",
+                          "description": "ISO 3166 alpha-2 code for the IXP"
+                        },
+                        "city": {
+                          "type": "str",
+                          "description": "IXP city"
+                        },
+                        "website": {
+                          "type": "str",
+                          "description": "IXP website"
+                        },
+                        "members": {
+                          "type": "str",
+                          "description": "Comma-separated list of IXP member ASNs"
+                        },
+                        "active": {
+                          "type": "bool",
+                          "description": "Is this IXP active?"
+                        },
+                        "manrs_participant": {
+                          "type": "bool",
+                          "description": "Is this IXP a participant in MANRS?"
+                        },
+                        "anchor_host": {
+                          "type": "bool",
+                          "description": "Does the org that runs this IXP host a RIPE Atlas Anchor?"
+                        },
+                        "physical_locations": {
+                          "type": "int",
+                          "description": "Count of physical locations"
+                        },
+                        "last_updated": {
+                          "type": "date",
+                          "description": "Date and time of statistics generation"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Unprocessable Content",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            }
+          },
+          "description": "Query for info about IXPs. The filters are exclusive so you must only specify one filter.",
+          "tags": [
+            "IXP"
+          ],
+          "security": [
+            {
+              "GlobalAuth": []
+            }
+          ]
+        }
+      },
+      "/ixp/stats": {
+        "get": {
+          "operationId": "getIXPStats",
+          "summary": "Per-IXP stats",
+          "parameters": [
+            {
+              "in": "query",
+              "name": "start_date",
+              "schema": {
+                "description": "First date for which you want the data, in YYYY-MM-DD format.",
+                "examples": [
+                  "2024-03-10"
+                ],
+                "format": "date",
+                "q": "date__gte",
+                "title": "Start date",
+                "type": "string"
+              },
+              "required": false,
+              "description": "First date for which you want the data, in YYYY-MM-DD format.",
+              "examples": [
+                "2024-03-10"
+              ]
+            },
+            {
+              "in": "query",
+              "name": "end_date",
+              "schema": {
+                "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+                "examples": [
+                  "2024-03-10"
+                ],
+                "format": "date",
+                "q": "date__lte",
+                "title": "End date",
+                "type": "string"
+              },
+              "required": false,
+              "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+              "examples": [
+                "2024-03-10"
+              ]
+            },
+            {
+              "in": "query",
+              "name": "isoc_id",
+              "schema": {
+                "description": "ISOC ID number for IXP",
+                "title": "Isoc Id",
+                "type": "integer"
+              },
+              "required": false,
+              "description": "ISOC ID number for IXP"
+            },
+            {
+              "in": "query",
+              "name": "peeringdb_id",
+              "schema": {
+                "description": "PeeringDB ID number for IXP",
+                "title": "Peeringdb Id",
+                "type": "integer"
+              },
+              "required": false,
+              "description": "PeeringDB ID number for IXP"
+            },
+            {
+              "in": "query",
+              "name": "country",
+              "schema": {
+                "description": "ISO 3166 alpha-2 code for the country",
+                "title": "Country",
+                "type": "string"
+              },
+              "required": false,
+              "description": "ISO 3166 alpha-2 code for the country"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "OK",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/DataResponse_PerIXPStatsResponse_"
+                  }
+                },
+                "text/csv": {
+                  "schema": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "403": {
+              "description": "Forbidden",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not Found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "422": {
+              "description": "Unprocessable Content",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "Internal Server Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "title": "Response"
+                  }
+                }
+              }
+            }
+          },
+          "description": "Query for per-IXP stats",
+          "tags": [
+            "IXP"
+          ],
+          "security": [
+            {
+              "GlobalAuth": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "peeringDbIxlanSample": {
+    "count": 250,
+    "keys": [
+      "id",
+      "ix_id",
+      "name",
+      "descr",
+      "mtu",
+      "dot1q_support",
+      "rs_asn",
+      "arp_sponge",
+      "ixf_ixp_member_list_url_visible",
+      "ixf_ixp_import_enabled",
+      "created",
+      "updated",
+      "status"
+    ],
+    "importEnabledCount": 72,
+    "urlVisibleCount": 250
+  },
+  "amsIxProbe": {
+    "status": 200,
+    "hasNextData": false,
+    "nextDataPreview": "",
+    "apiUrls": []
+  },
+  "decixProbe": {
+    "status": 200,
+    "apiUrls": [
+      "https://webstats.de-cix.net/",
+      "/ld+json",
+      "/en/services/de-cix-api",
+      "/en/resources/white-papers/digital-capital-frankfurt",
+      "/api/traffic/FRA/2days",
+      "https://www.de-cix.net/en/about-de-cix/events/de-cix-roundtable/save-the-date?mtm_campaign=round-table-2026-banner-fra-stats-en",
+      "/api/traffic/FRA/1month",
+      "/api/traffic/FRA/1year",
+      "/api/traffic/FRA/5years",
+      "https://www.de-cix.net/_Resources/Static/Packages/Decix.DecixNet/Scripts/amcharts4/core.js?bust=81eaf1ae",
+      "https://www.de-cix.net/_Resources/Static/Packages/Decix.DecixNet/Scripts/amcharts4/animated.js?bust=3efdbc48",
+      "https://www.de-cix.net/_Resources/Static/Packages/Decix.DecixNet/Scripts/amcharts4/maps.js?bust=db20f48a",
+      "https://www.de-cix.net/_Resources/Static/Packages/Decix.DecixNet/Scripts/amcharts4/charts.js?bust=5a6a4467",
+      "https://www.de-cix.net/_Resources/Static/Packages/Decix.DecixNet/Scripts/amcharts4/worldLow.js?bust=a5245f1f",
+      "https://www.de-cix.net/_Resources/Static/Packages/Decix.DecixNet/Scripts/trafficgraph.js?bust=3d0c7ecf"
+    ]
+  },
+  "ixbrProbe": {
+    "status": 200,
+    "apiUrls": [
+      "https://nic.br/media/imgs/social-network.jpg",
+      "/trafego/agregado/sp",
+      "/agregado/",
+      "/trafego/agregado/vix",
+      "/trafego/agregado/se",
+      "/trafego",
+      "/trafego/agregado/bel",
+      "/trafego/agregado/mg",
+      "/trafego/agregado/rr",
+      "/trafego/agregado/df",
+      "/trafego/agregado/cac",
+      "/trafego/agregado/cpv",
+      "/trafego/agregado/cas",
+      "/trafego/agregado/cgr",
+      "/trafego/agregado/cau",
+      "/trafego/agregado/cgb",
+      "/trafego/agregado/cxj",
+      "/trafego/agregado/pr",
+      "/trafego/agregado/fec",
+      "/trafego/agregado/sc",
+      "/trafego/agregado/ce",
+      "/trafego/agregado/igu",
+      "/trafego/agregado/gyn",
+      "/trafego/agregado/jpa",
+      "/trafego/agregado/laj"
+    ]
+  },
+  "caidaIxps": {
+    "status": 200,
+    "links": [
+      "/datasets/styling.css",
+      "?C=N;O=D",
+      "?C=M;O=A",
+      "?C=S;O=A",
+      "?C=D;O=A",
+      "/datasets/",
+      "2018/",
+      "2019/",
+      "2020/",
+      "2021/",
+      "2022/",
+      "2023/",
+      "2024/",
+      "2025/",
+      "2026/",
+      "README.txt",
+      "caida-aua.pdf",
+      "ixps_v1/",
+      "ixps_v2/"
+    ]
+  },
+  "ripestat": {
+    "asOverview": {
+      "status": 0,
+      "ms": 25014,
+      "error": "This operation was aborted",
+      "preview": ""
+    },
+    "ixpCountryJedi": {
+      "status": 404,
+      "ms": 1884,
+      "preview": "{\"messages\":[[\"info\",\"This data call does not exist on RIPEstat. See https://stat.ripe.net/docs/02.data-api/ for available data calls.\"]],\"see_also\":[],\"version\":\"1.0\",\"data_call_name\":\"ixp-country-jedi\",\"data_call_statu"
+    },
+    "risPeers": {
+      "status": 200,
+      "ms": 3518,
+      "preview": "{\"messages\":[[\"info\",\"Query time has been set to the latest time (2026-12-01 16:00 UTC) data is available for.\"]],\"see_also\":[],\"version\":\"1.1\",\"data_call_name\":\"ris-peers\",\"data_call_status\":\"supported\",\"cached\":true,\"q"
+    }
+  },
+  "inexPeriods": {
+    "pngStatus": 200,
+    "pngCt": "image/png",
+    "weekLogCount": 901,
+    "weekSample": [
+      [
+        1796154900,
+        855337735488,
+        855334982040,
+        873306144560,
+        873687780208
+      ],
+      [
+        1796154987,
+        847998526152,
+        847838768712,
+        847998526152,
+        847838768712
+      ],
+      [
+        1796155287,
+        860690528264,
+        860765277696,
+        860690528264,
+        860765277696
+      ]
+    ]
+  }
+}
