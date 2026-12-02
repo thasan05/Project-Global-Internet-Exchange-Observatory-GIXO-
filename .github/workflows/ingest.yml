@@ -1,0 +1,57 @@
+# Production ingestion. Runs entirely in GitHub's cloud — no local machine involved.
+# Requires the repository secret DATABASE_URL (Neon or Supabase PostgreSQL connection string).
+name: Scheduled ingestion
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # traffic (IXP Manager day series, DE-CIX 2days)
+    - cron: "23 2 * * *"     # directory + history, once a day
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "directory | traffic | history | all"
+        required: true
+        default: traffic
+
+concurrency:
+  group: ingestion-${{ github.event.schedule || github.event.inputs.job }}
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PEERINGDB_API_KEY: ${{ secrets.PEERINGDB_API_KEY }}
+      ISOC_PULSE_API_TOKEN: ${{ secrets.ISOC_PULSE_API_TOKEN }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::DATABASE_URL secret is not set; skipping ingestion. See docs/DEPLOYMENT.md."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.cfg.outputs.skip != 'true'
+      - name: Run job
+        if: steps.cfg.outputs.skip != 'true'
+        run: |
+          JOB="${{ github.event.inputs.job }}"
+          if [ -z "$JOB" ]; then
+            if [ "${{ github.event.schedule }}" = "23 2 * * *" ]; then JOB=daily; else JOB=traffic; fi
+          fi
+          if [ "$JOB" = "daily" ]; then
+            npx tsx scripts/ingest.ts --job directory --trigger schedule
+            npx tsx scripts/ingest.ts --job history --trigger schedule
+          else
+            npx tsx scripts/ingest.ts --job "$JOB" --trigger schedule
+          fi
