@@ -2,7 +2,7 @@
 
 **How this was verified.** Endpoints were tested live on 2026-12-01 and 2026-12-02 (UTC) with the scripts in [`scripts/audit/`](../scripts/audit) (raw results in `audit-report.json`, `audit-deep.json`, `audit-extra.json`). They were then exercised end to end by the **Live verification** GitHub Actions workflow, which runs the real ingestion pipeline against the real providers into a throw-away PostgreSQL and publishes the logs, a report, recorded responses and a database dump to the [`ci-evidence`](https://github.com/thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-/tree/ci-evidence) branch. Recorded responses, each with its URL, fetch time, HTTP status and SHA-256, are committed in [`tests/fixtures/recorded/`](../tests/fixtures/recorded).
 
-"Verified" below means a response was actually fetched and parsed, not that the documentation says it exists. Results reflect the CI run of 2026-12-02 20:40 UTC unless stated otherwise.
+"Verified" below means a response was actually fetched and parsed, not that the documentation says it exists. Per-source results are from the CI runs of 2026-12-02 20:40 UTC and 2026-12-03 04:47 UTC (after the IXPDB fix), as stated in each row.
 
 The longer per-source notes from the first audit are in [`research/source-capability-matrix.md`](research/source-capability-matrix.md).
 
@@ -11,11 +11,11 @@ The longer per-source notes from the first audit are in [`research/source-capabi
 | Provider | Data type | Verification | Used for |
 |---|---|---|---|
 | PeeringDB | Directory, facilities, members, port speeds | Verified | Exchanges, coordinates, ASNs, provisioned capacity |
-| Euro-IX IXPDB | Directory + traffic/IX-F URL registry | Verified (ingestion bug fixed 2026-12-03, see below) | Exchanges, discovery of traffic and IX-F endpoints |
+| Euro-IX IXPDB | Directory + traffic/IX-F URL registry | Verified (healthy in CI after the 2026-12-03 fix) | Exchanges, discovery of traffic and IX-F endpoints |
 | Packet Clearing House | Directory + periodic traffic snapshots | Verified | Exchanges, coordinates, RECENT/HISTORICAL snapshots |
-| IX-F Member Export | Members, port speeds | Verified (12/12 sampled URLs) | Members, provisioned capacity |
-| IXP Manager Grapher | Measured traffic (directional, 5 min) | Verified (54/68 IXPDB-listed endpoints in audit) | Live and historical traffic |
-| DE-CIX traffic API | Measured traffic (aggregate, 5 min) | Verified for 15–16 of 25 locations | Live and historical traffic |
+| IX-F Member Export | Members, port speeds | Verified: 214 of 285 exports in CI 2026-12-03 | Members, provisioned capacity |
+| IXP Manager Grapher | Measured traffic (directional, 5 min) | Verified: 55 of 72 feeds in CI 2026-12-03 | Live and historical traffic |
+| DE-CIX traffic API | Measured traffic (aggregate, 5 min) | Verified: 12–16 of 25 locations, varying between runs | Live and historical traffic |
 | Internet Society Pulse | IXP statistics | Unavailable without token (HTTP 401) | Not used until a token is provided |
 | CAIDA AS Rank / IXP dataset | Routing / topology metadata | Tested | Not ingested (not traffic) |
 | RIPEstat | ASN metadata, RIS peers | Tested (slow on large ASNs) | Not ingested (not traffic) |
@@ -52,7 +52,7 @@ The longer per-source notes from the first audit are in [`research/source-capabi
 | Refresh frequency | Daily |
 | Rate limits | None observed |
 | Licensing | Euro-IX IXPDB terms; attribution |
-| Verification | **Tested.** 1,144 providers, 403 IX-F export URLs, 68 entries in `/traffic/list` |
+| Verification | **Tested.** 1,144 providers, 403 IX-F export URLs, 68 entries in `/traffic/list`. Ingestion healthy in CI 2026-12-03. |
 | Limitations | Hosts no traffic values. No coordinates. Returns zeroed placeholder records (id 0) that are dropped. **Five PeeringDB ids are claimed by two providers each** (e.g. two Barcelona-IX records); this made GIXO's ingestion fail in the 2026-12-02 CI run (`ON CONFLICT DO UPDATE cannot affect row a second time`). Fixed on 2026-12-03 by merging per exchange; covered by a regression test replaying the recorded response. |
 
 ### Packet Clearing House (PCH)
@@ -84,7 +84,7 @@ The longer per-source notes from the first audit are in [`research/source-capabi
 | Refresh frequency | Daily |
 | Rate limits | Per operator; GIXO fetches each URL once per day with concurrency 6 |
 | Licensing | Published by each operator |
-| Verification | **Tested.** 12 of 12 sampled URLs returned valid JSON (e.g. AMS-IX 1,114 members across 14 exchanges, IX Australia 270, AKL-IX 108) |
+| Verification | **Tested.** Audit: 12 of 12 sampled URLs valid (e.g. AMS-IX 1,114 members across 14 exchanges, IX Australia 270, AKL-IX 108). CI 2026-12-03: 285 export URLs discovered, 214 verified, 66 failing, 5 forbidden. |
 | Limitations | One URL can describe several exchanges; GIXO indexes by `ixp_list` and fetches each URL once. Port speed is capacity, not traffic. |
 
 ### IXP Manager Grapher
@@ -100,8 +100,8 @@ The longer per-source notes from the first audit are in [`research/source-capabi
 | Refresh frequency | 5-minute samples; GIXO fetches `day` every 15 minutes, longer periods daily |
 | Rate limits | Not published; GIXO uses concurrency 8 across hosts with per-host spacing |
 | Licensing | Published by each operator |
-| Verification | **Tested.** Audit: 54 of 68 `/traffic/list` endpoints returned valid series, 14 failed (403, 503, DNS, timeout). CI 2026-12-02: 4 healthy sources ingested (FL-IX, IX CDE, MMIX Yangon, NVL-IX) and 2 forbidden (Community IX Atlanta and Nova); the rest were not discovered because the IXPDB step failed (fixed). |
-| Limitations | Values are already bits/s (verified in IXP Manager's `Mrtg.php`). Some endpoints return all-zero rows for unused ports, or years-old data (e.g. `exchange7.net`, last sample 2016); these are classified by content, not by HTTP status. |
+| Verification | **Tested.** Audit: 54 of 68 `/traffic/list` endpoints returned valid series, 14 failed (403, 503, DNS, timeout). CI 2026-12-02: only 6 feeds discovered because the IXPDB step failed. CI 2026-12-03 (after the fix): 72 feeds discovered, 55 verified, 49 healthy, 1 stale, 13 failing, 4 forbidden; 48 exchanges LIVE from this provider. |
+| Limitations | Values are already bits/s (verified in IXP Manager's `Mrtg.php`). Feeds can contain single-sample counter spikes, stored as published (see README). Some endpoints return all-zero rows for unused ports, or years-old data (e.g. `exchange7.net`, last sample 2016); these are classified by content, not by HTTP status. |
 
 ### DE-CIX public traffic API
 
@@ -116,7 +116,7 @@ The longer per-source notes from the first audit are in [`research/source-capabi
 | Refresh frequency | 5-minute points on `2days`; GIXO fetches every 15 minutes |
 | Rate limits | Not published; GIXO spaces requests 0.5 s apart |
 | Licensing | DE-CIX website terms; attribution |
-| Verification | **Tested.** CI 2026-12-02: 14 locations healthy (FRA, DFW, DUS, HAM, IST, LEJ, LIS, MRS, MUC, PHX, PMO, RIC, RIO, SAO), 2 stale (MAD, NYC), 3 returned 403 on their last call (ASE, BCN, ORD), 6 returned 400 (no traffic API for that location: ATH, BGW, BWN, JKT, KUL, PEN). The `1year` series returned 403 for Frankfurt when recorded. |
+| Verification | **Tested.** CI 2026-12-02: 14 locations healthy (FRA, DFW, DUS, HAM, IST, LEJ, LIS, MRS, MUC, PHX, PMO, RIC, RIO, SAO), 2 stale (MAD, NYC), 3 returned 403 on their last call (ASE, BCN, ORD), 6 returned 400 (no traffic API for that location: ATH, BGW, BWN, JKT, KUL, PEN). The `1year` series returned 403 for Frankfurt when recorded. CI 2026-12-03: 12 healthy, 7 forbidden on their last call, 6 with no API; 12 locations LIVE. |
 | Limitations | Total only, no in/out split: stored with inbound and outbound as N/A. A source's health shows its most recent call, so a 403 on a history period can mark a location restricted even though its 2-day series works. |
 
 ### Internet Society Pulse

@@ -17,17 +17,18 @@ Every number comes from a stored, timestamped record with a named source. If som
 
 ## Verified status
 
-From the CI live-verification run of 2026-12-02 20:40 UTC (real providers, full report on the [`ci-evidence`](https://github.com/thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-/tree/ci-evidence) branch):
+From the CI live-verification run of **2026-12-03 04:47 UTC** (commit `3f96a59`; real providers, throw-away database; full report, logs and database dump on the [`ci-evidence`](https://github.com/thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-/tree/ci-evidence) branch):
 
 | | |
 |---|---|
-| Canonical exchanges | 1,811 (1,400 with coordinates) |
-| Memberships / distinct ASNs | 57,223 / 17,963 |
-| Traffic measurements stored | 26,715, covering 25 exchanges with measured time series |
-| LIVE at run time | 15 exchanges (DE-CIX ×10, FL-IX, IX CDE, MMIX Yangon, NVL-IX…) |
+| Canonical exchanges | 1,811 (1,399 with coordinates) |
+| Memberships / distinct ASNs | 84,907 / 21,397 |
+| Data sources discovered / verified | 387 / 285 (72 IXP Manager traffic feeds, 25 DE-CIX locations, 285 IX-F exports) |
+| Traffic measurements stored | 95,839, covering **68 exchanges** with measured time series (back to 2015 where operators publish it) |
+| LIVE at run time | **60 exchanges** in 29 countries, e.g. DE-CIX Frankfurt, GNM-IX, NAPAfrica Johannesburg, FL-IX, LONAP, INEX, BCIX, BKNIX, CRIX, UIXP |
 | Invariant checks | 9 of 9 passed |
 
-That run also exposed a bug: the IXPDB directory step failed on duplicate PeeringDB ids in IXPDB's data, so most IXP Manager feeds were never discovered (the original endpoint audit found 54 working ones). Fixed on 2026-12-03 with a regression test; the next CI run should show far more monitored exchanges.
+The previous run (2026-12-02) had only 15 LIVE exchanges because the IXPDB step failed on duplicate PeeringDB ids in IXPDB's own data, so most IXP Manager feeds were never discovered. That was fixed on 2026-12-03, with a regression test that replays the real IXPDB response.
 
 ## Stack
 
@@ -68,6 +69,7 @@ npm run dev
 - **Large exchanges without open feeds** (AMS-IX, LINX, IX.br and others) are METADATA ONLY; GIXO does not scrape graph images.
 - **GitHub Actions scheduling** is best-effort; use a persistent worker for steadier LIVE status.
 - **Source health** reflects a source's most recent call, so a failing history period can mark a location restricted even when its live series works.
+- **Published glitches are kept as published.** Operator feeds occasionally contain single-sample counter spikes (e.g. one GNM-IX 5-minute point at 30.7 Tbps inbound vs 5.2 Tbps outbound, between samples of ~13 Tbps). GIXO stores what the source published and does not yet flag these, so "peak" values can be inflated by them. Spike flagging (kept, but excluded from peaks) is the next planned improvement.
 
 ## Licences and attribution
 
