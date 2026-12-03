@@ -6,6 +6,79 @@ GIXO collects, stores and visualises publicly available data about Internet Exch
 
 Every number comes from a stored, timestamped record with a named source. If something is not known it is shown as **N/A**. GIXO generates no traffic values, no simulated history, and does not count unmonitored exchanges as zero. The traffic it shows is the traffic of a **published sample** of exchanges, not of the internet as a whole. See [Methodology](docs/METHODOLOGY.md).
 
+> **In one line:** GIXO automatically collects public data on internet exchanges worldwide every 15 minutes, stores it in a Neon Postgres database, and shows it on a dashboard. Every number is real and timestamped, and a separate GitHub check re-tests the pipeline against live sources on every change.
+
+## How it works
+
+An Internet Exchange Point (IXP) is a place where networks connect and swap traffic directly. GIXO collects what IXPs and IXP registries publish, stores it, and shows it.
+
+```mermaid
+flowchart TD
+    A["Public data sources<br/>PeeringDB · IXPDB · PCH · DE-CIX · IXP Manager"] --> B
+    B["Scheduled ingestion<br/>GitHub Actions · every 15 min + daily"] --> C
+    C[("Neon database<br/>Postgres · stores everything")] --> D
+    D["Website<br/>Next.js on Vercel · reads only"] --> E(["Visitors"])
+
+    F["Live verification<br/>GitHub Actions · on every push"] -.-> G[("Temporary database<br/>thrown away after the test")]
+    A -.-> F
+```
+
+The solid path is the running system. The dotted path is a safety check that never touches the real database.
+
+### The four parts
+
+| Part | What it does | Where |
+|---|---|---|
+| **Data sources** | GIXO owns no data. PeeringDB, Euro-IX IXPDB and Packet Clearing House provide the list of exchanges, locations and members. DE-CIX and exchanges running IXP Manager publish live traffic. | External, public |
+| **Ingestion** | Fetches each source, validates the response, converts units to bits/s and times to UTC, and saves it. One small *adapter* per source, so new sources plug in without rewriting anything. | `src/lib/ingestion/`, run by GitHub Actions |
+| **Database** | Holds exchanges, members, every traffic measurement, and a health record per source (responded? how fast? what error?). | Neon Postgres |
+| **Website** | Reads the database and shows it: overview, world map, exchange profiles, traffic charts, data sources, system health, methodology. Visitors never call the data sources directly. | `src/app/`, Vercel |
+
+### The GitHub workflows
+
+There are only **two** workflows. The Actions tab shows many different run names because GitHub labels each run with the commit message or pull request title that triggered it. Every run is one of these two:
+
+| Workflow | When it runs | What it does | Touches the real database? |
+|---|---|---|---|
+| **Scheduled ingestion** ([`ingest.yml`](.github/workflows/ingest.yml)) | Every 15 min (`traffic`), daily at 02:23 UTC (`directory` + `history`), or by hand via **Run workflow** | The real worker. Fetches fresh data and writes it to Neon using the `DATABASE_URL` repository secret. | **Yes** |
+| **Live verification** ([`live-verification.yml`](.github/workflows/live-verification.yml)) | Every push to `main` or `gixo-build` | Starts a temporary empty database, runs the full ingestion against the real sources, and checks nine rules (no negative traffic, no future timestamps, nothing LIVE without a sample under 30 min old, no two exchanges merged into one…). Publishes the report to the `ci-evidence` branch, then discards the database. | No |
+
+Manual ingestion jobs:
+
+| Job | Fetches |
+|---|---|
+| `directory` | Exchange list, locations, members, discovery of traffic feeds (run this first on an empty database) |
+| `history` | Week / month / year traffic history, then daily and monthly summaries |
+| `traffic` | The latest 5-minute traffic samples |
+
+A run marked *cancelled* was replaced by a newer push. A job marked *partial* finished, but a few individual feeds refused or timed out; those are listed on the site's Data Sources page.
+
+### Branches
+
+| Branch | Purpose |
+|---|---|
+| `main` | The official version. Scheduled ingestion runs from here; the website deploys from here. |
+| `gixo-build` | Development branch. Changes are pushed here, then merged into `main` with a pull request. |
+| `ci-evidence` | Not code: the reports, recorded provider responses and database snapshot written by Live verification. |
+
+### Pull request history
+
+| PR | Direction | What it did |
+|---|---|---|
+| #1 | `gixo-build` → `main` | Brought the whole application into `main` (before this, `main` held only the research documents). |
+| #2 | `main` → `gixo-build` | Merged in the opposite direction by mistake. Harmless; it only updated the development branch. |
+| #3 | `gixo-build` → `main` | Brought the Neon database wiring into `main`. After this, scheduled ingestion ran successfully against Neon. |
+
+### How the project was built
+
+1. **Researched the data first.** Tested every candidate source live and recorded what each really provides, and what it doesn't ([data source audit](docs/DATA_SOURCE_AUDIT.md)).
+2. **Built the system:** database schema, one adapter per source, the ingestion job, the website, 40 automated tests.
+3. **Verified on real data** through the Live verification workflow, and fixed what it exposed:
+   - IXPDB lists a few exchanges twice, which crashed the import. Fixing it raised live exchanges from 15 to about 60.
+   - The site could keep showing LIVE after data went stale. It now re-checks freshness on every page load.
+4. **Moved to Neon:** linked with the Neon CLI (`neon.ts`). The website uses Neon's pooled connection; the ingestion job uses the direct one.
+5. **Filled the production database** from GitHub Actions.
+
 ## What it does
 
 - **Discovers exchanges** from PeeringDB, Euro-IX IXPDB and Packet Clearing House, merging records only on strict evidence (shared PeeringDB id, or exact name + country + city).
@@ -16,6 +89,10 @@ Every number comes from a stored, timestamped record with a named source. If som
 - **Dashboard:** overview, world map, exchange directory and profiles, traffic analytics (1 h to 1 y), autonomous systems, data sources, research with CSV export, system health and methodology.
 
 ## Verified status
+
+**Production database (Neon)**, after the first scheduled ingestion runs on 2026-12-03: 1,811 exchanges, 106,511 traffic measurements, 68 exchanges with measured traffic history, 84,932 memberships, 387 data sources tracked, 48 exchanges LIVE at the time of checking.
+
+**Live verification (CI)**
 
 From the CI live-verification run of **2026-12-03 04:47 UTC** (commit `3f96a59`; real providers, throw-away database; full report, logs and database dump on the [`ci-evidence`](https://github.com/thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-/tree/ci-evidence) branch):
 
@@ -63,7 +140,7 @@ npm run dev
 
 ## Outstanding work and known limitations
 
-- **Not yet deployed.** A production `DATABASE_URL` and a Vercel project are needed; see [Deployment](docs/DEPLOYMENT.md).
+- **Website not yet on Vercel.** The Neon database is live and being filled; the Vercel project still needs to be created with the pooled `DATABASE_URL`. See [Deployment](docs/DEPLOYMENT.md).
 - **Internet Society Pulse** needs an API token (`ISOC_PULSE_API_TOKEN`).
 - **DE-CIX** publishes totals only (no in/out). Some locations return 403, and the 1-year series returned 403 when recorded.
 - **Large exchanges without open feeds** (AMS-IX, LINX, IX.br and others) are METADATA ONLY; GIXO does not scrape graph images.
