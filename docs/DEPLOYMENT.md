@@ -6,10 +6,10 @@ GIXO has three parts: a PostgreSQL database, the ingestion worker, and the Next.
 
 | Part | Status |
 |---|---|
-| Code, tests, CI | On GitHub. 40 tests pass. The **Live verification** workflow runs on every push to `main` and `gixo-build`. |
+| Code, tests, CI | On GitHub (`main`). 40 tests pass. The **Live verification** workflow runs on every push to `main` and `gixo-build`. |
 | Live ingestion | **Verified in CI** against the real providers: 60 LIVE exchanges, 68 with measured history, 9/9 invariants (run of 2026-12-03 04:47 UTC; evidence on the `ci-evidence` branch). |
 | Production database | **Provisioned and migrated** on Neon (project `fragrant-sea-14892230`, branch `production`, Postgres 18), linked with `neon init` / `neon deploy` (`neon.ts`). Schema at migration 0004. No provider data yet: the first ingestion runs from GitHub Actions. |
-| Scheduled ingestion | Workflow is in place; it skips with a warning until the `DATABASE_URL` repository secret exists. |
+| Scheduled ingestion | **Running** from `main` with the `DATABASE_URL` secret; first `directory`, `history` and `traffic` runs succeeded on 2026-12-03. |
 | Vercel deployment | **Not deployed yet.** Needs the repository imported into a Vercel project with `DATABASE_URL`. |
 
 Nothing below has been done on your behalf; each step needs your accounts.
