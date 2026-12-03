@@ -92,7 +92,9 @@ All timestamps are `timestamptz` in UTC; all rates are `bigint` bits/s.
 | `source_raw_responses` | Latest raw response per source (excerpt, size, SHA-256), for the read-only viewer |
 | `exchanges_now` (view) | `exchanges` with status downgraded at read time when the newest sample has aged out. All read paths use it. |
 
-Migrations: `0001_init.sql` (schema), `0002_availability_snapshots.sql`, `0003_exchanges_now.sql`.
+Migrations: `0001_init.sql` (schema), `0002_availability_snapshots.sql`, `0003_exchanges_now.sql`, `0004_database_timezone_utc.sql`.
+
+**Connections.** `src/lib/db.ts` picks the pooled `DATABASE_URL` for web requests and the direct `DATABASE_URL_UNPOOLED` for scripts (migrations, worker, verification). The default driver is node-postgres (on Vercel its pool is attached with `attachDatabasePool`); `GIXO_DB_DRIVER=neon-websocket` switches to Neon's serverless driver over port 443.
 
 ## Scheduling
 

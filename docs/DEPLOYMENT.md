@@ -8,13 +8,37 @@ GIXO has three parts: a PostgreSQL database, the ingestion worker, and the Next.
 |---|---|
 | Code, tests, CI | On GitHub. 40 tests pass. The **Live verification** workflow runs on every push to `main` and `gixo-build`. |
 | Live ingestion | **Verified in CI** against the real providers: 60 LIVE exchanges, 68 with measured history, 9/9 invariants (run of 2026-12-03 04:47 UTC; evidence on the `ci-evidence` branch). |
-| Production database | **Not provisioned yet.** Needs a `DATABASE_URL` (Neon or Supabase). |
+| Production database | **Provisioned and migrated** on Neon (project `fragrant-sea-14892230`, branch `production`, Postgres 18), linked with `neon init` / `neon deploy` (`neon.ts`). Schema at migration 0004. No provider data yet: the first ingestion runs from GitHub Actions. |
 | Scheduled ingestion | Workflow is in place; it skips with a warning until the `DATABASE_URL` repository secret exists. |
 | Vercel deployment | **Not deployed yet.** Needs the repository imported into a Vercel project with `DATABASE_URL`. |
 
 Nothing below has been done on your behalf; each step needs your accounts.
 
 ## 1. Database
+
+### Neon (current setup)
+
+The repository is linked to Neon with the Neon CLI. `neon.ts` declares the services (Postgres only); `.neon` (git-ignored) pins the org, project and branch.
+
+```bash
+npm i -g neon
+neon login                 # or: echo "$NEON_API_KEY" | neon profile create DEFAULT --api-key -
+neon deploy                # applies neon.ts and writes DATABASE_URL + DATABASE_URL_UNPOOLED to .env.local
+npm run db:migrate         # uses DATABASE_URL_UNPOOLED (direct)
+```
+
+GIXO's scripts load `.env.local` automatically. Which string each part uses:
+
+| Part | Variable | Why |
+|---|---|---|
+| Web app (Vercel) | `DATABASE_URL` (pooled) | Many short requests; node-postgres pool attached with `attachDatabasePool` on Vercel |
+| Worker, migrations, `verify:data` | `DATABASE_URL_UNPOOLED` (direct), falling back to `DATABASE_URL` | Long batches and session state |
+
+The database default time zone is UTC (migration 0004), so pooled sessions are UTC too.
+
+If outbound port 5432 is blocked where you run the scripts, set `GIXO_DB_DRIVER=neon-websocket` to use Neon's serverless driver over port 443.
+
+### Other providers
 
 Either provider works; GIXO uses plain PostgreSQL (no extensions).
 
@@ -34,7 +58,7 @@ Free tiers are enough to start. Storage grows mainly with 5-minute samples; thos
 ### Option A: GitHub Actions (default, no extra hosting)
 
 1. GitHub → repository → Settings → Secrets and variables → Actions → New repository secret:
-   - `DATABASE_URL` (required)
+   - `DATABASE_URL` (required). For Neon, use the **direct** string, i.e. the `DATABASE_URL_UNPOOLED` value from `.env.local`.
    - `PEERINGDB_API_KEY` (optional, recommended)
    - `ISOC_PULSE_API_TOKEN` (optional)
 2. Actions → **Scheduled ingestion** → Run workflow → job `directory`, then `history`, then `traffic`. This seeds the database (directory takes a few minutes; PeeringDB is rate-limited).
@@ -58,7 +82,7 @@ Traffic every `GIXO_TRAFFIC_INTERVAL_SECONDS` (default 900), directory + history
 1. vercel.com → Add New → Project → import `thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-`.
 2. Framework preset: Next.js (detected). Build command `next build`.
 3. Environment variables:
-   - `DATABASE_URL` (required)
+   - `DATABASE_URL` (required): the **pooled** Neon string (`-pooler` host). Neon's Vercel integration can set this for you.
    - `GIXO_ADMIN_TOKEN` (optional): enables the Test Source / Refresh Source buttons, which require this token. Leave unset to disable them on a public site.
 4. Deploy. Pages render from the database; with no database configured they show a setup notice instead of data.
 
