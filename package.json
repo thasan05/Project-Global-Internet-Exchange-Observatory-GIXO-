@@ -17,7 +17,7 @@
     "ingest": "tsx scripts/ingest.ts",
     "ingest:directory": "tsx scripts/ingest.ts --job directory",
     "ingest:traffic": "tsx scripts/ingest.ts --job traffic",
-    "ingest:backfill": "tsx scripts/ingest.ts --job backfill",
+    "ingest:history": "tsx scripts/ingest.ts --job history",
     "worker": "tsx scripts/ingest.ts --loop",
     "fixtures:record": "tsx scripts/record-fixtures.ts",
     "verify:data": "tsx scripts/verify-data.ts"
