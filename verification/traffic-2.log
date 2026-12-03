@@ -1,0 +1,66 @@
+{
+  "jobId": 4,
+  "job": "traffic",
+  "status": "partial",
+  "sources": {
+    "ok": 55,
+    "failed": 10,
+    "skipped": 32
+  },
+  "rows": 207,
+  "requests": 65,
+  "failures": [
+    {
+      "sourceId": "decix:DFW",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:DUS",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:HAM",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:IST",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:LIS",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:MAD",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:MUC",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:NYC",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:RIO",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:SAO",
+      "error": "HTTP 403: access forbidden"
+    }
+  ],
+  "durationMs": 13185,
+  "statusCounts": {
+    "RECENT": 234,
+    "METADATA_ONLY": 1309,
+    "HISTORICAL": 212,
+    "LIVE": 48,
+    "UNAVAILABLE": 8
+  },
+  "aggregates": {
+    "daily": 177,
+    "monthly": 59
+  }
+}

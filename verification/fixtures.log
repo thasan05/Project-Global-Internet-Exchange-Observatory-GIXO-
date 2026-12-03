@@ -1,0 +1,28 @@
+
+> gixo@0.1.0 fixtures:record
+> tsx --env-file-if-exists=.env.local scripts/record-fixtures.ts
+
+.env.local not found. Continuing without it.
+.env.local not found. Continuing without it.
+200 ixpdb-provider-list 374062B
+200 ixpdb-traffic-list 7042B
+200 peeringdb-ix-IE-ZA-NZ 29969B
+200 peeringdb-ixfac-IE-ZA-NZ 2971B
+200 peeringdb-netixlan-IE-ZA-NZ 265598B
+200 peeringdb-fac-IE-ZA-NZ 26058B
+200 pch-directory-active 469072B
+200 grapher-inex-infra1-day 48122B
+200 grapher-inex-infra1-week 108242B
+200 grapher-inex-infra1-year 252736B
+200 grapher-napafrica-infra1-day 49478B
+200 grapher-exchange7-day 46522B
+ERR grapher-gabix-infra2-day fetch failed
+403 decix-fra-2days 77505B
+403 decix-fra-1year 77505B
+200 decix-locations-html 156890B
+200 decix-frankfurt-statistics-html 92014B
+200 ixf-3am 30627B
+200 ixf-ix-nz 48310B
+401 isoc-pulse-ixp-stats-noauth 26B
+200 isoc-pulse-openapi 83598B
+200 ixpmanager-mrtg-php 7260B

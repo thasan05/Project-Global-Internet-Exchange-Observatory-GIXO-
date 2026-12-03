@@ -1,0 +1,1633 @@
+{
+  "generated_at": "2026-12-03T08:02:37.037Z",
+  "counts": {
+    "exchanges": 1811,
+    "refs": 3414,
+    "with_coords": 1399,
+    "sources": 387,
+    "verified_sources": 273,
+    "measurements": 90702,
+    "exchanges_with_timeseries": 59,
+    "memberships": 84935,
+    "distinct_asns": 21405,
+    "daily_aggregates": 17667,
+    "monthly_aggregates": 642,
+    "earliest_ts": "2015-02-11 00:00:00+00",
+    "latest_ts": "2026-12-03 08:02:11+00"
+  },
+  "byProvider": [
+    {
+      "provider": "decix",
+      "kind": "directory",
+      "sources": 1,
+      "verified": 1,
+      "healthy": 1,
+      "stale": 0,
+      "failing": 0,
+      "restricted": 0
+    },
+    {
+      "provider": "decix",
+      "kind": "traffic",
+      "sources": 25,
+      "verified": 0,
+      "healthy": 0,
+      "stale": 0,
+      "failing": 14,
+      "restricted": 11
+    },
+    {
+      "provider": "isoc_pulse",
+      "kind": "enrichment",
+      "sources": 1,
+      "verified": 0,
+      "healthy": 0,
+      "stale": 0,
+      "failing": 0,
+      "restricted": 1
+    },
+    {
+      "provider": "ixf",
+      "kind": "membership",
+      "sources": 285,
+      "verified": 214,
+      "healthy": 209,
+      "stale": 0,
+      "failing": 66,
+      "restricted": 5
+    },
+    {
+      "provider": "ixpdb",
+      "kind": "directory",
+      "sources": 1,
+      "verified": 1,
+      "healthy": 1,
+      "stale": 0,
+      "failing": 0,
+      "restricted": 0
+    },
+    {
+      "provider": "ixp_manager",
+      "kind": "traffic",
+      "sources": 72,
+      "verified": 55,
+      "healthy": 49,
+      "stale": 1,
+      "failing": 13,
+      "restricted": 4
+    },
+    {
+      "provider": "pch",
+      "kind": "directory",
+      "sources": 1,
+      "verified": 1,
+      "healthy": 1,
+      "stale": 0,
+      "failing": 0,
+      "restricted": 0
+    },
+    {
+      "provider": "peeringdb",
+      "kind": "directory",
+      "sources": 1,
+      "verified": 1,
+      "healthy": 1,
+      "stale": 0,
+      "failing": 0,
+      "restricted": 0
+    }
+  ],
+  "statusCounts": [
+    {
+      "status": "METADATA_ONLY",
+      "n": 1309
+    },
+    {
+      "status": "RECENT",
+      "n": 234
+    },
+    {
+      "status": "HISTORICAL",
+      "n": 212
+    },
+    {
+      "status": "LIVE",
+      "n": 48
+    },
+    {
+      "status": "UNAVAILABLE",
+      "n": 8
+    }
+  ],
+  "checks": [
+    {
+      "name": "exchanges discovered",
+      "ok": true,
+      "detail": "1811 canonical exchanges"
+    },
+    {
+      "name": "at least one genuine traffic time-series ingested",
+      "ok": true,
+      "detail": "59 exchanges with measured time-series"
+    },
+    {
+      "name": "no negative rates",
+      "ok": true,
+      "detail": "0 rows"
+    },
+    {
+      "name": "aggregate-only feeds never split into in/out",
+      "ok": true,
+      "detail": "0 rows"
+    },
+    {
+      "name": "directional feeds never get a synthetic total",
+      "ok": true,
+      "detail": "0 rows"
+    },
+    {
+      "name": "LIVE only with a real sample < 30 min old",
+      "ok": true,
+      "detail": "0 violations"
+    },
+    {
+      "name": "no future timestamps",
+      "ok": true,
+      "detail": "0 rows"
+    },
+    {
+      "name": "unit sanity: no time-series exceeds 100 Tbps",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "no two PeeringDB IXs merged into one exchange",
+      "ok": true,
+      "detail": "0 exchanges"
+    }
+  ],
+  "live": [
+    {
+      "name": "GNM-IX",
+      "country": "NL",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 8971174730750,
+      "outbound_bps": 9824356811757,
+      "total_bps": null
+    },
+    {
+      "name": "NAPAfrica IX Johannesburg",
+      "country": "ZA",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:56:23+00",
+      "inbound_bps": 4635369510432,
+      "outbound_bps": 4646649675080,
+      "total_bps": null
+    },
+    {
+      "name": "LONAP",
+      "country": "GB",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:12+00",
+      "inbound_bps": 1635113520200,
+      "outbound_bps": 1637883199632,
+      "total_bps": null
+    },
+    {
+      "name": "FL-IX",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 1271482129258,
+      "outbound_bps": 1271723868782,
+      "total_bps": null
+    },
+    {
+      "name": "Frys-IX",
+      "country": "NL",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 1260775260279,
+      "outbound_bps": 1264771643560,
+      "total_bps": null
+    },
+    {
+      "name": "NAPAfrica IX Cape Town",
+      "country": "ZA",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:56:23+00",
+      "inbound_bps": 1210765688592,
+      "outbound_bps": 1226106825768,
+      "total_bps": null
+    },
+    {
+      "name": "Speed-IX",
+      "country": "NL",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 650120858087,
+      "outbound_bps": 648089137744,
+      "total_bps": null
+    },
+    {
+      "name": "BCIX",
+      "country": "DE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:02:05+00",
+      "inbound_bps": 597310604048,
+      "outbound_bps": 597628015280,
+      "total_bps": null
+    },
+    {
+      "name": "INEX LAN1",
+      "country": "IE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:01:02+00",
+      "inbound_bps": 567047184232,
+      "outbound_bps": 567084604168,
+      "total_bps": null
+    },
+    {
+      "name": "Namex Rome",
+      "country": "IT",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 496763512064,
+      "outbound_bps": 497059964912,
+      "total_bps": null
+    },
+    {
+      "name": "BKNIX (Thailand)",
+      "country": "TH",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:02:11+00",
+      "inbound_bps": 391105710208,
+      "outbound_bps": 379758825160,
+      "total_bps": null
+    },
+    {
+      "name": "GR-IX::Athens",
+      "country": "GR",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 382447504472,
+      "outbound_bps": 382339726480,
+      "total_bps": null
+    },
+    {
+      "name": "Ninja-IX Phoenix",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 351365486632,
+      "outbound_bps": 351222213824,
+      "total_bps": null
+    },
+    {
+      "name": "AIX",
+      "country": "ID",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 321786534128,
+      "outbound_bps": 297605404888,
+      "total_bps": null
+    },
+    {
+      "name": "NAPAfrica IX Durban",
+      "country": "ZA",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:56:23+00",
+      "inbound_bps": 296606957080,
+      "outbound_bps": 296332823328,
+      "total_bps": null
+    },
+    {
+      "name": "MINAP Milan",
+      "country": "IT",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 291447638345,
+      "outbound_bps": 291191018558,
+      "total_bps": null
+    },
+    {
+      "name": "CRIX",
+      "country": "CR",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 206005349480,
+      "outbound_bps": 207199548272,
+      "total_bps": null
+    },
+    {
+      "name": "Ohio IX",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 183774296003,
+      "outbound_bps": 181474429758,
+      "total_bps": null
+    },
+    {
+      "name": "INEX LAN2",
+      "country": "IE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:01:02+00",
+      "inbound_bps": 166833684656,
+      "outbound_bps": 166829778088,
+      "total_bps": null
+    },
+    {
+      "name": "Hong Kong Global Internet Exchange",
+      "country": "HK",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 154297761264,
+      "outbound_bps": 154047922216,
+      "total_bps": null
+    },
+    {
+      "name": "MMIX Yangon",
+      "country": "MM",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 141129542081,
+      "outbound_bps": 132168515291,
+      "total_bps": null
+    },
+    {
+      "name": "Stuttgart-IX",
+      "country": "DE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 141120286672,
+      "outbound_bps": 141179803416,
+      "total_bps": null
+    },
+    {
+      "name": "CIX",
+      "country": "HR",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 111602230278,
+      "outbound_bps": 111539412215,
+      "total_bps": null
+    },
+    {
+      "name": "NAP.EC - UIO",
+      "country": "EC",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 59433393312,
+      "outbound_bps": 59806720680,
+      "total_bps": null
+    },
+    {
+      "name": "InteRed Panama",
+      "country": "PA",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:58:27+00",
+      "inbound_bps": 52595320968,
+      "outbound_bps": 51141697176,
+      "total_bps": null
+    },
+    {
+      "name": "PIT DOMINICANO",
+      "country": "DO",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 52219452784,
+      "outbound_bps": 57345163400,
+      "total_bps": null
+    },
+    {
+      "name": "NAPVE CCS",
+      "country": "VE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:18+00",
+      "inbound_bps": 41807277312,
+      "outbound_bps": 41865582688,
+      "total_bps": null
+    },
+    {
+      "name": "UIXP",
+      "country": "UG",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:57:40+00",
+      "inbound_bps": 30112241136,
+      "outbound_bps": 30130302440,
+      "total_bps": null
+    },
+    {
+      "name": "NAP.EC - GYE",
+      "country": "EC",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 27539410448,
+      "outbound_bps": 27539581128,
+      "total_bps": null
+    },
+    {
+      "name": "IX CDE SOCIEDAD ANONIMA",
+      "country": "PY",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 24491651008,
+      "outbound_bps": 24373504616,
+      "total_bps": null
+    },
+    {
+      "name": "Ninja-IX Las Vegas",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 24182746608,
+      "outbound_bps": 24182795384,
+      "total_bps": null
+    },
+    {
+      "name": "DO-IX",
+      "country": "DE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 20770481464,
+      "outbound_bps": 5236178544,
+      "total_bps": null
+    },
+    {
+      "name": "PIT Bolivia",
+      "country": "BO",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 11185495472,
+      "outbound_bps": 11163068528,
+      "total_bps": null
+    },
+    {
+      "name": "GR-IX::Thessaloniki",
+      "country": "GR",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 9679207800,
+      "outbound_bps": 9676198392,
+      "total_bps": null
+    },
+    {
+      "name": "IXpy",
+      "country": "PY",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 8123832080,
+      "outbound_bps": 6931304872,
+      "total_bps": null
+    },
+    {
+      "name": "NNENIX",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:01:16+00",
+      "inbound_bps": 4650391736,
+      "outbound_bps": 4642446072,
+      "total_bps": null
+    },
+    {
+      "name": "DD-IX",
+      "country": "DE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:00:00+00",
+      "inbound_bps": 4284464789,
+      "outbound_bps": 4282786313,
+      "total_bps": null
+    },
+    {
+      "name": "STIX.DO",
+      "country": "DO",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:50:00+00",
+      "inbound_bps": 2840350479,
+      "outbound_bps": 4834956883,
+      "total_bps": null
+    },
+    {
+      "name": "NVL-IX",
+      "country": "GR",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 338694200,
+      "outbound_bps": 540347464,
+      "total_bps": null
+    },
+    {
+      "name": "Ninja-IX Richmond",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 323058088,
+      "outbound_bps": 323066960,
+      "total_bps": null
+    },
+    {
+      "name": "Ninja-IX Dallas",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 169475760,
+      "outbound_bps": 169629072,
+      "total_bps": null
+    },
+    {
+      "name": "SBH-IX",
+      "country": "BL",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 142066200,
+      "outbound_bps": 483554744,
+      "total_bps": null
+    },
+    {
+      "name": "INEX Cork",
+      "country": "IE",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:01:02+00",
+      "inbound_bps": 111148040,
+      "outbound_bps": 111262792,
+      "total_bps": null
+    },
+    {
+      "name": "Harare IX",
+      "country": "ZW",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 97141128,
+      "outbound_bps": 97771808,
+      "total_bps": null
+    },
+    {
+      "name": "BKNIX Chiang Mai (Thailand)",
+      "country": "TH",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 08:02:11+00",
+      "inbound_bps": 24802992,
+      "outbound_bps": 21616336,
+      "total_bps": null
+    },
+    {
+      "name": "BFIX Bobo-Dioulasso",
+      "country": "BF",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 10045848,
+      "outbound_bps": 31246904,
+      "total_bps": null
+    },
+    {
+      "name": "VIX.VU",
+      "country": "VU",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 279856,
+      "outbound_bps": 99144,
+      "total_bps": null
+    },
+    {
+      "name": "Ninja-IX Sacramento",
+      "country": "US",
+      "provider": "ixp_manager",
+      "ts": "2026-12-03 07:55:00+00",
+      "inbound_bps": 48880,
+      "outbound_bps": 245544,
+      "total_bps": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "decix:ASE",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": null,
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:ATH",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:BCN",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:BGW",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:BWN",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:DFW",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:DUS",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:FRA",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:HAM",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:IST",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:JKT",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:KUL",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:LEJ",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:LIS",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:MAD",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:MRS",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:MUC",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:NYC",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:ORD",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:PEN",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:PHX",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:PMO",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:RIC",
+      "provider": "decix",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 400,
+      "last_error": "http: HTTP 400",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 400"
+    },
+    {
+      "id": "decix:RIO",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "decix:SAO",
+      "provider": "decix",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": "2026-12-03 07:30:00+00",
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "ixp_manager:aix.area31.id/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:atl.communityix.org/grapher/ixp",
+      "provider": "ixp_manager",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": null,
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "ixp_manager:bfixmanager.bfix.bf/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "degraded",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": null,
+      "health_reason": "endpoint responds but published no non-zero samples (399 zero/empty rows)"
+    },
+    {
+      "id": "ixp_manager:bfixmanager.bfix.bf/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:hkgix.org/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:intwww.cix.hr/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ix.nap.africa/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:56:23+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ix.nap.africa/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:56:23+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ix.nap.africa/grapher/infrastructure?id=3",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:56:23+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixp.exchange7.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "stale",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2016-02-11 07:03:36+00",
+      "health_reason": "newest sample is 3948 days old"
+    },
+    {
+      "id": "ixp_manager:ixp.gabix.ga/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": null,
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "ixp_manager:ixpmanager.bknix.co.th/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:02:11+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.bknix.co.th/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:02:11+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.crix.cr/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.frys-ix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.gnm-ix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.mm-ix.net:9654/grapher/ixp",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.nap.com.ve/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:18+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.ohioix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmanager.sbh-ix.fr/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmng1.aeprovi.org.ec/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixpmng1.aeprovi.org.ec/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:ixp.nnenix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:01:16+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:manage.regpex.tr/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": 503,
+      "last_error": "http: HTTP 503",
+      "latest_observation_at": null,
+      "health_reason": "http: HTTP 503"
+    },
+    {
+      "id": "ixp_manager:manager.minap.it/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:manager.ropnix.com/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:my.fl-ix.net/grapher/ixp",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:my.namex.it/grapher/ixp?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:my.speed-ix.net/grapher/ixp?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:nova.communityix.org/grapher/ixp",
+      "provider": "ixp_manager",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": null,
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "ixp_manager:nvl-ix.com/grapher/ixp?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.andespark-ixp.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.cloudsingularity.exchange/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.dd-ix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.do-ix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.gr-ix.gr/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.gr-ix.gr/grapher/infrastructure?id=3",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.hix.org.zw/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.intered.org.pa/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:58:27+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.inter-ix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "restricted",
+      "verification": "restricted",
+      "last_http_status": 403,
+      "last_error": "HTTP 403: access forbidden",
+      "latest_observation_at": null,
+      "health_reason": "HTTP 403: access forbidden"
+    },
+    {
+      "id": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=4",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.ixcde.com.py/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ixcde.com.py/grapher/ixp?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ix.py/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ixsal.sv/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.lonap.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:00:12+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=10",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=13",
+      "provider": "ixp_manager",
+      "health": "degraded",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": null,
+      "health_reason": "endpoint responds but published no non-zero samples (399 zero/empty rows)"
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=15",
+      "provider": "ixp_manager",
+      "health": "degraded",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": null,
+      "health_reason": "endpoint responds but published no non-zero samples (399 zero/empty rows)"
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=6",
+      "provider": "ixp_manager",
+      "health": "degraded",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": null,
+      "health_reason": "endpoint responds but published no non-zero samples (399 zero/empty rows)"
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=7",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=8",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=9",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.pit.bo/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.pitdominicano.com/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.s-ix.de/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=3",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=4",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=5",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.stix.do/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:50:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.thescax.net/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "failing",
+      "verification": "unavailable",
+      "last_http_status": null,
+      "last_error": "network: network error: fetch failed",
+      "latest_observation_at": null,
+      "health_reason": "network: network error: fetch failed"
+    },
+    {
+      "id": "ixp_manager:portal.uixp.co.ug/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:57:40+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:portal.vix.vu/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 07:55:00+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:socios.ixgdl.com.mx/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "degraded",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": null,
+      "health_reason": "feed not linked to an exchange"
+    },
+    {
+      "id": "ixp_manager:www.bcix.de/ixp/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:02:05+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:www.inex.ie/ixp/grapher/infrastructure?id=1",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:01:02+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:www.inex.ie/ixp/grapher/infrastructure?id=2",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:01:02+00",
+      "health_reason": null
+    },
+    {
+      "id": "ixp_manager:www.inex.ie/ixp/grapher/infrastructure?id=3",
+      "provider": "ixp_manager",
+      "health": "healthy",
+      "verification": "verified",
+      "last_http_status": 200,
+      "last_error": null,
+      "latest_observation_at": "2026-12-03 08:01:02+00",
+      "health_reason": null
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "job_type": "directory",
+      "status": "partial",
+      "started_at": "2026-12-03 07:49:57.868662+00",
+      "finished_at": "2026-12-03 07:53:05.018736+00",
+      "sources": {
+        "ok": 217,
+        "failed": 72,
+        "skipped": 0
+      },
+      "rows": 32043,
+      "requests": 410
+    },
+    {
+      "id": 2,
+      "job_type": "traffic",
+      "status": "partial",
+      "started_at": "2026-12-03 07:53:05.541352+00",
+      "finished_at": "2026-12-03 07:54:03.439502+00",
+      "sources": {
+        "ok": 65,
+        "failed": 32,
+        "skipped": 0
+      },
+      "rows": 25538,
+      "requests": 123
+    },
+    {
+      "id": 3,
+      "job_type": "history",
+      "status": "partial",
+      "started_at": "2026-12-03 07:54:03.978254+00",
+      "finished_at": "2026-12-03 07:56:22.705527+00",
+      "sources": {
+        "ok": 160,
+        "failed": 89,
+        "skipped": 17
+      },
+      "rows": 64749,
+      "requests": 303
+    },
+    {
+      "id": 4,
+      "job_type": "traffic",
+      "status": "partial",
+      "started_at": "2026-12-03 08:02:23.246545+00",
+      "finished_at": "2026-12-03 08:02:36.430519+00",
+      "sources": {
+        "ok": 55,
+        "failed": 10,
+        "skipped": 32
+      },
+      "rows": 207,
+      "requests": 65
+    }
+  ]
+}

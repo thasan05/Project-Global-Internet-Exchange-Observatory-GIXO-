@@ -1,0 +1,383 @@
+{
+  "jobId": 3,
+  "job": "history",
+  "status": "partial",
+  "sources": {
+    "ok": 160,
+    "failed": 89,
+    "skipped": 17
+  },
+  "rows": 64749,
+  "requests": 303,
+  "failures": [
+    {
+      "sourceId": "ixp_manager:atl.communityix.org/grapher/ixp",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:ixp.gabix.ga/grapher/infrastructure?id=2",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:manage.regpex.tr/grapher/infrastructure?id=1",
+      "error": "http: HTTP 503"
+    },
+    {
+      "sourceId": "ixp_manager:manager.ropnix.com/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:nova.communityix.org/grapher/ixp",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:nvl-ix.com/grapher/ixp?id=1",
+      "error": "http: HTTP 500"
+    },
+    {
+      "sourceId": "ixp_manager:portal.andespark-ixp.net/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.cloudsingularity.exchange/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inter-ix.net/grapher/infrastructure?id=1",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=2",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=4",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.ixsal.sv/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=3",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=4",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=5",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.thescax.net/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:atl.communityix.org/grapher/ixp",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:ixp.gabix.ga/grapher/infrastructure?id=2",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:manage.regpex.tr/grapher/infrastructure?id=1",
+      "error": "http: HTTP 503"
+    },
+    {
+      "sourceId": "ixp_manager:manager.ropnix.com/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:nova.communityix.org/grapher/ixp",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:portal.andespark-ixp.net/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.cloudsingularity.exchange/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inter-ix.net/grapher/infrastructure?id=1",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=2",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.inx.net.za/grapher/infrastructure?id=4",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.ixsal.sv/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=3",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=4",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.sthix.net/grapher/infrastructure?id=5",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:portal.thescax.net/grapher/infrastructure?id=1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixp_manager:bfixmanager.bfix.bf/grapher/infrastructure?id=1",
+      "error": "too_large: response too large (8010934 bytes)"
+    },
+    {
+      "sourceId": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=13",
+      "error": "too_large: response too large (8010934 bytes)"
+    },
+    {
+      "sourceId": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=15",
+      "error": "too_large: response too large (8010934 bytes)"
+    },
+    {
+      "sourceId": "ixp_manager:portal.ninja-ix.net/grapher/infrastructure?id=6",
+      "error": "too_large: response too large (8010934 bytes)"
+    },
+    {
+      "sourceId": "decix:ASE",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:ATH",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:BCN",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:BGW",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:BWN",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:DFW",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:DUS",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:FRA",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:HAM",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:IST",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:JKT",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:KUL",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:LEJ",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:LIS",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:MAD",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:MRS",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:MUC",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:NYC",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:ORD",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:PEN",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:PHX",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:PMO",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:RIC",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:RIO",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:SAO",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:ASE",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "decix:ATH",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:BCN",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:BGW",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:BWN",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:DFW",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:DUS",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:FRA",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:HAM",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:IST",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:JKT",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:KUL",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:LEJ",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:LIS",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:MAD",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:MRS",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:MUC",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:NYC",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:ORD",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:PEN",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:PHX",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:PMO",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:RIC",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:RIO",
+      "error": "http: HTTP 400"
+    },
+    {
+      "sourceId": "decix:SAO",
+      "error": "http: HTTP 400"
+    }
+  ],
+  "durationMs": 138728,
+  "statusCounts": {
+    "RECENT": 224,
+    "METADATA_ONLY": 1309,
+    "HISTORICAL": 212,
+    "LIVE": 58,
+    "UNAVAILABLE": 8
+  },
+  "aggregates": {
+    "daily": 17667,
+    "monthly": 642
+  },
+  "pruned": 288
+}

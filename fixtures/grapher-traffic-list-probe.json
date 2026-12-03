@@ -1,0 +1,429 @@
+{
+ "provenance": {
+  "fetched_at": "2026-12-03T07:49:44.636Z",
+  "note": "status of every IXPDB traffic-list URL"
+ },
+ "body": [
+  {
+   "url": "https://www.inex.ie/ixp/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796283961
+  },
+  {
+   "url": "https://www.bcix.de/ixp/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796284025
+  },
+  {
+   "url": "https://portal.uixp.co.ug/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796284059
+  },
+  {
+   "url": "https://portal.sthix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.hix.org.zw/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixpmanager.bknix.co.th/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796284031
+  },
+  {
+   "url": "https://www.inex.ie/ixp/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796283961
+  },
+  {
+   "url": "https://www.inex.ie/ixp/grapher/infrastructure?id=3&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796283961
+  },
+  {
+   "url": "https://my.namex.it/grapher/ixp?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixpmanager.crix.cr/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.gr-ix.gr/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.gr-ix.gr/grapher/infrastructure?id=3&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://manager.minap.it/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ix.nap.africa/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283933
+  },
+  {
+   "url": "https://ix.nap.africa/grapher/infrastructure?id=3&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283933
+  },
+  {
+   "url": "https://ix.nap.africa/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283933
+  },
+  {
+   "url": "https://ixp.gabix.ga/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 403,
+   "points": null,
+   "newest": null
+  },
+  {
+   "url": "https://portal.sthix.net/grapher/infrastructure?id=4&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.sthix.net/grapher/infrastructure?id=3&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.sthix.net/grapher/infrastructure?id=5&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.intered.org.pa/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796284108
+  },
+  {
+   "url": "https://portal.do-ix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixpmanager.ohioix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://manager.ropnix.com/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.cloudsingularity.exchange/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://my.speed-ix.net/grapher/ixp?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://bfixmanager.bfix.bf/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://bfixmanager.bfix.bf/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.lonap.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796283912
+  },
+  {
+   "url": "https://portal.sthix.net/grapher/infrastructure?id=4&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.pit.bo/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=10&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=9&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=7&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=8&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=6&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixpmanager.frys-ix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=13&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ninja-ix.net/grapher/infrastructure?id=15&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ix.py/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.ixsal.sv/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://ixp.nnenix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796283976
+  },
+  {
+   "url": "https://portal.inx.net.za/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.inx.net.za/grapher/infrastructure?id=4&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.inx.net.za/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://ixpmanager.bknix.co.th/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796284031
+  },
+  {
+   "url": "https://portal.inter-ix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 403,
+   "points": null,
+   "newest": null
+  },
+  {
+   "url": "https://ixpmng1.aeprovi.org.ec/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixpmng1.aeprovi.org.ec/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.s-ix.de/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixpmanager.gnm-ix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://intwww.cix.hr/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://ixpmanager.sbh-ix.fr/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://socios.ixgdl.com.mx/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://portal.stix.do/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.dd-ix.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 400,
+   "newest": 1796283900
+  },
+  {
+   "url": "https://portal.andespark-ixp.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://portal.ixcde.com.py/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.thescax.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": null,
+   "points": null,
+   "newest": null,
+   "error": "fetch failed"
+  },
+  {
+   "url": "https://ixpmanager.nap.com.ve/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1796283908
+  },
+  {
+   "url": "https://aix.area31.id/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://hkgix.org/grapher/infrastructure?id=2&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.pitdominicano.com/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://ixp.exchange7.net/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 401,
+   "newest": 1455174216
+  },
+  {
+   "url": "https://nvl-ix.com/grapher/ixp?id=1&period=day&type=log&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://portal.vix.vu/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 200,
+   "points": 399,
+   "newest": 1796283600
+  },
+  {
+   "url": "https://manage.regpex.tr/grapher/infrastructure?id=1&type=log&period=day&category=bits",
+   "status": 503,
+   "points": null,
+   "newest": null
+  }
+ ]
+}

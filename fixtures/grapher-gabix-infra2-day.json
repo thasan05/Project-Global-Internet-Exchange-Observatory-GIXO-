@@ -1,0 +1,12 @@
+{
+ "provenance": {
+  "url": "https://ixp.gabix.ga/grapher/infrastructure?id=2&type=log&category=bits&period=day",
+  "fetched_at": "2026-12-03T07:47:31.763Z",
+  "http_status": null,
+  "content_type": null,
+  "bytes": 0,
+  "sha256": "",
+  "error": "fetch failed"
+ },
+ "body": null
+}

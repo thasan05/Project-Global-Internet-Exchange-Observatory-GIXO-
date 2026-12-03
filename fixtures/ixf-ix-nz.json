@@ -1,0 +1,4763 @@
+{
+ "provenance": {
+  "url": "https://portal.ix.nz/api/participants.json",
+  "fetched_at": "2026-12-03T07:49:45.895Z",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bytes": 48310,
+  "sha256": "60ac0f52d088e96828daa07fb198c1cb076419b8e6350385c37655650e745fe2"
+ },
+ "body": {
+  "timestamp": "2026-12-03T07:49:46.511881Z",
+  "version": "1.0",
+  "ixp_list": [
+   {
+    "ixp_id": 7,
+    "ixf_id": 586,
+    "peeringdb_id": 977,
+    "shortname": "AKL-IX",
+    "name": "New Zealand Internet Exchange, Auckland",
+    "vlan": [
+     {
+      "vlan_id": 0,
+      "ipv4": null,
+      "ipv6": null
+     }
+    ],
+    "switch": [
+     {
+      "id": 7,
+      "name": "pe1.akl4"
+     },
+     {
+      "id": 2,
+      "name": "pe3.akl1"
+     },
+     {
+      "id": 10,
+      "name": "pe1.akl5"
+     },
+     {
+      "id": 3,
+      "name": "pe2.akl3"
+     },
+     {
+      "id": 12,
+      "name": "pe1.akl3"
+     },
+     {
+      "id": 4,
+      "name": "pe2.akl2"
+     },
+     {
+      "id": 11,
+      "name": "pe2.akl1"
+     }
+    ],
+    "url": null,
+    "stats_api": null,
+    "support_email": null,
+    "support_phone": null,
+    "support_contact_hours": null,
+    "emergency_email": null,
+    "emergency_phone": null,
+    "emergency_contact_hours": null,
+    "billing_email": null,
+    "billing_phone": null,
+    "billing_contact_hours": null
+   },
+   {
+    "ixp_id": 8,
+    "ixf_id": 852,
+    "peeringdb_id": 2797,
+    "shortname": "CHC-IX",
+    "name": "New Zealand Internet Exchange, Christchurch",
+    "vlan": [
+     {
+      "vlan_id": 0,
+      "ipv4": null,
+      "ipv6": null
+     }
+    ],
+    "switch": [
+     {
+      "id": 13,
+      "name": "pe2.chc1"
+     },
+     {
+      "id": 14,
+      "name": "pe2.chc2"
+     }
+    ],
+    "url": null,
+    "stats_api": null,
+    "support_email": null,
+    "support_phone": null,
+    "support_contact_hours": null,
+    "emergency_email": null,
+    "emergency_phone": null,
+    "emergency_contact_hours": null,
+    "billing_email": null,
+    "billing_phone": null,
+    "billing_contact_hours": null
+   },
+   {
+    "ixp_id": 9,
+    "ixf_id": 1392,
+    "peeringdb_id": 3568,
+    "shortname": "WLG-IX",
+    "name": "New Zealand Internet Exchange, Wellington",
+    "vlan": [
+     {
+      "vlan_id": 0,
+      "ipv4": null,
+      "ipv6": null
+     }
+    ],
+    "switch": [
+     {
+      "id": 8,
+      "name": "pe1.wlg1"
+     },
+     {
+      "id": 9,
+      "name": "pe1.wlg2"
+     }
+    ],
+    "url": null,
+    "stats_api": null,
+    "support_email": null,
+    "support_phone": null,
+    "support_contact_hours": null,
+    "emergency_email": null,
+    "emergency_phone": null,
+    "emergency_contact_hours": null,
+    "billing_email": null,
+    "billing_phone": null,
+    "billing_contact_hours": null
+   }
+  ],
+  "member_list": [
+   {
+    "name": "PCH AS42",
+    "asnum": 42,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.78",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:2a:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Verizon - Asia-Pac",
+    "asnum": 703,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.4",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:2bf:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "AT&T AP",
+    "asnum": 2687,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.19",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:a7f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Netflix",
+    "asnum": 2906,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.76",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b5a:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.77",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b5a:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "PCH AS3856",
+    "asnum": 3856,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.98",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:f10:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cello",
+    "asnum": 4049,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.7",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:fd1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.10",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:fd1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.114",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:fd1:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.48",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:fd1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Telstra (International)",
+    "asnum": 4637,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.130",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:121d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Spark New Zealand Trading Ltd.",
+    "asnum": 4771,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.135",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:12a3:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vocus Communications",
+    "asnum": 4826,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.27",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:12da:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hurricane Electric",
+    "asnum": 6939,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.17",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1b1b:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Microsoft",
+    "asnum": 8075,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.23",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1f8b:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.99",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1f8b:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Netnod",
+    "asnum": 8674,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.26",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:21e2:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "KCCS",
+    "asnum": 9303,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.87",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:2457:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Massey University",
+    "asnum": 9433,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.47",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:24d9:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "One New Zealand Ltd.",
+    "asnum": 9500,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.10",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:251c:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.15",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:251c:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.64",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:251c:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 200000,
+        "if_type": "LAG"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.91",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:251c:0:4",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 200000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "2degrees Next Gen",
+    "asnum": 9790,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.3",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:263e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 40000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.5",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:263e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.3",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:263e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.79",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:263e:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Datacom Group",
+    "asnum": 10022,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.126",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:2726:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cato Networks",
+    "asnum": 13150,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.117",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:335e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Cloudflare",
+    "asnum": 13335,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.8",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:3417:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 14,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.24",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:3417:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.2",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:3417:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 200000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "SpaceX Starlink",
+    "asnum": 14593,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.120",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:3901:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 200000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Amazon.com",
+    "asnum": 16509,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.112",
+         "routeserver": false
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:407d:0:1",
+         "routeserver": false
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.113",
+         "routeserver": false
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:407d:0:2",
+         "routeserver": false
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "WorldxChange Communications Ltd",
+    "asnum": 17435,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.80",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:441b:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vector Fibre",
+    "asnum": 17492,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.11",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:4454:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Inspire Net Limited",
+    "asnum": 17705,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.8",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:4529:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.9",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:4529:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Fastcom Limited",
+    "asnum": 18015,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.21",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:465f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.37",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:465f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ACSData",
+    "asnum": 18119,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.7",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:46c7:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.46",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:46c7:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Xtreme Networks - AS18400",
+    "asnum": 18400,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.9",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:47e0:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.28",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:47e0:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Imperva",
+    "asnum": 19551,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.97",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:4c5f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Akamai Technologies",
+    "asnum": 20940,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.128",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:51cc:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.53",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:51cc:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 200000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ISC F-ROOT AKL1",
+    "asnum": 23710,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.61",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:6aae:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Plan B Group",
+    "asnum": 23838,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.6",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:5d1e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.22",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5d1e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Knossos Networks Limited",
+    "asnum": 24006,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.142",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5dc6:0:1",
+         "routeserver": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "DTS New Zealand Limited",
+    "asnum": 24183,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.14",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5e77:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Catalyst.NET",
+    "asnum": 24226,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.22",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:5ea2:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.133",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5ea2:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Kordia",
+    "asnum": 24324,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.15",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:5f04:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 14,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.12",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:5f04:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.74",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5f04:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "NETVALUELTD",
+    "asnum": 24459,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.89",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5f8b:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Virtutel",
+    "asnum": 24516,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.7",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:5fc4:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Akamai Prolexic DDoS Mitigation",
+    "asnum": 32787,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.122",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:8013:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Meta",
+    "asnum": 32934,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.118",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:80a6:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.119",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:80a6:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "REANNZ",
+    "asnum": 38022,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.12",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:9486:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 14,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.14",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:9486:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.50",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:9486:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "NZ TLD Anycast Cloud B",
+    "asnum": 38064,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.44",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:94b0:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Superloop",
+    "asnum": 38195,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.69",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:9533:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "WIC NZ Ltd",
+    "asnum": 38437,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.26",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:9625:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "CommunityDNS Ltd",
+    "asnum": 42909,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.21",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:a79d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Devoli",
+    "asnum": 45177,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.18",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:b079:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 14,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.3",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:b079:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.93",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b079:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "SiteHost",
+    "asnum": 45179,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.42",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b07b:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "UberGroup Ltd",
+    "asnum": 45230,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.40",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b0ae:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Lightwire Limited",
+    "asnum": 45267,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.4",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:b0d3:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.13",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:b0d3:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.103",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b0d3:0:2",
+         "routeserver": true
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.43",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b0d3:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Amuri.net",
+    "asnum": 45475,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.108",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b1a3:0:1",
+         "routeserver": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Auckland Grammar School",
+    "asnum": 45586,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.34",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b212:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "UniFone New Zealand",
+    "asnum": 45637,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.9",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:b245:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.84",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b245:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "InternetNZ",
+    "asnum": 45809,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.19",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:b2f1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.15",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:b2f1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zscaler AS53813",
+    "asnum": 53813,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.116",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d235:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.6",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d235:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Fastly, Inc.",
+    "asnum": 54113,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.16",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:d361:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.17",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:d361:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.17",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:d361:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.18",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:d361:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.63",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d361:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.65",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d361:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "NEGU",
+    "asnum": 54309,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.141",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d425:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Netskope",
+    "asnum": 55256,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.30",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d7d8:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "2talk",
+    "asnum": 55561,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.8",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d909:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ISPCO",
+    "asnum": 55785,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.4",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:d9e9:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.62",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:d9e9:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Mercury NZ",
+    "asnum": 55850,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.14",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:da2a:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 30000,
+        "if_type": "LAG"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.6",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:da2a:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.102",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:da2a:0:2",
+         "routeserver": true
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.67",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:da2a:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 200000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "BTG Networks",
+    "asnum": 56028,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.51",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:dadc:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Voyager Internet",
+    "asnum": 56030,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.11",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:dade:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.2",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:dade:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.71",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:dade:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Digital Island",
+    "asnum": 56186,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.5",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:db7a:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Anycast Global Backbone",
+    "asnum": 58511,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.32",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:e48f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Telnet Telecommunication Limited",
+    "asnum": 58610,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.68",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:e4f2:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vorco",
+    "asnum": 58666,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.25",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:e52a:0:2",
+         "routeserver": true
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.33",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:e52a:0:1",
+         "routeserver": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zappie Host",
+    "asnum": 61138,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.123",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:eed2:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "5G Networks",
+    "asnum": 63956,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.75",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:f9d4:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vetta Online Ltd",
+    "asnum": 64073,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.2",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:fa49:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.23",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:fa49:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.10",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:736:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Blue Reach Services",
+    "asnum": 64095,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.81",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:fa5f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "LANWorx Limited",
+    "asnum": 131291,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.13",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:db:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "REXNETWORKS",
+    "asnum": 131296,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.70",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:e0:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "PrimoWireless",
+    "asnum": 132255,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.49",
+         "routeserver": true
+        },
+        "ipv6": null
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "VelocityNet",
+    "asnum": 132268,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.29",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:4ac:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "MikiPro Ltd",
+    "asnum": 132347,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.38",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:4fb:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Wireless Nation",
+    "asnum": 132449,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.31",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:561:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 20000,
+        "if_type": "LAG"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "VpsCity",
+    "asnum": 132692,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.115",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:654:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 4,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.72",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:654:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Intellium Technology",
+    "asnum": 132722,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.131",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:672:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Network Solutions Group",
+    "asnum": 132847,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.109",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:6ef:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Full Flavour",
+    "asnum": 132857,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.16",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:6f9:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "OmniNet Ltd",
+    "asnum": 132881,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.39",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:711:0:1",
+         "routeserver": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Chorus NZ",
+    "asnum": 132898,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.104",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:2072:0:2",
+         "routeserver": true
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.96",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:2072:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Telesmart",
+    "asnum": 133075,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.20",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:2:7d3:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.41",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:7d3:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ashnet Limited",
+    "asnum": 133187,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.85",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:843:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "HI-TECH SOLUTIONS",
+    "asnum": 133399,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.127",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:917:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "PC Soft Limited",
+    "asnum": 133451,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.24",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:94b:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hoopla Hosting",
+    "asnum": 133950,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.107",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:b3e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Leaptel",
+    "asnum": 134090,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.139",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:bca:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gisborne.net.nz Limited",
+    "asnum": 134673,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.66",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:e11:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "TopQuality Limited",
+    "asnum": 134967,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.86",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:f37:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Feenix Communications",
+    "asnum": 135069,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.16",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:2:f9d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.45",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:f9d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 3,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.60",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:f9d:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 11,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "WheroNet",
+    "asnum": 136463,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.20",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:150f:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Zylex",
+    "asnum": 136524,
+    "connection_list": [
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.11",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:2:154c:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 9,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Host Universal",
+    "asnum": 136557,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.73",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:156d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Turbo I.T Limited",
+    "asnum": 136797,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.56",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:165d:0:2",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Wesfarmers Industrial Safety NZ",
+    "asnum": 136964,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.125",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:1704:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "CBROS Technologies",
+    "asnum": 137267,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.105",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:1833:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Global Secure Layer",
+    "asnum": 137409,
+    "connection_list": [
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.19",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:2:18c1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 13,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.25",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:2:18c1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 8,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.82",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:18c1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Skyline Networks NZ Ltd",
+    "asnum": 137495,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.110",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:1917:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Prodigi Technology Services Limited",
+    "asnum": 138398,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.94",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1c9e:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Vivid Computers Ltd",
+    "asnum": 139005,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.92",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1ecb:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 2,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ACE CDN",
+    "asnum": 139341,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.12",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:204d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 100000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Engage Technology Ltd",
+    "asnum": 141226,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.124",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:27aa:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "UNIXCOLTD-AS-AP",
+    "asnum": 141693,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.18",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:297d:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Select Solutions Limited",
+    "asnum": 151191,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.106",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:4e97:0:1",
+         "routeserver": true
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Verge Infrastructure Limited",
+    "asnum": 151336,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.129",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:4f28:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 7,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Department of Conservation",
+    "asnum": 152657,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.137",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:2:5451:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 10,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "MEGA Privacy (NZ) limited",
+    "asnum": 152880,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.57",
+         "routeserver": true
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:3:23f1:0:1",
+         "routeserver": true
+        }
+       }
+      ],
+      "if_list": [
+       {
+        "switch_id": 12,
+        "if_speed": 10000,
+        "if_type": "interface"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "AS63830 Route Servers",
+    "asnum": 63830,
+    "connection_list": [
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.1",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1db6:0:1",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 7,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "43.243.21.254",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        },
+        "ipv6": {
+         "address": "2001:7fa:11:6:0:1db6:0:2",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.254",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:1db6:0:2",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.1",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:1db6:0:1",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 8,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.93.254",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:2:0:1db6:0:2",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "ixp_id": 9,
+      "state": "active",
+      "vlan_list": [
+       {
+        "vlan_id": 0,
+        "ipv4": {
+         "address": "103.94.95.1",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        },
+        "ipv6": {
+         "address": "2001:dee:8000:3:0:1db6:0:1",
+         "services": [
+          {
+           "type": "ixrouteserver"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

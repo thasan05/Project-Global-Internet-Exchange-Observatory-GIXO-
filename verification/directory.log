@@ -1,0 +1,308 @@
+{
+  "jobId": 1,
+  "job": "directory",
+  "status": "partial",
+  "sources": {
+    "ok": 217,
+    "failed": 72,
+    "skipped": 0
+  },
+  "rows": 32043,
+  "requests": 410,
+  "failures": [
+    {
+      "sourceId": "ixf:021c4b48aa75",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:0b9a03e77b88",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixf:0c7d4db7a3a9",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:113ad9cb23cc",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:13559b6eae9f",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:1e839ffe1750",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:1f80d33ad219",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:250f88d0a767",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:2cc4ee0b4b59",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:3129842e4edf",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:314c30f8733f",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:38b557635450",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:3c76afe1996a",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:3fcee7d86be6",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:404fc3b61e97",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:4208c3096cf6",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:425906a368d3",
+      "error": "schema validation failed: not JSON (content-type: text/html; charset=UTF-8)"
+    },
+    {
+      "sourceId": "ixf:42c32f28d54b",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:44fbc1f9f503",
+      "error": "http: HTTP 404"
+    },
+    {
+      "sourceId": "ixf:45c83ae3730d",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:4950a30ef634",
+      "error": "schema validation failed: not JSON (content-type: text/html; charset=UTF-8)"
+    },
+    {
+      "sourceId": "ixf:5759e0fe14f4",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:60cebe568ebb",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:63313d2e3bc7",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:641ce79230b1",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:69a2cac56616",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:6c186c19964f",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:7789bded99a8",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixf:7bed90d0da75",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:7cbe756e07b3",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:7e392f3323ae",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:7ecb2394e7b7",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:80c6b4007c05",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:8aa66ceaa311",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:92578de89f1f",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:936454165fbd",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:95a69eb71c7c",
+      "error": "schema validation failed: does not match the IX-F member export schema (ixp_list / member_list)"
+    },
+    {
+      "sourceId": "ixf:95c76591c4f6",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:98d0cbdd9a35",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:98d4f52e6ef8",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:9901f5d8bb6c",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixf:9ac5423bdb17",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:a02f94043603",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:a137d85ed42e",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:a76e9d91b66b",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:aa4c5d1b7e17",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:ab00dedb85a4",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "ixf:adc9ac3fcba3",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:b0a3be7db12a",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:b48906d58f21",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:bab6c0f0117d",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:bebdad4d08b6",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:c1778f97fab8",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:c24843d874ee",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:c36d26148ada",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:c8985fbe5ed7",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:d4eb59946877",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:d6076ad90998",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:d7dae704f127",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:dc7618d69a48",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:e1cd9884deb5",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:e62d1c2d8412",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:e83b11d218ee",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:ed7405772eab",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:ed84d8da677c",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:ef4eb3b891fb",
+      "error": "http: HTTP 503"
+    },
+    {
+      "sourceId": "ixf:f337466d4172",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:f9b6d6c1f8ba",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:fb34aa6fb25e",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:fb9ca5882e44",
+      "error": "network: network error: fetch failed"
+    },
+    {
+      "sourceId": "ixf:fdb71f1ce360",
+      "error": "HTTP 403: access forbidden"
+    },
+    {
+      "sourceId": "isoc_pulse:ixp_stats",
+      "error": "HTTP 401: credentials required"
+    }
+  ],
+  "durationMs": 187151,
+  "statusCounts": {
+    "METADATA_ONLY": 1338,
+    "RECENT": 259,
+    "HISTORICAL": 214
+  }
+}
