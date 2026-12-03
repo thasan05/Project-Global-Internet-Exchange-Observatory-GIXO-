@@ -10,3 +10,4 @@ verification/*.log
 gixo.dump
 /coverage
 .vercel
+.neon

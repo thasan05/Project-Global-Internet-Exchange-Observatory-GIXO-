@@ -8,6 +8,9 @@ import { migrate } from "../src/lib/migrate";
 import { runJob } from "../src/lib/ingestion/runner";
 import type { JobType } from "../src/lib/ingestion/runner";
 
+// Migrations and ingestion use the direct (non-pooled) connection: they rely on session state.
+process.env.GIXO_DB_CONNECTION ??= "direct";
+
 const args = process.argv.slice(2);
 const arg = (name: string) => {
   const i = args.indexOf(`--${name}`);

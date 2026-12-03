@@ -2,7 +2,7 @@
   "name": "gixo",
   "version": "0.1.0",
   "private": true,
-  "description": "Global Internet Exchange Observatory — measuring the infrastructure behind the internet.",
+  "description": "Global Internet Exchange Observatory \u2014 measuring the infrastructure behind the internet.",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -13,18 +13,22 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "ingest": "tsx scripts/ingest.ts",
-    "ingest:directory": "tsx scripts/ingest.ts --job directory",
-    "ingest:traffic": "tsx scripts/ingest.ts --job traffic",
-    "ingest:history": "tsx scripts/ingest.ts --job history",
-    "worker": "tsx scripts/ingest.ts --loop",
-    "fixtures:record": "tsx scripts/record-fixtures.ts",
-    "verify:data": "tsx scripts/verify-data.ts"
+    "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
+    "ingest": "tsx --env-file-if-exists=.env.local scripts/ingest.ts",
+    "ingest:directory": "tsx --env-file-if-exists=.env.local scripts/ingest.ts --job directory",
+    "ingest:traffic": "tsx --env-file-if-exists=.env.local scripts/ingest.ts --job traffic",
+    "ingest:history": "tsx --env-file-if-exists=.env.local scripts/ingest.ts --job history",
+    "worker": "tsx --env-file-if-exists=.env.local scripts/ingest.ts --loop",
+    "fixtures:record": "tsx --env-file-if-exists=.env.local scripts/record-fixtures.ts",
+    "verify:data": "tsx --env-file-if-exists=.env.local scripts/verify-data.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-semi-condensed": "^5.3.0",
+    "@neon/config": "^1.14.16",
+    "@neon/env": "^2.1.19",
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/functions": "^3.12.1",
     "d3-geo": "^3.1.2",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.86.0",
@@ -36,6 +40,7 @@
     "recharts": "^3.11.3",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2",
+    "ws": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -48,6 +53,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
+    "@types/ws": "^8.18.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",

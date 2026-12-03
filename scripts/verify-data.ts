@@ -7,6 +7,9 @@ import fs from "node:fs";
 import { closeDb, getDb } from "../src/lib/db";
 import { formatBps } from "../src/lib/ingestion/units";
 
+// Migrations and ingestion use the direct (non-pooled) connection: they rely on session state.
+process.env.GIXO_DB_CONNECTION ??= "direct";
+
 const db = getDb();
 const q = async <T = Record<string, unknown>>(sql: string, p: unknown[] = []) => (await db.query<T>(sql, p)).rows;
 
