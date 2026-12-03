@@ -16,6 +16,8 @@ export class SourceError extends Error {
     readonly url: string,
     readonly status: number | null = null,
     readonly ms: number | null = null,
+    /** The response that caused the failure, when there was one (for the raw-response viewer). */
+    readonly response: HttpResponse | null = null,
   ) {
     super(message);
     this.name = "SourceError";
@@ -147,7 +149,16 @@ export class HttpClient {
             attempts: attempt + 1,
           };
         }
-        lastErr = new SourceError(`HTTP ${res.status}`, "http", url, res.status, ms);
+        lastErr = new SourceError(`HTTP ${res.status}`, "http", url, res.status, ms, {
+          url,
+          status: res.status,
+          contentType: res.headers.get("content-type") ?? "",
+          text,
+          bytes,
+          ms,
+          fetchedAt: new Date(this.now()),
+          attempts: attempt + 1,
+        });
         if (res.status === 429) {
           const ra = Number(res.headers.get("retry-after"));
           this.penalise(host, Number.isFinite(ra) && ra > 0 ? Math.min(ra, 120) * 1000 : base * 4);
@@ -180,13 +191,7 @@ export class HttpClient {
     try {
       return { data: JSON.parse(res.text) as T, res };
     } catch {
-      throw new SourceError(
-        `response is not valid JSON (content-type: ${res.contentType || "unknown"})`,
-        "schema",
-        url,
-        res.status,
-        res.ms,
-      );
+      throw new SourceError(`response is not valid JSON (content-type: ${res.contentType || "unknown"})`, "schema", url, res.status, res.ms, res);
     }
   }
 }

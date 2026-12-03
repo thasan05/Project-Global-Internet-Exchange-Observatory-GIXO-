@@ -97,11 +97,21 @@ export class IxpdbAdapter implements SourceAdapter<IxpdbRaw, IxpdbRaw> {
       })),
     );
     const today = ctx.now().toISOString().slice(0, 10);
-    const meta: Parameters<typeof upsertMetadata>[1] = [];
+    // Several IXPDB providers can resolve to one canonical exchange (the recorded list has five
+    // PeeringDB ids claimed by two providers each). Merge them per exchange: the larger reported
+    // participant count, and MANRS true if any of the records says so.
+    const perExchange = new Map<number, { participants: number | null; manrs: boolean | null }>();
     for (const p of norm.providers) {
       const id = resolved.map.get(String(p.id))!;
-      if (typeof p.participant_count === "number") meta.push({ exchange_id: id, source_id: source.id, metric: "ixpdb_participant_count", observed_on: today, value_numeric: p.participant_count });
-      if (typeof p.manrs === "boolean") meta.push({ exchange_id: id, source_id: source.id, metric: "manrs_participant", observed_on: today, value_text: String(p.manrs) });
+      const cur = perExchange.get(id) ?? { participants: null, manrs: null };
+      if (typeof p.participant_count === "number") cur.participants = Math.max(cur.participants ?? 0, p.participant_count);
+      if (typeof p.manrs === "boolean") cur.manrs = (cur.manrs ?? false) || p.manrs;
+      perExchange.set(id, cur);
+    }
+    const meta: Parameters<typeof upsertMetadata>[1] = [];
+    for (const [id, v] of perExchange) {
+      if (v.participants !== null) meta.push({ exchange_id: id, source_id: source.id, metric: "ixpdb_participant_count", observed_on: today, value_numeric: v.participants });
+      if (v.manrs !== null) meta.push({ exchange_id: id, source_id: source.id, metric: "manrs_participant", observed_on: today, value_text: String(v.manrs) });
     }
     await upsertMetadata(ctx.db, meta);
 

@@ -64,6 +64,7 @@ export async function runSource<R, N>(ctx: IngestContext, adapter: SourceAdapter
     return { sourceId: desc.id, status: "ok", rows: result.rows, ms: Date.now() - started };
   } catch (e) {
     const f = classifyFailure(e);
+    if (e instanceof SourceError && e.response && !responses.length) await saveRawResponse(ctx.db, desc.id, e.response).catch(() => undefined);
     const circuit = circuitAfter(row, false);
     await recordFailure(ctx.db, desc.id, {
       at: now,

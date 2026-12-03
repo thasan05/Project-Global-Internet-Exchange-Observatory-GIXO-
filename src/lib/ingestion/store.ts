@@ -168,6 +168,10 @@ export async function upsertMetadata(
   db: Db,
   rows: { exchange_id: number; source_id: string; metric: string; observed_on: string; value_numeric?: number | null; value_text?: string | null }[],
 ): Promise<number> {
+  // One statement may not upsert the same key twice; keep the last row for each key.
+  const byKey = new Map<string, (typeof rows)[number]>();
+  for (const r of rows) byKey.set(`${r.exchange_id}|${r.source_id}|${r.metric}|${r.observed_on}`, r);
+  rows = [...byKey.values()];
   let n = 0;
   for (const part of chunk(rows, 1000)) {
     await db.query(

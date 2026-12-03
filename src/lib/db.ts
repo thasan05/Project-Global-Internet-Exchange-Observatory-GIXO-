@@ -13,6 +13,7 @@ pg.types.setTypeParser(20, (v) => (v === null ? null : Number(v)));
 pg.types.setTypeParser(1700, (v) => (v === null ? null : Number(v)));
 
 let pool: pg.Pool | null = null;
+const utcReady = new WeakSet<pg.PoolClient>();
 
 export function isDbConfigured(): boolean {
   return Boolean(process.env.DATABASE_URL);
@@ -29,19 +30,29 @@ export function getDb(): Db {
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 15_000,
     });
-    // Sessions always work in UTC.
-    pool.on("connect", (client) => {
-      client.query("set time zone 'UTC'").catch(() => undefined);
-    });
   }
   const p = pool;
+  // Every session works in UTC. The SET is awaited on each fresh client before its first query
+  // (a fire-and-forget SET in a pool "connect" hook races the first query on that client).
+  const run = async (text: string, params?: unknown[]) => {
+    const client = await p.connect();
+    try {
+      if (!utcReady.has(client)) {
+        await client.query("set time zone 'UTC'");
+        utcReady.add(client);
+      }
+      return await client.query(text, params as unknown[] | undefined);
+    } finally {
+      client.release();
+    }
+  };
   return {
     query: async <T,>(text: string, params?: unknown[]) => {
-      const r = await p.query(text, params as unknown[] | undefined);
+      const r = await run(text, params);
       return { rows: r.rows as T[] };
     },
     exec: async (sql: string) => {
-      await p.query(sql);
+      await run(sql);
     },
   };
 }

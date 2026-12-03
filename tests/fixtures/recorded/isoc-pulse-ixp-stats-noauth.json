@@ -1,0 +1,13 @@
+{
+ "provenance": {
+  "url": "https://pulse.internetsociety.org/api/ixp/stats",
+  "fetched_at": "2026-12-02T20:31:40.800Z",
+  "http_status": 401,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 26,
+  "sha256": "844bac7d2107f2e770fca866797e882769b042105e5c3e08963ad041d41e1783"
+ },
+ "body": {
+  "detail": "Unauthorized"
+ }
+}

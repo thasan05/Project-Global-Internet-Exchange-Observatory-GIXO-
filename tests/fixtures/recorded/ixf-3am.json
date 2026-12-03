@@ -1,0 +1,1252 @@
+{
+ "provenance": {
+  "url": "https://3am.network/export.json",
+  "fetched_at": "2026-12-02T20:31:40.080Z",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bytes": 30627,
+  "sha256": "9fbf52ec84107d1bb845738a0f7ea3b572333d9a74879803a0b0a42b2c5c5f41"
+ },
+ "body": {
+  "version": "0.7",
+  "timestamp": "2026-11-21T20:48:06Z",
+  "ixp_list": [
+   {
+    "shortname": "3AM",
+    "name": "3AM Network",
+    "country": "NL",
+    "url": "https://3am.network",
+    "support_email": "noc@3am.network",
+    "support_phone": null,
+    "support_contact_hours": null,
+    "stats_api": null,
+    "ixp_id": 1,
+    "switch": [
+     {
+      "id": 1,
+      "name": "qupra-rs1",
+      "city": "Amsterdam",
+      "country": "NL"
+     }
+    ],
+    "vlan": [
+     {
+      "id": 1,
+      "name": "Peering LAN",
+      "ipv4": {
+       "prefix": "185.1.21.0",
+       "mask_length": 24
+      },
+      "ipv6": {
+       "prefix": "2001:7f8:17d::",
+       "mask_length": 64
+      }
+     }
+    ],
+    "ixf_id": 1494
+   }
+  ],
+  "member_list": [
+   {
+    "asnum": 112,
+    "member_type": "ixp",
+    "name": "AS112 Project",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://as112.net",
+    "contact_email": [
+     "ops@as112.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-05-15T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.112",
+         "routeserver": true,
+         "max_prefix": 2
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:112",
+         "routeserver": true,
+         "max_prefix": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 26954,
+    "member_type": "peering",
+    "name": "Mikhail Fedorov",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://fedorov.net/as26954/",
+    "contact_email": [
+     "noc@as26954.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-05-15T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.5",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS26954:AS-DS"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:5",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS26954:AS-DS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 11967,
+    "member_type": "peering",
+    "name": "Hop179 OU",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://hop179.net",
+    "contact_email": [
+     "noc@hop179.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-05-16T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.6",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS11967:AS-HOP179"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:6",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS11967:AS-HOP179"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 402536,
+    "member_type": "peering",
+    "name": "NETZR LLC",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://fedorov.net/as26954/",
+    "contact_email": [
+     "noc@as26954.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-05-19T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 1000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.7",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS402536:AS-NETZR"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:7",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS402536:AS-NETZR"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 214630,
+    "member_type": "peering",
+    "name": "Kyberorg IT OU",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://klab.sh",
+    "contact_email": [],
+    "peering_policy": "open",
+    "member_since": "2026-05-20T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.8",
+         "routeserver": true,
+         "max_prefix": 50
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:8",
+         "routeserver": true,
+         "max_prefix": 50
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 215887,
+    "member_type": "peering",
+    "name": "Baragoon Networks",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://as215887.net/",
+    "contact_email": [],
+    "peering_policy": "open",
+    "member_since": "2026-05-20T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 1000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.9",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS215887:AS-BARA"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:9",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS215887:AS-BARA"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 204539,
+    "member_type": "peering",
+    "name": "Axivora Connect LtD",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://axivora.uk",
+    "contact_email": [
+     "noc@axivora.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-05-26T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.12",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS-AXIC"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:12",
+         "routeserver": true,
+         "max_prefix": 50,
+         "as_macro": "AS-AXIC"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 215760,
+    "member_type": "peering",
+    "name": "DisPaisy Enterprises",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://dispaisy.systems",
+    "contact_email": [
+     "noc@dispaisy.systems"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-06-06T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.15",
+         "routeserver": true,
+         "max_prefix": 200,
+         "as_macro": "AS215760:AS-ALL"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:15",
+         "routeserver": true,
+         "max_prefix": 5000,
+         "as_macro": "AS215760:AS-ALL"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 215296,
+    "member_type": "peering",
+    "name": "LowPing NL",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://as215296.net",
+    "contact_email": [],
+    "peering_policy": "open",
+    "member_since": "2026-06-13T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.16",
+         "routeserver": true,
+         "max_prefix": 25,
+         "as_macro": "AS215296:AS-LOWPINGNL"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:16",
+         "routeserver": true,
+         "max_prefix": 100,
+         "as_macro": "AS215296:AS-LOWPINGNL"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 215248,
+    "member_type": "peering",
+    "name": "Bastiaan Mathijs Brink",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://as215248.net",
+    "contact_email": [
+     "b@stiaanbr.ink"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-06-13T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.17",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS215248:AS-BASTIAANBRINK"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:17",
+         "routeserver": true,
+         "max_prefix": 20,
+         "as_macro": "AS215248:AS-BASTIAANBRINK"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 207529,
+    "member_type": "peering",
+    "name": "NYANLOLI LTD",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://network.nyanloli.com",
+    "contact_email": [
+     "noc@nyanloli.com"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-06-26T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.18",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS207529:AS-NYANLOLI"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:18",
+         "routeserver": true,
+         "max_prefix": 128,
+         "as_macro": "AS207529:AS-NYANLOLI"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 210464,
+    "member_type": "peering",
+    "name": "AVS ISP",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://www.avsisp.com",
+    "contact_email": [
+     "noc@avsisp.com"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-08-15T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.14",
+         "routeserver": true,
+         "max_prefix": 2000,
+         "as_macro": "AS210464:AS-DOWNSTREAMS"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:14",
+         "routeserver": true,
+         "max_prefix": 2500,
+         "as_macro": "AS210464:AS-DOWNSTREAMS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 218830,
+    "member_type": "peering",
+    "name": "Dmitriy Pimkin",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://zsaz.io",
+    "contact_email": [
+     "noc@pimk.in"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-09-08T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.11",
+         "routeserver": true,
+         "max_prefix": 10
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:11",
+         "routeserver": true,
+         "max_prefix": 2
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 219079,
+    "member_type": "peering",
+    "name": "Eko Andri Prasetyo",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://prasetyo.co",
+    "contact_email": [
+     "eko.andri@prasetyo.co"
+    ],
+    "peering_policy": "selective",
+    "member_since": "2026-09-08T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.13",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS219079:AS-ALL"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:13",
+         "routeserver": true,
+         "max_prefix": 1,
+         "as_macro": "AS219079:AS-ALL"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 209710,
+    "member_type": "peering",
+    "name": "SNRD Networks Limited",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://snrd.net",
+    "contact_email": [
+     "noc@snrd.net"
+    ],
+    "contact_phone": [
+     "+447752967130"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-09-08T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.19",
+         "routeserver": true,
+         "max_prefix": 100,
+         "as_macro": "AS209710:AS-SNRD-PEER"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:19",
+         "routeserver": true,
+         "max_prefix": 600,
+         "as_macro": "AS209710:AS-SNRD-PEER"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 205941,
+    "member_type": "peering",
+    "name": "Lungu Stefan Gabriel",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://lungustefan.com/network",
+    "contact_email": [
+     "hi@lungustefan.com"
+    ],
+    "peering_policy": "selective",
+    "member_since": "2026-10-03T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.10",
+         "routeserver": true,
+         "max_prefix": 1000,
+         "as_macro": "AS-STEFAN"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:10",
+         "routeserver": true,
+         "max_prefix": 10000,
+         "as_macro": "AS-STEFAN"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 218995,
+    "member_type": "peering",
+    "name": "Bobeica Mihaita David",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://shadowip.org",
+    "contact_email": [],
+    "peering_policy": "open",
+    "member_since": "2026-10-07T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.20",
+         "routeserver": true,
+         "max_prefix": 1,
+         "as_macro": "AS218995:AS-BMDZ"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:20",
+         "routeserver": true,
+         "max_prefix": 1000,
+         "as_macro": "AS218995:AS-BMDZ"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 202294,
+    "member_type": "peering",
+    "name": "Netlojik Bilgi Teknolojileri",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "http://netlojik.com",
+    "contact_email": [
+     "root-noc@netlojik.com"
+    ],
+    "contact_phone": [
+     "+902168888808"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-07T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.21",
+         "routeserver": true,
+         "max_prefix": 8000,
+         "as_macro": "AS202294:AS-NETLOJIK"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:21",
+         "routeserver": true,
+         "max_prefix": 8000,
+         "as_macro": "AS202294:AS-NETLOJIK"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 197658,
+    "member_type": "peering",
+    "name": "Konstantin Beug",
+    "ixp_manager": {
+     "in_manrs": true
+    },
+    "url": "https://as197658.de/",
+    "contact_email": [
+     "noc@beugsiud.de"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-09T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.22",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS197658:AS-KBEUG"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:22",
+         "routeserver": true,
+         "max_prefix": 30,
+         "as_macro": "AS197658:AS-KBEUG"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 212332,
+    "member_type": "peering",
+    "name": "Thinco Telecom",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://thinco.es",
+    "contact_email": [
+     "networking@thinco.es"
+    ],
+    "contact_phone": [
+     "+34668826588",
+     "+34910790230"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-09T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.23",
+         "routeserver": true,
+         "max_prefix": 1,
+         "as_macro": "AS212332:AS-THINCO"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:23",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS212332:AS-THINCO"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 202934,
+    "member_type": "peering",
+    "name": "SINCITY HOSTING LLC",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://sincityhosting.biz",
+    "contact_email": [
+     "noc@sincityhosting.biz"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-13T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.24",
+         "routeserver": true,
+         "max_prefix": 10000,
+         "as_macro": "AS202934:AS-CUSTOMERS"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:24",
+         "routeserver": true,
+         "max_prefix": 1000,
+         "as_macro": "AS202934:AS-CUSTOMERS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 197324,
+    "member_type": "peering",
+    "name": "BGP43",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://bgp43.net",
+    "contact_email": [
+     "noc@bgp43.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-22T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.25",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS197324:AS-BGP43"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:25",
+         "routeserver": true,
+         "max_prefix": 300,
+         "as_macro": "AS197324:AS-BGP43"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 25085,
+    "member_type": "peering",
+    "name": "ALUE LTD",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://bgp.tn/",
+    "contact_email": [
+     "noc@alue.uk"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-26T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.26",
+         "routeserver": true,
+         "max_prefix": 100,
+         "as_macro": "AS-ALUE"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:26",
+         "routeserver": true,
+         "max_prefix": 300,
+         "as_macro": "AS-ALUE"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 218973,
+    "member_type": "peering",
+    "name": "One Zero Group AB",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://onezero.tel",
+    "contact_email": [
+     "noc@onezero.tel"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-28T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.27",
+         "routeserver": true,
+         "max_prefix": 1,
+         "as_macro": "AS218973:AS-ALL"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:27",
+         "routeserver": true,
+         "max_prefix": 20,
+         "as_macro": "AS218973:AS-ALL"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 213434,
+    "member_type": "peering",
+    "name": "Rhys Woolcott (GLTX)",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://www.gltx.org",
+    "contact_email": [
+     "noc@gltx.org"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-10-28T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.28",
+         "routeserver": true,
+         "max_prefix": 1,
+         "as_macro": "AS-GLTX"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:28",
+         "routeserver": true,
+         "max_prefix": 500,
+         "as_macro": "AS-GLTX"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 218218,
+    "member_type": "peering",
+    "name": "Florian Voit",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://as218218.net",
+    "contact_email": [
+     "noc@as218218.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-11-08T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.29",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS218218:AS-NETS"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:29",
+         "routeserver": true,
+         "max_prefix": 2,
+         "as_macro": "AS218218:AS-NETS"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 199763,
+    "member_type": "peering",
+    "name": "Piotr Chrzanowski",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://as199763.net",
+    "contact_email": [
+     "noc@as199763.net"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-11-12T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.30",
+         "routeserver": true,
+         "max_prefix": 10,
+         "as_macro": "AS199763:AS-PCELA"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:30",
+         "routeserver": true,
+         "max_prefix": 256,
+         "as_macro": "AS199763:AS-PCELA"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "asnum": 218346,
+    "member_type": "peering",
+    "name": "Serverdunyam",
+    "ixp_manager": {
+     "in_manrs": false
+    },
+    "url": "https://serverdunyam.net.az",
+    "contact_email": [
+     "info@serverdunyam.net.az"
+    ],
+    "peering_policy": "open",
+    "member_since": "2026-11-14T00:00:00Z",
+    "connection_list": [
+     {
+      "ixp_id": 1,
+      "state": "active",
+      "if_list": [
+       {
+        "switch_id": 1,
+        "if_speed": 10000
+       }
+      ],
+      "vlan_list": [
+       {
+        "vlan_id": 1,
+        "ipv4": {
+         "address": "185.1.21.31",
+         "routeserver": true,
+         "max_prefix": 1000,
+         "as_macro": "AS218346:AS-SERVERDUNYAM"
+        },
+        "ipv6": {
+         "address": "2001:7f8:17d::1:31",
+         "routeserver": true,
+         "max_prefix": 9000,
+         "as_macro": "AS218346:AS-SERVERDUNYAM"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

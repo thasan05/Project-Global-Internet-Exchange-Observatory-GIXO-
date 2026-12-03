@@ -42,6 +42,13 @@ export async function refreshExchangeStatus(db: Db, now: Date): Promise<Record<s
       [JSON.stringify(part)],
     );
   }
+  const day = now.toISOString().slice(0, 10);
+  await db.query("delete from availability_snapshots where day = $1::date", [day]);
+  await db.query(
+    `insert into availability_snapshots (day, region, status, count)
+     select $1::date, coalesce(region, 'Unknown'), status, count(*)::int from exchanges group by 2, 3`,
+    [day],
+  );
   return counts;
 }
 

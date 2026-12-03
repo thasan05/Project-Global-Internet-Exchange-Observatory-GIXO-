@@ -1,0 +1,1347 @@
+{
+ "provenance": {
+  "url": "https://www.peeringdb.com/api/fac?status=ok&fields=id,name,city,country,latitude,longitude&country__in=IE,ZA,NZ",
+  "fetched_at": "2026-12-02T20:29:25.648Z",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "bytes": 26058,
+  "sha256": "e0892721898022f416aa8ee90fc86908d1f4af6807a555224729a763a3acb656"
+ },
+ "body": {
+  "data": [
+   {
+    "id": 164,
+    "name": "Equinix DB1 - Dublin, CityWest",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.296306,
+    "longitude": -6.41897,
+    "website": "http://www.equinix.com"
+   },
+   {
+    "id": 177,
+    "name": "Digital Realty Dublin DUB1-2",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.334251,
+    "longitude": -6.365538,
+    "website": "https://www.digitalrealty.com"
+   },
+   {
+    "id": 178,
+    "name": "Equinix DB2 - Dublin, Kilcarbery",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.318647,
+    "longitude": -6.439957,
+    "website": "http://www.equinix.com"
+   },
+   {
+    "id": 180,
+    "name": "Digital Realty Dublin DUB10",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.412081,
+    "longitude": -6.366707,
+    "website": "https://www.digitalrealty.com"
+   },
+   {
+    "id": 280,
+    "name": "Eircom Dublin (Citywest)",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.296287,
+    "longitude": -6.415382,
+    "website": "http://www.eir.ie"
+   },
+   {
+    "id": 495,
+    "name": "euNetworks (Global Voice)",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.291549,
+    "longitude": -6.416232,
+    "website": "https://www.eunetworks.com/"
+   },
+   {
+    "id": 577,
+    "name": "Sky Tower",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": null,
+    "longitude": null,
+    "website": ""
+   },
+   {
+    "id": 620,
+    "name": "CIX",
+    "city": "Cork City",
+    "country": "IE",
+    "latitude": 51.903621,
+    "longitude": -8.512335,
+    "available_voltage_services": [
+     "480 VAC"
+    ],
+    "website": "http://www.cix.ie"
+   },
+   {
+    "id": 629,
+    "name": "Airwire DC Galway",
+    "city": "Galway",
+    "country": "IE",
+    "latitude": null,
+    "longitude": null,
+    "website": "http://www.airwire.ie"
+   },
+   {
+    "id": 760,
+    "name": "OADC CPT3 - Cape Town",
+    "city": "Cape Town",
+    "country": "ZA",
+    "latitude": -33.918595,
+    "longitude": 18.420575,
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 785,
+    "name": "Hibernia Atlantic Dublin International Exchange Center",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.400983,
+    "longitude": -6.218081,
+    "website": ""
+   },
+   {
+    "id": 850,
+    "name": "Teraco Johannesburg Campus, South Africa",
+    "city": "Johannesburg",
+    "country": "ZA",
+    "latitude": -26.137957,
+    "longitude": 28.197517,
+    "website": "https://www.teraco.co.za"
+   },
+   {
+    "id": 991,
+    "name": "Cable & Wireless",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.406419,
+    "longitude": -6.219909,
+    "website": ""
+   },
+   {
+    "id": 1065,
+    "name": "Equinix DB3 - Dublin, Ballycoolin",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.411166,
+    "longitude": -6.347409,
+    "website": "http://www.equinix.com"
+   },
+   {
+    "id": 1225,
+    "name": "Teraco CT1 Cape Town, South Africa",
+    "city": "Cape Town",
+    "country": "ZA",
+    "latitude": -33.970872,
+    "longitude": 18.465223,
+    "website": "https://www.teraco.co.za"
+   },
+   {
+    "id": 1289,
+    "name": "Teraco DB1 Durban, South Africa",
+    "city": "Durban",
+    "country": "ZA",
+    "latitude": -29.783372,
+    "longitude": 30.990127,
+    "website": "https://www.teraco.co.za"
+   },
+   {
+    "id": 1301,
+    "name": "Bunker One",
+    "city": "Midrand",
+    "country": "ZA",
+    "latitude": -25.997406,
+    "longitude": 28.12549,
+    "website": ""
+   },
+   {
+    "id": 1353,
+    "name": "2degrees Auckland - Albany",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.750234,
+    "longitude": 174.696364,
+    "website": "https://www.2degrees.nz"
+   },
+   {
+    "id": 1453,
+    "name": "Xtreme Networks - Wellington DC",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.27173,
+    "longitude": 174.78177,
+    "website": "https://www.xtreme.nz"
+   },
+   {
+    "id": 1523,
+    "name": "Mayoral Drive Exchange (MDR)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.854324,
+    "longitude": 174.764384,
+    "website": ""
+   },
+   {
+    "id": 1726,
+    "name": "191 Queen Street",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.848501,
+    "longitude": 174.765164,
+    "website": ""
+   },
+   {
+    "id": 1849,
+    "name": "HDDC",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.747392,
+    "longitude": 174.702175,
+    "website": "https://www.hd.net.nz"
+   },
+   {
+    "id": 1939,
+    "name": "ICONZ House",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": null,
+    "longitude": null,
+    "website": ""
+   },
+   {
+    "id": 2024,
+    "name": "Datacom - Orbit Data Centre (Auckland)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.740554,
+    "longitude": 174.728988,
+    "website": "https://datacom.com/nz/en/products/data-centres"
+   },
+   {
+    "id": 2031,
+    "name": "SEACOM Mtunzini CLS",
+    "city": "Mtunzini",
+    "country": "ZA",
+    "latitude": -28.960238,
+    "longitude": 31.758384,
+    "website": ""
+   },
+   {
+    "id": 2069,
+    "name": "Datacom - Kapua Data Centre (Hamilton)",
+    "city": "Hamilton",
+    "country": "NZ",
+    "latitude": -37.736322,
+    "longitude": 175.221186,
+    "website": "https://datacom.com/nz/en/products/data-centres"
+   },
+   {
+    "id": 2094,
+    "name": "2degrees Auckland - Northcote",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.793199,
+    "longitude": 174.747094,
+    "website": "https://www.2degrees.nz"
+   },
+   {
+    "id": 2099,
+    "name": "Data Vault Auckland Data Center",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.863902,
+    "longitude": 174.764518,
+    "available_voltage_services": [
+     "480 VAC"
+    ],
+    "website": "https://www.datavault.net.nz"
+   },
+   {
+    "id": 2100,
+    "name": "Data Vault Hamilton Data Center",
+    "city": "Hamilton",
+    "country": "NZ",
+    "latitude": -37.741034,
+    "longitude": 175.224733,
+    "available_voltage_services": [
+     "480 VAC"
+    ],
+    "website": "https://www.datavault.net.nz"
+   },
+   {
+    "id": 2120,
+    "name": "Computer Concepts Limited (CCL) Christchurch DC",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.546476,
+    "longitude": 172.632978,
+    "website": "https://concepts.co.nz/"
+   },
+   {
+    "id": 2121,
+    "name": "Spark Wellington Central (Featherston)",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.280572,
+    "longitude": 174.778334,
+    "website": ""
+   },
+   {
+    "id": 2122,
+    "name": "Revera Trethem",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": null,
+    "longitude": null,
+    "website": ""
+   },
+   {
+    "id": 2123,
+    "name": "Revera Show Place",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.542343,
+    "longitude": 172.603148,
+    "website": ""
+   },
+   {
+    "id": 2127,
+    "name": "Plan B Tarndale Grove",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.745787,
+    "longitude": 174.702002,
+    "website": "https://www.planb.co.nz/"
+   },
+   {
+    "id": 2136,
+    "name": "Digital Realty Dublin DUB13-14",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.318675,
+    "longitude": -6.441368,
+    "website": "https://www.digitalrealty.com"
+   },
+   {
+    "id": 2139,
+    "name": "Plan B Tawa",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.169595,
+    "longitude": 174.825314,
+    "website": "https://www.planb.co.nz/"
+   },
+   {
+    "id": 2147,
+    "name": "Vector Northcote (NTC)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.793469,
+    "longitude": 174.747408,
+    "website": "https://vectorfibre.co.nz"
+   },
+   {
+    "id": 2148,
+    "name": "Albany Data Centre",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.74478,
+    "longitude": 174.696796,
+    "website": "https://one.nz"
+   },
+   {
+    "id": 2161,
+    "name": "Equinix DB4 - Dublin, Ballycoolin",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.411858,
+    "longitude": -6.351995,
+    "website": "http://www.equinix.com"
+   },
+   {
+    "id": 2163,
+    "name": "Caduceus Datacentre",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.283637,
+    "longitude": 174.776599,
+    "website": ""
+   },
+   {
+    "id": 2164,
+    "name": "Citylink Classic House",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.274693,
+    "longitude": 174.779137,
+    "website": ""
+   },
+   {
+    "id": 2169,
+    "name": "Datacom - Gloucester Data Centre (Christchurch)",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.529429,
+    "longitude": 172.631994,
+    "website": "https://datacom.com/nz/en/products/data-centres"
+   },
+   {
+    "id": 2172,
+    "name": "xneelo JNB1 (Formerly Hetzner SA)",
+    "city": "Centurion",
+    "country": "ZA",
+    "latitude": -25.927622,
+    "longitude": 28.140755,
+    "website": "https://xneelo.co.za"
+   },
+   {
+    "id": 2289,
+    "name": "Vodafone Willsborough Industrial Estate",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.406419,
+    "longitude": -6.219909,
+    "website": ""
+   },
+   {
+    "id": 2343,
+    "name": "Eircom Dublin (Clonshaugh)",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.400983,
+    "longitude": -6.218081,
+    "website": "http://www.eir.ie"
+   },
+   {
+    "id": 2389,
+    "name": "Spark Gisborne Exchange",
+    "city": "Gisborne",
+    "country": "NZ",
+    "latitude": -38.669171,
+    "longitude": 178.027423,
+    "website": ""
+   },
+   {
+    "id": 2390,
+    "name": "Spark Tauranga Exchange",
+    "city": "Tauranga",
+    "country": "NZ",
+    "latitude": null,
+    "longitude": null,
+    "website": ""
+   },
+   {
+    "id": 2391,
+    "name": "Spark Hamilton Exchange",
+    "city": "Hamilton",
+    "country": "NZ",
+    "latitude": null,
+    "longitude": null,
+    "website": ""
+   },
+   {
+    "id": 2734,
+    "name": "Enable Networks Hornby POI",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.538834,
+    "longitude": 172.555049,
+    "website": ""
+   },
+   {
+    "id": 3287,
+    "name": "StrataGate Datacentre",
+    "city": "Tauranga",
+    "country": "NZ",
+    "latitude": -37.681867,
+    "longitude": 176.168362,
+    "website": ""
+   },
+   {
+    "id": 3417,
+    "name": "Beonline 24/7",
+    "city": "Groot Drakenstein",
+    "country": "ZA",
+    "latitude": -33.839236,
+    "longitude": 18.972623,
+    "website": ""
+   },
+   {
+    "id": 3494,
+    "name": "Digital Realty Dublin DUB3",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.323389,
+    "longitude": -6.451204,
+    "website": "https://www.digitalrealty.com"
+   },
+   {
+    "id": 3625,
+    "name": "OADC, Umhlanga",
+    "city": "Durban",
+    "country": "ZA",
+    "latitude": -29.726143,
+    "longitude": 31.067675,
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 3630,
+    "name": "DataCentre220",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.849346,
+    "longitude": 174.765412,
+    "website": "http://www.datacentre.co.nz"
+   },
+   {
+    "id": 3786,
+    "name": "Umbrellar CHC1",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.492029,
+    "longitude": 172.559494,
+    "website": "http://www.umbrellar.nz"
+   },
+   {
+    "id": 3787,
+    "name": "Umbrellar AKL1",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.743326,
+    "longitude": 174.723311,
+    "website": "http://www.umbrellar.nz"
+   },
+   {
+    "id": 4256,
+    "name": "Dave Geoghegan",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.280444,
+    "longitude": -6.3756,
+    "website": "https://www.webworld.ie"
+   },
+   {
+    "id": 4484,
+    "name": "Keppel Data Centres | Keppel DC Dublin 1",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.291529,
+    "longitude": -6.416334,
+    "website": "https://www.keppeldatacentres.com/"
+   },
+   {
+    "id": 4511,
+    "name": "OADC - Parklands",
+    "city": "Johannesburg",
+    "country": "ZA",
+    "latitude": -26.146144,
+    "longitude": 28.036968,
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 5214,
+    "name": "Strand Exchange",
+    "city": "Strand",
+    "country": "ZA",
+    "latitude": null,
+    "longitude": null,
+    "website": "http://www.zazu.co.za"
+   },
+   {
+    "id": 5493,
+    "name": "Blacknight BK0",
+    "city": "Carlow",
+    "country": "IE",
+    "latitude": 52.842183,
+    "longitude": -6.935693,
+    "website": "https://www.blacknight.com"
+   },
+   {
+    "id": 5716,
+    "name": "Africa Data Centres, Cape Town CPT1, South Africa",
+    "city": "Cape Town",
+    "country": "ZA",
+    "latitude": -34.037364,
+    "longitude": 18.477196,
+    "website": "https://www.africadatacentres.com/"
+   },
+   {
+    "id": 5719,
+    "name": "Africa Data Centres, Johannesburg JHB1, South Africa",
+    "city": "Midrand",
+    "country": "ZA",
+    "latitude": -26.010556,
+    "longitude": 28.118946,
+    "website": "https://www.africadatacentres.com/"
+   },
+   {
+    "id": 5767,
+    "name": "Localhost Wellington",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.274901,
+    "longitude": 174.779274,
+    "website": "https://localhost.net.nz"
+   },
+   {
+    "id": 5901,
+    "name": "Servecentric (Blanchardstown)",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.412959,
+    "longitude": -6.373212,
+    "website": "https://www.servecentric.com/"
+   },
+   {
+    "id": 5992,
+    "name": "2degrees Auckland - Queen St",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.848501,
+    "longitude": 174.765164,
+    "website": "https://www.2degrees.nz"
+   },
+   {
+    "id": 6289,
+    "name": "IBM Auckland",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.942191,
+    "longitude": 174.869687,
+    "website": "https://www.ibm.com"
+   },
+   {
+    "id": 6365,
+    "name": "Advantage | S5 Datacentre",
+    "city": "Palmerston North",
+    "country": "NZ",
+    "latitude": -40.352472,
+    "longitude": 175.610721,
+    "website": "https://advantage.nz"
+   },
+   {
+    "id": 6837,
+    "name": "Teraco Johannesburg Bredell Campus",
+    "city": "Johannesburg",
+    "country": "ZA",
+    "latitude": -26.074142,
+    "longitude": 28.278459,
+    "website": "https://www.teraco.co.za"
+   },
+   {
+    "id": 7276,
+    "name": "Datacom - Abel Data Centre (Wellington)",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.29586,
+    "longitude": 174.773301,
+    "website": "https://datacom.com/nz/en/products/data-centres"
+   },
+   {
+    "id": 7346,
+    "name": "Chorus Napier Exchange",
+    "city": "Napier",
+    "country": "NZ",
+    "latitude": -39.488429,
+    "longitude": 176.916658,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 7347,
+    "name": "Chorus Masterton Exchange  (MS)",
+    "city": "Masterton",
+    "country": "NZ",
+    "latitude": -40.948395,
+    "longitude": 175.659757,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 7533,
+    "name": "Chorus Mount Eden Exchange (MOD)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.882762,
+    "longitude": 174.762611,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 7541,
+    "name": "Spark Christchurch Exchange",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.531858,
+    "longitude": 172.635694,
+    "website": ""
+   },
+   {
+    "id": 7542,
+    "name": "Enable Networks Riccarton POI",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.543077,
+    "longitude": 172.606677,
+    "website": ""
+   },
+   {
+    "id": 7748,
+    "name": "CyrusOne Dublin 1",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.328573,
+    "longitude": -6.439542,
+    "website": "http://www.cyrusone.com"
+   },
+   {
+    "id": 9128,
+    "name": "Plan B Albany",
+    "city": "Albany",
+    "country": "NZ",
+    "latitude": -36.752497,
+    "longitude": 174.705986,
+    "website": "https://www.planb.co.nz/"
+   },
+   {
+    "id": 9338,
+    "name": "Africa Data Centres, Johannesburg JHB2, South Africa",
+    "city": "Samrand",
+    "country": "ZA",
+    "latitude": -25.930536,
+    "longitude": 28.138418,
+    "website": "https://www.africadatacentres.com/"
+   },
+   {
+    "id": 9753,
+    "name": "Keppel Data Centres | Keppel DC Dublin 2",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.409384,
+    "longitude": -6.363503,
+    "website": "https://www.keppeldatacentres.com/"
+   },
+   {
+    "id": 9803,
+    "name": "Chorus Otumoetai Exchange  (OTE)",
+    "city": "Tauranga",
+    "country": "NZ",
+    "latitude": -37.683274,
+    "longitude": 176.136227,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 9804,
+    "name": "Chorus Wellington Exchange (WN)",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.295002,
+    "longitude": 174.782895,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 9805,
+    "name": "Chorus Avonhead Exchange  (AVO)",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.523518,
+    "longitude": 172.545222,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 10265,
+    "name": "Digital Parks - Samrand",
+    "city": "Samrand",
+    "country": "ZA",
+    "latitude": -25.91459,
+    "longitude": 28.163056,
+    "available_voltage_services": [
+     "48 VDC",
+     "400 VAC"
+    ],
+    "website": "https://www.dpa.host"
+   },
+   {
+    "id": 10827,
+    "name": "Vetta CH01",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.525206,
+    "longitude": 172.641212,
+    "website": "https://www.vetta.nz"
+   },
+   {
+    "id": 11044,
+    "name": "Reflex Solutions",
+    "city": "Johannesburg",
+    "country": "ZA",
+    "latitude": -26.134061,
+    "longitude": 28.035499,
+    "website": "http://www.reflex.co.za"
+   },
+   {
+    "id": 11298,
+    "name": "NTT Johannesburg 1 Data Center (JOH1)",
+    "city": "Centurion",
+    "country": "ZA",
+    "latitude": -25.920656,
+    "longitude": 28.140551,
+    "website": "https://services.global.ntt/en-us/services-and-products/global-data-centers"
+   },
+   {
+    "id": 11441,
+    "name": "K2 DUB1",
+    "city": "Blanchardstown",
+    "country": "IE",
+    "latitude": 53.407134,
+    "longitude": -6.358234,
+    "website": "https://www.k2datacentres.com/"
+   },
+   {
+    "id": 11789,
+    "name": "Chorus Hastings Exchange (HBN)",
+    "city": "Hastings",
+    "country": "NZ",
+    "latitude": -39.638496,
+    "longitude": 176.845461,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11985,
+    "name": "Chorus Ashburton Exchange (AR)",
+    "city": "Ashburton District",
+    "country": "NZ",
+    "latitude": -43.902696,
+    "longitude": 171.750776,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11987,
+    "name": "Chorus Blenheim Exchange (BM)",
+    "city": "Marlborough District",
+    "country": "NZ",
+    "latitude": -41.513939,
+    "longitude": 173.957511,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11988,
+    "name": "Chorus Christchurch Exchange (CH)",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.5318,
+    "longitude": 172.635152,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11989,
+    "name": "Chorus Courtenay Place Exchange (CPC)",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.294795,
+    "longitude": 174.783078,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11990,
+    "name": "Chorus Dunedin Exchange (DN)",
+    "city": "Dunedin City",
+    "country": "NZ",
+    "latitude": -45.875975,
+    "longitude": 170.501209,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11991,
+    "name": "Chorus Feilding Exchange (FG)",
+    "city": "Manawatu District",
+    "country": "NZ",
+    "latitude": -40.224085,
+    "longitude": 175.569766,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11992,
+    "name": "Chorus Forrest Hill Exchange (FOR)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.767575,
+    "longitude": 174.748517,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11993,
+    "name": "Chorus Frankton Exchange (FJN)",
+    "city": "Hamilton",
+    "country": "NZ",
+    "latitude": -37.78679,
+    "longitude": 175.262666,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11994,
+    "name": "Chorus Gisborne Exchange (GS)",
+    "city": "Gisborne District",
+    "country": "NZ",
+    "latitude": -38.668989,
+    "longitude": 178.027194,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11995,
+    "name": "Chorus Glenfield Exchange (GLF)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.778235,
+    "longitude": 174.722213,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11996,
+    "name": "Chorus Greymouth Exchange (GM)",
+    "city": "Grey District",
+    "country": "NZ",
+    "latitude": -42.44935,
+    "longitude": 171.210108,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11997,
+    "name": "Chorus Hamilton Exchange (HN)",
+    "city": "Hamilton",
+    "country": "NZ",
+    "latitude": -37.788922,
+    "longitude": 175.281548,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11998,
+    "name": "Chorus Invercargill Exchange (IN)",
+    "city": "Invercargill City",
+    "country": "NZ",
+    "latitude": -46.412425,
+    "longitude": 168.346565,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 11999,
+    "name": "Chorus Johnsonville Exchange (JV)",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.22261,
+    "longitude": 174.807714,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12000,
+    "name": "Chorus Kensington Exchange (KNG)",
+    "city": "Whangarei District",
+    "country": "NZ",
+    "latitude": -35.705395,
+    "longitude": 174.320792,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12001,
+    "name": "Chorus Levin Exchange (LVN)",
+    "city": "Horowhenua District",
+    "country": "NZ",
+    "latitude": -40.618762,
+    "longitude": 175.28863,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12002,
+    "name": "Chorus Linwood Exchange (LIN)",
+    "city": "Christchurch",
+    "country": "NZ",
+    "latitude": -43.532299,
+    "longitude": 172.667796,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12003,
+    "name": "Chorus Lynmore Exchange (LYE)",
+    "city": "Rotorua District",
+    "country": "NZ",
+    "latitude": -38.138302,
+    "longitude": 176.290974,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12004,
+    "name": "Chorus Mangere Exchange (MRE)",
+    "city": "Manukau City",
+    "country": "NZ",
+    "latitude": -36.969195,
+    "longitude": 174.804831,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12005,
+    "name": "Chorus Marewa Exchange (MAW)",
+    "city": "Napier City",
+    "country": "NZ",
+    "latitude": -39.504553,
+    "longitude": 176.89642,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12006,
+    "name": "Chorus Massey Exchange (MSY)",
+    "city": "Waitakere City",
+    "country": "NZ",
+    "latitude": -36.849838,
+    "longitude": 174.609495,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12008,
+    "name": "Chorus Mayoral Drive Exchange (MDR)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.854203,
+    "longitude": 174.764026,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12010,
+    "name": "Chorus Nelson Exchange (NN)",
+    "city": "Nelson City",
+    "country": "NZ",
+    "latitude": -41.270924,
+    "longitude": 173.283734,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12011,
+    "name": "Chorus New Plymouth Exchange (NU)",
+    "city": "New Plymouth District",
+    "country": "NZ",
+    "latitude": -39.060059,
+    "longitude": 174.077258,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12012,
+    "name": "Chorus North East Valley Exchange (NVY)",
+    "city": "Dunedin City",
+    "country": "NZ",
+    "latitude": -45.853171,
+    "longitude": 170.52232,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12013,
+    "name": "Chorus Oamaru Exchange (OU)",
+    "city": "Waitaki District",
+    "country": "NZ",
+    "latitude": -45.101117,
+    "longitude": 170.968303,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12015,
+    "name": "Chorus Palmerston North Exchange (PM)",
+    "city": "Palmerston North City",
+    "country": "NZ",
+    "latitude": -40.35499,
+    "longitude": 175.614508,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12016,
+    "name": "Chorus Paraparaumu Exchange (PRM)",
+    "city": "Kapiti Coast District",
+    "country": "NZ",
+    "latitude": -40.913217,
+    "longitude": 175.003607,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12017,
+    "name": "Chorus Ponsonby Exchange (POY)",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.851974,
+    "longitude": 174.744197,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12018,
+    "name": "Chorus Porirua Exchange (PRO)",
+    "city": "Porirua City",
+    "country": "NZ",
+    "latitude": -41.139074,
+    "longitude": 174.849141,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12019,
+    "name": "Chorus Queenstown Exchange (QST)",
+    "city": "Queenstown-Lakes District",
+    "country": "NZ",
+    "latitude": -45.031994,
+    "longitude": 168.662597,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12020,
+    "name": "Chorus Rotorua Exchange (RO)",
+    "city": "Rotorua District",
+    "country": "NZ",
+    "latitude": -38.137685,
+    "longitude": 176.250375,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12021,
+    "name": "Chorus South Dunedin Exchange (SOD)",
+    "city": "Dunedin City",
+    "country": "NZ",
+    "latitude": -45.897505,
+    "longitude": 170.501145,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12022,
+    "name": "Chorus Spotswood Exchange (SWO)",
+    "city": "New Plymouth District",
+    "country": "NZ",
+    "latitude": -39.072643,
+    "longitude": 174.034179,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12023,
+    "name": "Chorus Stoke Exchange (STK)",
+    "city": "Nelson City",
+    "country": "NZ",
+    "latitude": -41.305144,
+    "longitude": 173.241348,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12024,
+    "name": "Chorus Taupo Exchange (TPO)",
+    "city": "Taupo District",
+    "country": "NZ",
+    "latitude": -38.689327,
+    "longitude": 176.087338,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12025,
+    "name": "Chorus Tauranga Exchange (TG)",
+    "city": "Tauranga",
+    "country": "NZ",
+    "latitude": -37.699476,
+    "longitude": 176.158847,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12026,
+    "name": "Chorus Timaru Exchange (TU)",
+    "city": "Timaru District",
+    "country": "NZ",
+    "latitude": -44.396913,
+    "longitude": 171.251926,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12027,
+    "name": "Chorus Waikiwi Exchange (WKW)",
+    "city": "Invercargill City",
+    "country": "NZ",
+    "latitude": -46.377549,
+    "longitude": 168.347656,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12029,
+    "name": "Chorus Whakatane Exchange (WHK)",
+    "city": "Whakatane District",
+    "country": "NZ",
+    "latitude": -37.962111,
+    "longitude": 176.982367,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12030,
+    "name": "Chorus Whanganui Exchange (WG)",
+    "city": "Whanganui District",
+    "country": "NZ",
+    "latitude": -39.932315,
+    "longitude": 175.046678,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12031,
+    "name": "Chorus Whangarei Exchange (WR)",
+    "city": "Whangarei District",
+    "country": "NZ",
+    "latitude": -35.728277,
+    "longitude": 174.317963,
+    "website": "https://www.chorus.co.nz/"
+   },
+   {
+    "id": 12502,
+    "name": "CDC Auckland SD1",
+    "city": "Silverdale, Auckland",
+    "country": "NZ",
+    "latitude": -36.611672,
+    "longitude": 174.663258,
+    "website": "https://www.cdc.com"
+   },
+   {
+    "id": 12503,
+    "name": "CDC Auckland HV1",
+    "city": "Hobsonville, Auckland",
+    "country": "NZ",
+    "latitude": -36.803028,
+    "longitude": 174.636853,
+    "website": "https://www.cdc.com"
+   },
+   {
+    "id": 12652,
+    "name": "ICTGlobe Centurion",
+    "city": "Centurion",
+    "country": "ZA",
+    "latitude": -25.882463,
+    "longitude": 28.184586,
+    "website": ""
+   },
+   {
+    "id": 12861,
+    "name": "OADC JNB1 - Johannesburg",
+    "city": "Johannesburg",
+    "country": "ZA",
+    "latitude": -26.13608,
+    "longitude": 28.1991,
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 12862,
+    "name": "OADC DUR1 - Durban",
+    "city": "Durban",
+    "country": "ZA",
+    "latitude": null,
+    "longitude": null,
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 12863,
+    "name": "OADC CPT1 - Cape Town",
+    "city": "Cape Town",
+    "country": "ZA",
+    "latitude": -33.959484,
+    "longitude": 18.476891,
+    "available_voltage_services": [
+     "48 VDC"
+    ],
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 13550,
+    "name": "OADC, Port Elizabeth",
+    "city": "Gqeberha",
+    "country": "ZA",
+    "latitude": -33.9508,
+    "longitude": 25.574114,
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 13947,
+    "name": "OADC CPT2 - Brackenfell",
+    "city": "Cape Town",
+    "country": "ZA",
+    "latitude": null,
+    "longitude": null,
+    "available_voltage_services": [
+     "48 VDC"
+    ],
+    "website": "https://www.openaccessdc.net"
+   },
+   {
+    "id": 13972,
+    "name": "NTT Data (MEA) - Johannesburg 1 Data Center (JOH1)",
+    "city": "Centurion",
+    "country": "ZA",
+    "latitude": -25.920644,
+    "longitude": 28.143972,
+    "website": "https://services.global.ntt/"
+   },
+   {
+    "id": 14016,
+    "name": "Dolphin Coast Wireless & Fiber Solutions",
+    "city": "Ballito",
+    "country": "ZA",
+    "latitude": -29.53543,
+    "longitude": 31.213872,
+    "available_voltage_services": [
+     "48 VDC"
+    ],
+    "website": "https://www.dcwireless.co.za/"
+   },
+   {
+    "id": 14024,
+    "name": "TVC",
+    "city": "Auckland",
+    "country": "NZ",
+    "latitude": -36.848071,
+    "longitude": 174.760694,
+    "website": "http://www.tvnz.co.nz"
+   },
+   {
+    "id": 14313,
+    "name": "VDC2 Viatel Parkwest",
+    "city": "Dublin",
+    "country": "IE",
+    "latitude": 53.330787,
+    "longitude": -6.377148,
+    "website": "https://www.viatel.com"
+   },
+   {
+    "id": 14858,
+    "name": "Teraco CT2 Cape Town, South Africa",
+    "city": "Cape Town",
+    "country": "ZA",
+    "latitude": -33.907319,
+    "longitude": 18.679126,
+    "available_voltage_services": [
+     "48 VDC",
+     "400 VAC",
+     "480 VAC"
+    ],
+    "website": "https://www.teraco.co.za"
+   },
+   {
+    "id": 15356,
+    "name": "Equinix JN1 - Johannesburg",
+    "city": "Johannesburg",
+    "country": "ZA",
+    "latitude": -26.1562,
+    "longitude": 28.1984,
+    "website": "http://www.equinix.com"
+   },
+   {
+    "id": 16625,
+    "name": "Data Vault Wellington Data Center",
+    "city": "Wellington",
+    "country": "NZ",
+    "latitude": -41.281314,
+    "longitude": 174.775747,
+    "website": "https://www.datavault.net.nz"
+   }
+  ],
+  "meta": {}
+ }
+}

@@ -109,3 +109,20 @@ export async function runJob(db: Db, job: JobType, opts: { trigger?: string; env
   await finishJob(db, jobId, status, out);
   return out;
 }
+
+/** The adapter that handles one stored source, for on-demand Test / Refresh from the UI. Directory sources run only in the worker. */
+export function adapterForSource(provider: string, kind: string): SourceAdapter | null {
+  if (kind === "directory") return null;
+  switch (provider) {
+    case "ixp_manager":
+      return new GrapherAdapter("day");
+    case "decix":
+      return new DecixAdapter("2days");
+    case "ixf":
+      return new IxfAdapter();
+    case "isoc_pulse":
+      return new IsocPulseAdapter();
+    default:
+      return null;
+  }
+}

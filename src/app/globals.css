@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-semi-condensed/500.css";
+@import "@fontsource/barlow-semi-condensed/600.css";
+
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-cond: "Barlow Semi Condensed", "Barlow", ui-sans-serif, sans-serif;
+
+  --color-abyss: #081325;
+  --color-panel: #0f1e36;
+  --color-panel-2: #132642;
+  --color-rule: #1c2f4d;
+  --color-ink: #dce6f3;
+  --color-muted: #8798b3;
+  --color-faint: #5b6c88;
+
+  --color-inbound: #45d3c7;
+  --color-outbound: #f0b44c;
+
+  --color-live: #45d3c7;
+  --color-recent: #8db6ff;
+  --color-historical: #a897d9;
+  --color-metadata: #56698a;
+  --color-unavailable: #e57a6e;
+  --color-unknown: #33445f;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-abyss);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint lat/long graticule behind everything: the observatory's ground. */
+body {
+  background-image:
+    radial-gradient(1200px 600px at 70% -10%, rgba(69, 211, 199, 0.06), transparent 60%),
+    linear-gradient(var(--color-abyss), var(--color-abyss));
+}
+
+.glass {
+  background: color-mix(in oklab, var(--color-panel) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-rule);
+}
+
+.num {
+  font-family: var(--font-cond);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-recent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+table.data th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-muted);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-rule);
+  white-space: nowrap;
+}
+table.data td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--color-rule) 60%, transparent);
+  vertical-align: top;
+}
+table.data td.r,
+table.data th.r {
+  text-align: right;
+}
+table.data tbody tr:hover {
+  background: color-mix(in oklab, var(--color-panel-2) 70%, transparent);
+}
+
+.prose-gixo h1 { font-family: var(--font-cond); font-size: 2rem; font-weight: 600; margin: 0 0 1rem; }
+.prose-gixo h2 { font-family: var(--font-cond); font-size: 1.4rem; font-weight: 600; margin: 2.25rem 0 0.75rem; }
+.prose-gixo h3 { font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+.prose-gixo p, .prose-gixo li { color: #c4d1e3; line-height: 1.65; }
+.prose-gixo p { margin: 0 0 0.9rem; max-width: 72ch; }
+.prose-gixo ul { list-style: disc; padding-left: 1.25rem; margin: 0 0 1rem; max-width: 72ch; }
+.prose-gixo ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 1rem; max-width: 72ch; }
+.prose-gixo code { font-size: 0.85em; background: var(--color-panel-2); padding: 0.1em 0.35em; border-radius: 4px; }
+.prose-gixo a { color: var(--color-recent); text-decoration: underline; }
+.prose-gixo table { border-collapse: collapse; margin: 0 0 1.25rem; font-size: 0.875rem; }
+.prose-gixo th, .prose-gixo td { border-bottom: 1px solid var(--color-rule); padding: 0.4rem 0.75rem; text-align: left; vertical-align: top; }
+.prose-gixo th { color: var(--color-muted); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
