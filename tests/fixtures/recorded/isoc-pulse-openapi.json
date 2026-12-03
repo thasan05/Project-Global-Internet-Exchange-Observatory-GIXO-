@@ -1,0 +1,5331 @@
+{
+ "provenance": {
+  "url": "https://pulse.internetsociety.org/api/openapi.json",
+  "fetched_at": "2026-12-02T20:31:40.930Z",
+  "http_status": 200,
+  "content_type": "application/json",
+  "bytes": 83598,
+  "sha256": "912e8b186b1be2fda0d62ce390532dff110e59e8b6dd3510c4dc058e670a03fd"
+ },
+ "body": {
+  "openapi": "3.1.0",
+  "info": {
+   "title": "Internet Society Pulse API",
+   "version": "1.1.0",
+   "description": "<b>An API making available various data sources from the Pulse platform.</b>\n    <h2>Authentication</h2>\n    <p>To use the Pulse API you will need a token. Create an account and generate a token <a href=\"https://pulse.internetsociety.org/en/accounts/signup/\">here</a>.</p>\n    <h2>Using the API</h2>\n    <p>If you're using a tool like Postman, set Auth Type to `Bearer Token` (under Authorisation) and enter your Token in the relevant field.</p>\n    <p>Alternatively, using `curl` from the command line, set appropriate Headers:</p>\n    <pre>curl {$yourURL} -H 'Accept: application/json' -H 'Authorization: Bearer {$yourToken}'</pre>\n    <p>Many endpoints now include the option of having data returned in CSV format which can be obtained by:</p>\n    <pre>curl {$yourURL} -H 'Accept: text/csv' -H 'Authorization: Bearer {$yourToken}'</pre>\n    <h2>Rate Limiting</h2>\n    <p>We don't automatically rate limit so please be considerate in your usage. Most of our data is refreshed daily at best so you probably don't need to query an endpoint more often than that.\n    If we see excessive usage we may reach out to you, or apply rate-limiting to your account.</p>\n    ",
+   "termsOfService": "https://pulse.internetsociety.org/terms",
+   "x-logo": {
+    "url": "https://pulse.internetsociety.org/static/img/logo-pulse-wordmark-light.png",
+    "href": "https://pulse.internetsociety.org/",
+    "altText": "Internet Society Pulse Logo"
+   },
+   "contact": {
+    "name": "API Support Contact",
+    "email": "pulse@isoc.org"
+   }
+  },
+  "paths": {
+   "/concentration/provider/market/{market}": {
+    "get": {
+     "operationId": "getConcentrationProvider",
+     "summary": "Per-market Gini coefficient and HHI scores calculated over providers",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "market",
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/Markets"
+         },
+         {
+          "$ref": "#/components/schemas/LegacyMarkets"
+         }
+        ],
+        "description": "Note LegacyMarkets are deprecated and will be removed in a future version.",
+        "title": "Market name"
+       },
+       "required": true,
+       "description": "Note LegacyMarkets are deprecated and will be removed in a future version."
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "scope",
+       "schema": {
+        "allOf": [
+         {
+          "enum": [
+           "all",
+           "top_1k",
+           "top_10k"
+          ],
+          "title": "Scopes",
+          "type": "string"
+         }
+        ],
+        "default": "all"
+       },
+       "required": false
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_ProviderConcentrationData_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "View per-market Gini coefficient and HHI scores calculated over providers in the given market. You must provide market. Measurement scope will default to 'all'. You can supply start and end dates if required.",
+     "tags": [
+      "Concentration"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/concentration/country/market/{market}": {
+    "get": {
+     "operationId": "getConcentrationCountryGini",
+     "summary": "Per-market Gini coefficient scores calculated over country marketshares",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "market",
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/Markets"
+         },
+         {
+          "$ref": "#/components/schemas/LegacyMarkets"
+         }
+        ],
+        "description": "Note LegacyMarkets are deprecated and will be removed in a future version.",
+        "title": "Market name"
+       },
+       "required": true,
+       "description": "Note LegacyMarkets are deprecated and will be removed in a future version."
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "weighted",
+       "schema": {
+        "default": false,
+        "description": "Whether to return results weighted by human population",
+        "title": "Weighted",
+        "type": "boolean"
+       },
+       "required": false,
+       "description": "Whether to return results weighted by human population"
+      },
+      {
+       "in": "query",
+       "name": "scope",
+       "schema": {
+        "allOf": [
+         {
+          "enum": [
+           "all",
+           "top_1k",
+           "top_10k"
+          ],
+          "title": "Scopes",
+          "type": "string"
+         }
+        ],
+        "default": "all"
+       },
+       "required": false
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "View per-market Gini coefficient scores calculated over the country marketshares for the given market. You must provide market. Measurement scope defaults to 'all', weighting defaults to 'unweighted'. You can supply start and end dates if required.",
+     "tags": [
+      "Concentration"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/concentration/shares/market/{market}": {
+    "get": {
+     "operationId": "getConcentrationMarketshares",
+     "summary": "Per-market country marketshare data",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "market",
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/Markets"
+         },
+         {
+          "$ref": "#/components/schemas/LegacyMarkets"
+         }
+        ],
+        "description": "Note LegacyMarkets are deprecated and will be removed in a future version.",
+        "title": "Market name"
+       },
+       "required": true,
+       "description": "Note LegacyMarkets are deprecated and will be removed in a future version."
+      },
+      {
+       "in": "query",
+       "name": "year",
+       "schema": {
+        "description": "The year for the data you want to retrieve",
+        "title": "Year",
+        "type": "integer"
+       },
+       "required": true,
+       "description": "The year for the data you want to retrieve"
+      },
+      {
+       "in": "query",
+       "name": "month",
+       "schema": {
+        "description": "The month for the data you want to retrieve",
+        "title": "Month",
+        "type": "integer"
+       },
+       "required": true,
+       "description": "The month for the data you want to retrieve"
+      },
+      {
+       "in": "query",
+       "name": "weighted",
+       "schema": {
+        "default": false,
+        "description": "Whether to return results weighted by human population",
+        "title": "Weighted",
+        "type": "boolean"
+       },
+       "required": false,
+       "description": "Whether to return results weighted by human population"
+      },
+      {
+       "in": "query",
+       "name": "scope",
+       "schema": {
+        "allOf": [
+         {
+          "enum": [
+           "all",
+           "top_1k",
+           "top_10k"
+          ],
+          "title": "Scopes",
+          "type": "string"
+         }
+        ],
+        "default": "all"
+       },
+       "required": false
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_CountryMarketshareData_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "View per-market country marketshares. You must provide market, year and month. Measurement scope defaults to 'all', weighting defaults to 'unweighted'.",
+     "tags": [
+      "Concentration"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/ixp/country": {
+    "get": {
+     "operationId": "getIXPStatsPerCountry",
+     "summary": "Per-country IXP stats",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": false,
+       "description": "ISO 3166 alpha-2 code for the country"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_PerCountryStatsResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for per-country stats related to IXPs",
+     "tags": [
+      "IXP"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/ixp/info": {
+    "get": {
+     "operationId": "getIXPInfo",
+     "summary": "Info about IXPs",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "isoc_id",
+       "schema": {
+        "description": "ISOC ID number for IXP",
+        "title": "Isoc Id",
+        "type": "integer"
+       },
+       "required": false,
+       "description": "ISOC ID number for IXP"
+      },
+      {
+       "in": "query",
+       "name": "peeringdb_id",
+       "schema": {
+        "description": "PeeringDB ID number for IXP",
+        "title": "Peeringdb Id",
+        "type": "integer"
+       },
+       "required": false,
+       "description": "PeeringDB ID number for IXP"
+      },
+      {
+       "in": "query",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": false,
+       "description": "ISO 3166 alpha-2 code for the country"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_IXP_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "isoc_id": {
+             "type": "int",
+             "description": "ISOC ID number for IXP"
+            },
+            "peeringdb_id": {
+             "type": "int",
+             "description": "PeeringDB ID number for IXP"
+            },
+            "name": {
+             "type": "str",
+             "description": "IXP name"
+            },
+            "country_code": {
+             "type": "str",
+             "description": "ISO 3166 alpha-2 code for the IXP"
+            },
+            "city": {
+             "type": "str",
+             "description": "IXP city"
+            },
+            "website": {
+             "type": "str",
+             "description": "IXP website"
+            },
+            "members": {
+             "type": "str",
+             "description": "Comma-separated list of IXP member ASNs"
+            },
+            "active": {
+             "type": "bool",
+             "description": "Is this IXP active?"
+            },
+            "manrs_participant": {
+             "type": "bool",
+             "description": "Is this IXP a participant in MANRS?"
+            },
+            "anchor_host": {
+             "type": "bool",
+             "description": "Does the org that runs this IXP host a RIPE Atlas Anchor?"
+            },
+            "physical_locations": {
+             "type": "int",
+             "description": "Count of physical locations"
+            },
+            "last_updated": {
+             "type": "date",
+             "description": "Date and time of statistics generation"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for info about IXPs. The filters are exclusive so you must only specify one filter.",
+     "tags": [
+      "IXP"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/ixp/stats": {
+    "get": {
+     "operationId": "getIXPStats",
+     "summary": "Per-IXP stats",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "isoc_id",
+       "schema": {
+        "description": "ISOC ID number for IXP",
+        "title": "Isoc Id",
+        "type": "integer"
+       },
+       "required": false,
+       "description": "ISOC ID number for IXP"
+      },
+      {
+       "in": "query",
+       "name": "peeringdb_id",
+       "schema": {
+        "description": "PeeringDB ID number for IXP",
+        "title": "Peeringdb Id",
+        "type": "integer"
+       },
+       "required": false,
+       "description": "PeeringDB ID number for IXP"
+      },
+      {
+       "in": "query",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": false,
+       "description": "ISO 3166 alpha-2 code for the country"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_PerIXPStatsResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for per-IXP stats",
+     "tags": [
+      "IXP"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/net-loss": {
+    "get": {
+     "operationId": "getNetLossData",
+     "summary": "NetLoss calculator",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "country",
+       "schema": {
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true
+      },
+      {
+       "in": "query",
+       "name": "shutdown_type",
+       "schema": {
+        "enum": [
+         "shutdown",
+         "blocking"
+        ],
+        "title": "Shutdown Type",
+        "type": "string"
+       },
+       "required": true
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "Start date for the shutdown",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": true,
+       "description": "Start date for the shutdown",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "End date for the shutdown, defaults to today",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "End date for the shutdown, defaults to today",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/NetLossCalculation"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "This NetLoss Calculator is under review. Use with caution. See https://pulse.internetsociety.org/en/release-notes/01-june-2026/ for details",
+     "tags": [
+      "Shutdowns"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/resilience": {
+    "get": {
+     "operationId": "getResilience",
+     "summary": "Internet Resilience Index data",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "q": "country_code",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": false,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "year",
+       "schema": {
+        "description": "4-digit representation of the year",
+        "title": "Year",
+        "type": "integer"
+       },
+       "required": false,
+       "description": "4-digit representation of the year"
+      },
+      {
+       "in": "query",
+       "name": "quarter",
+       "schema": {
+        "description": "The quarter of the year (1-4), defaults to the most recent for which we have data if country is not specified",
+        "title": "Quarter",
+        "type": "integer"
+       },
+       "required": false,
+       "description": "The quarter of the year (1-4), defaults to the most recent for which we have data if country is not specified"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/ResilienceResponse"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "description": "View the Internet Resilience Index data. You may provide country, year, or quarter. Defaults to latest year and quarter for all countries.",
+     "tags": [
+      "Resilience"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/shutdowns": {
+    "get": {
+     "operationId": "getShutdowns",
+     "summary": "Internet shutdowns",
+     "parameters": [],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/ShutdownsResponse"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for basic data on Internet shutdowns",
+     "tags": [
+      "Shutdowns"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/https": {
+    "get": {
+     "operationId": "getTechnologyHTTPS",
+     "summary": "Global HTTPS adoption",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "topsites",
+       "schema": {
+        "default": false,
+        "description": "Whether to return results for the top 1000 websites",
+        "title": "Topsites",
+        "type": "boolean"
+       },
+       "required": false,
+       "description": "Whether to return results for the top 1000 websites"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on global HTTPS adoption (source: Mozilla Firefox Telemetry)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/https/country/{country}": {
+    "get": {
+     "operationId": "getTechnologyHTTPSPerCountry",
+     "summary": "Per-country HTTPS adoption",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on HTTPS adoption per country (source: Mozilla Firefox Telemetry)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/http": {
+    "get": {
+     "operationId": "getTechnologyHTTPVersions",
+     "summary": "Global HTTP version adoption",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_HTTPVersionsData_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on global HTTP version adoption (source: Mozilla Firefox Telemetry)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/http3": {
+    "get": {
+     "operationId": "getTechnologyHTTP3Topsites",
+     "summary": "HTTP/3 adoption by top websites",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on use of HTTP/3 by the top 1000 websites",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/ipv6": {
+    "get": {
+     "operationId": "getTechnologyIPv6",
+     "summary": "Global IPv6 adoption",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "topsites",
+       "schema": {
+        "default": false,
+        "description": "Whether to return results for the top 1000 websites",
+        "title": "Topsites",
+        "type": "boolean"
+       },
+       "required": false,
+       "description": "Whether to return results for the top 1000 websites"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on global IPv6 adoption (sources: APNIC, Cloudflare, Facebook, Google)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/ipv6/country/{country}": {
+    "get": {
+     "operationId": "getTechnologyIPv6PerCountry",
+     "summary": "Per-country IPv6 adoption",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on IPv6 adoption per country (sources: Akamai, APNIC, Cloudflare, Facebook, Google)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/ipv6/network/{asn}": {
+    "get": {
+     "operationId": "getTechnologyIPv6PerNetwork",
+     "summary": "Per-network IPv6 adoption",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "asn",
+       "schema": {
+        "title": "Asn",
+        "type": "string"
+       },
+       "required": true
+      }
+     ],
+     "responses": {
+      "410": {
+       "description": "Gone"
+      }
+     },
+     "description": "This data has been removed as it only covered a small subset of ASNs, grouped manually by network.",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/dnssec/adoption": {
+    "get": {
+     "operationId": "getTechnologyDnssecAdoption",
+     "summary": "Global DNSSEC adoption",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on global DNSSEC adoption (ratio of signed to unsigned country-code TLDs)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/dnssec/adoption/country/{country}": {
+    "get": {
+     "operationId": "getTechnologyDnssecAdoptionccTLD",
+     "summary": "Per-country Top Level Domain (TLD) DNSSEC status",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_DNSSECPerCountryData_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on DNSSEC status of a country-code TLD",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/dnssec/adoption/domains/{country}": {
+    "get": {
+     "operationId": "getTechnologyDnssecAdoptionDomains",
+     "summary": "Per-country DNSSEC adoption",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on DNSSEC adoption within a country-code TLD (ratio of signed to unsigned domains)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/dnssec/validation": {
+    "get": {
+     "operationId": "getTechnologyDnssecValidation",
+     "summary": "Global DNSSEC validation",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on global DNSSEC validation rate (source: APNIC)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/dnssec/validation/country/{country}": {
+    "get": {
+     "operationId": "getTechnologyDnssecValidationPerCountry",
+     "summary": "Per-country DNSSEC validation",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on DNSSEC validation rate per country (source: APNIC)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/tls": {
+    "get": {
+     "operationId": "getTechnologyTLSVersions",
+     "summary": "Global TLS versions",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_TLSVersionsData_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on ratio of TLS versions used globally (source: Mozilla Firefox Telemetry)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/tls13": {
+    "get": {
+     "operationId": "getTechnologyTLS13Topsites",
+     "summary": "TLS1.3 adoption by top websites",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on use of TLS1.3 by the top 1000 websites",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/rov": {
+    "get": {
+     "operationId": "getTechnologyROV",
+     "summary": "Global ROV adoption",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_ROVAdoptionData_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on ratio of networks protected by Route Origin Validation (ROV) (source: RoVista)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/roa": {
+    "get": {
+     "operationId": "getTechnologyROA",
+     "summary": "Global ROA coverage by IP version",
+     "parameters": [
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "ip_version",
+       "schema": {
+        "default": "4",
+        "description": "Which IP version to query for",
+        "enum": [
+         "4",
+         "6"
+        ],
+        "title": "IP version",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Which IP version to query for"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on percentage of address space covered by a valid ROA, by IP version (source: APNIC)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   },
+   "/roa/country/{country}": {
+    "get": {
+     "operationId": "getTechnologyROAPerCountry",
+     "summary": "Per-country ROA coverage by IP version",
+     "parameters": [
+      {
+       "in": "path",
+       "name": "country",
+       "schema": {
+        "description": "ISO 3166 alpha-2 code for the country",
+        "title": "Country",
+        "type": "string"
+       },
+       "required": true,
+       "description": "ISO 3166 alpha-2 code for the country"
+      },
+      {
+       "in": "query",
+       "name": "start_date",
+       "schema": {
+        "description": "First date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__gte",
+        "title": "Start date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "end_date",
+       "schema": {
+        "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+        "examples": [
+         "2024-03-10"
+        ],
+        "format": "date",
+        "q": "date__lte",
+        "title": "End date",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ]
+      },
+      {
+       "in": "query",
+       "name": "ip_version",
+       "schema": {
+        "default": "4",
+        "description": "Which IP version to query for",
+        "enum": [
+         "4",
+         "6"
+        ],
+        "title": "IP version",
+        "type": "string"
+       },
+       "required": false,
+       "description": "Which IP version to query for"
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "OK",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/DataResponse_SingleMetricResponse_"
+         }
+        },
+        "text/csv": {
+         "schema": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "401": {
+       "description": "Unauthorized",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "403": {
+       "description": "Forbidden",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "404": {
+       "description": "Not Found",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "422": {
+       "description": "Unprocessable Content",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      },
+      "500": {
+       "description": "Internal Server Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "title": "Response"
+         }
+        }
+       }
+      }
+     },
+     "description": "Query for data on percentage of address space covered by a valid ROA, by country and IP version (source: APNIC)",
+     "tags": [
+      "Technologies"
+     ],
+     "security": [
+      {
+       "GlobalAuth": []
+      }
+     ]
+    }
+   }
+  },
+  "components": {
+   "schemas": {
+    "LegacyMarkets": {
+     "enum": [
+      "web-hosting",
+      "ssl-certificate",
+      "proxy",
+      "data-center",
+      "dns-server",
+      "server-location",
+      "top-level-domain"
+     ],
+     "title": "LegacyMarkets",
+     "type": "string"
+    },
+    "MarketFilter": {
+     "properties": {
+      "market": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Markets"
+        },
+        {
+         "$ref": "#/components/schemas/LegacyMarkets"
+        }
+       ],
+       "description": "Note LegacyMarkets are deprecated and will be removed in a future version.",
+       "title": "Market name"
+      }
+     },
+     "required": [
+      "market"
+     ],
+     "title": "MarketFilter",
+     "type": "object"
+    },
+    "Markets": {
+     "enum": [
+      "web_hosting",
+      "ssl_certificate",
+      "cdn",
+      "data_center",
+      "dns_server",
+      "server_location",
+      "top_level_domain"
+     ],
+     "title": "Markets",
+     "type": "string"
+    },
+    "DateFilters": {
+     "properties": {
+      "start_date": {
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ],
+       "format": "date",
+       "q": "date__gte",
+       "title": "Start date",
+       "type": "string"
+      },
+      "end_date": {
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ],
+       "format": "date",
+       "q": "date__lte",
+       "title": "End date",
+       "type": "string"
+      }
+     },
+     "title": "DateFilters",
+     "type": "object"
+    },
+    "ScopeFilter": {
+     "properties": {
+      "scope": {
+       "allOf": [
+        {
+         "enum": [
+          "all",
+          "top_1k",
+          "top_10k"
+         ],
+         "title": "Scopes",
+         "type": "string"
+        }
+       ],
+       "default": "all"
+      }
+     },
+     "title": "ScopeFilter",
+     "type": "object"
+    },
+    "Scopes": {
+     "enum": [
+      "all",
+      "top_1k",
+      "top_10k"
+     ],
+     "title": "Scopes",
+     "type": "string"
+    },
+    "DataResponse_ProviderConcentrationData_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/ProviderConcentrationData"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[ProviderConcentrationData]",
+     "type": "object"
+    },
+    "ProviderConcentrationData": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "hhi": {
+       "title": "Hhi",
+       "type": "integer"
+      },
+      "gini": {
+       "title": "Gini",
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "hhi",
+      "gini"
+     ],
+     "title": "ProviderConcentrationData",
+     "type": "object"
+    },
+    "PopWeightedFilter": {
+     "properties": {
+      "weighted": {
+       "default": false,
+       "description": "Whether to return results weighted by human population",
+       "title": "Weighted",
+       "type": "boolean"
+      }
+     },
+     "title": "PopWeightedFilter",
+     "type": "object"
+    },
+    "DataResponse_SingleMetricResponse_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/SingleMetricResponse"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[SingleMetricResponse]",
+     "type": "object"
+    },
+    "SingleMetricResponse": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "value": {
+       "title": "Value",
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "value"
+     ],
+     "title": "SingleMetricResponse",
+     "type": "object"
+    },
+    "YearMonthQuery": {
+     "properties": {
+      "year": {
+       "description": "The year for the data you want to retrieve",
+       "title": "Year",
+       "type": "integer"
+      },
+      "month": {
+       "description": "The month for the data you want to retrieve",
+       "title": "Month",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "year",
+      "month"
+     ],
+     "title": "YearMonthQuery",
+     "type": "object"
+    },
+    "CountryMarketshareData": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "country": {
+       "title": "Country",
+       "type": "string"
+      },
+      "value": {
+       "title": "Value",
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "country",
+      "value"
+     ],
+     "title": "CountryMarketshareData",
+     "type": "object"
+    },
+    "DataResponse_CountryMarketshareData_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/CountryMarketshareData"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[CountryMarketshareData]",
+     "type": "object"
+    },
+    "CountryFilter": {
+     "properties": {
+      "country": {
+       "description": "ISO 3166 alpha-2 code for the country",
+       "title": "Country",
+       "type": "string"
+      }
+     },
+     "title": "CountryFilter",
+     "type": "object"
+    },
+    "DataResponse_PerCountryStatsResponse_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/PerCountryStatsResponse"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[PerCountryStatsResponse]",
+     "type": "object"
+    },
+    "PerCountryStatsResponse": {
+     "properties": {
+      "country_code": {
+       "description": "ISO 3166 alpha-2 code for the country",
+       "title": "Country Code",
+       "type": "string"
+      },
+      "date": {
+       "description": "Date that statistics relate to",
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "number_of_ixps": {
+       "description": "Number of IXPs in country",
+       "title": "Number Of Ixps",
+       "type": "integer"
+      },
+      "number_of_active_asns": {
+       "description": "Number of active (routed) networks in country",
+       "title": "Number Of Active Asns",
+       "type": "integer"
+      },
+      "asn_members": {
+       "description": "Count of IXP members",
+       "title": "Asn Members",
+       "type": "integer"
+      },
+      "total_capacity": {
+       "description": "Total network capacity of IXP members",
+       "title": "Total Capacity",
+       "type": "number"
+      },
+      "routed_network_member_rate": {
+       "description": "Ratio of IXP members to active (routed) networks in country (deprecated, please use 'domestic_network_membership' instead)",
+       "title": "Routed Network Member Rate",
+       "type": "number"
+      },
+      "domestic_network_membership": {
+       "description": "Ratio of IXP members to active (routed) networks in country",
+       "title": "Domestic Network Membership",
+       "type": "number"
+      },
+      "domestic_network_coverage": {
+       "description": "Ratio of all IXP members in country and their customers to active (routed) networks in country",
+       "title": "Domestic Network Coverage",
+       "type": "number"
+      },
+      "last_generated": {
+       "description": "Date and time of statistics generation",
+       "format": "date-time",
+       "title": "Last Generated",
+       "type": "string"
+      }
+     },
+     "title": "PerCountryStatsResponse",
+     "type": "object"
+    },
+    "IXPFilter": {
+     "properties": {
+      "isoc_id": {
+       "description": "ISOC ID number for IXP",
+       "title": "Isoc Id",
+       "type": "integer"
+      },
+      "peeringdb_id": {
+       "description": "PeeringDB ID number for IXP",
+       "title": "Peeringdb Id",
+       "type": "integer"
+      },
+      "country": {
+       "description": "ISO 3166 alpha-2 code for the country",
+       "title": "Country",
+       "type": "string"
+      }
+     },
+     "title": "IXPFilter",
+     "type": "object"
+    },
+    "ASN": {
+     "properties": {
+      "name": {
+       "description": "Network name",
+       "title": "Name",
+       "type": "string"
+      },
+      "number": {
+       "description": "Network AS number",
+       "title": "Number",
+       "type": "integer"
+      },
+      "peering_policy": {
+       "description": "Type of peering policy",
+       "title": "Peering Policy",
+       "type": "string"
+      },
+      "country_code": {
+       "description": "ISO 3166 alpha-2 code for the network",
+       "title": "Country Code",
+       "type": "string"
+      }
+     },
+     "title": "ASN",
+     "type": "object"
+    },
+    "DataResponse_IXP_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/IXP"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[IXP]",
+     "type": "object"
+    },
+    "IXP": {
+     "properties": {
+      "isoc_id": {
+       "description": "ISOC ID number for IXP",
+       "title": "Isoc Id",
+       "type": "integer"
+      },
+      "peeringdb_id": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "PeeringDB ID number for IXP",
+       "title": "Peeringdb Id"
+      },
+      "name": {
+       "description": "IXP name",
+       "title": "Name",
+       "type": "string"
+      },
+      "country_code": {
+       "description": "ISO 3166 alpha-2 code for the IXP",
+       "title": "Country Code",
+       "type": "string"
+      },
+      "city": {
+       "description": "IXP city",
+       "title": "City",
+       "type": "string"
+      },
+      "website": {
+       "description": "IXP website",
+       "title": "Website",
+       "type": "string"
+      },
+      "members": {
+       "description": "List of IXP member details",
+       "items": {
+        "$ref": "#/components/schemas/IXPMember"
+       },
+       "title": "Members",
+       "type": "array"
+      },
+      "active": {
+       "description": "Is this IXP active?",
+       "title": "Active",
+       "type": "boolean"
+      },
+      "manrs_participant": {
+       "description": "Is this IXP a participant in MANRS?",
+       "title": "Manrs Participant",
+       "type": "boolean"
+      },
+      "anchor_host": {
+       "description": "Does the org that runs this IXP host a RIPE Atlas Anchor?",
+       "title": "Anchor Host",
+       "type": "boolean"
+      },
+      "physical_locations": {
+       "description": "Count of physical locations",
+       "title": "Physical Locations",
+       "type": "integer"
+      },
+      "last_updated": {
+       "description": "Date and time of statistics generation",
+       "format": "date",
+       "title": "Last Updated",
+       "type": "string"
+      }
+     },
+     "title": "IXP",
+     "type": "object"
+    },
+    "IXPMember": {
+     "properties": {
+      "asn": {
+       "allOf": [
+        {
+         "$ref": "#/components/schemas/ASN"
+        }
+       ],
+       "description": "Network details"
+      },
+      "member_since": {
+       "description": "Date member joined",
+       "format": "date",
+       "title": "Member Since",
+       "type": "string"
+      },
+      "speed": {
+       "description": "Sum of port speeds for all connections made by this member",
+       "title": "Speed",
+       "type": "integer"
+      },
+      "is_route_server_peer": {
+       "description": "Does this member peer at the IXP route server?",
+       "title": "Is Route Server Peer",
+       "type": "boolean"
+      }
+     },
+     "title": "IXPMember",
+     "type": "object"
+    },
+    "DataResponse_PerIXPStatsResponse_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/PerIXPStatsResponse"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[PerIXPStatsResponse]",
+     "type": "object"
+    },
+    "PerIXPStatsResponse": {
+     "properties": {
+      "isoc_id": {
+       "description": "ISOC ID number for IXP",
+       "title": "Isoc Id",
+       "type": "integer"
+      },
+      "peeringdb_id": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "PeeringDB ID number for IXP",
+       "title": "Peeringdb Id"
+      },
+      "date": {
+       "description": "Date that statistics relate to",
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "route_server_peering_rate": {
+       "description": "Percentage of members peering at the IXP route server",
+       "title": "Route Server Peering Rate",
+       "type": "number"
+      },
+      "domestic_network_coverage": {
+       "description": "Ratio of this IXP's members and their customers to active (routed) networks in IXP country",
+       "title": "Domestic Network Coverage",
+       "type": "number"
+      },
+      "capacity": {
+       "description": "Sum of all port speeds of members at this IXP",
+       "title": "Capacity",
+       "type": "number"
+      },
+      "members": {
+       "description": "Count of members at this IXP",
+       "title": "Members",
+       "type": "integer"
+      },
+      "members_joined_last_12_months": {
+       "description": "Count of members joined in the last 12 months",
+       "title": "Members Joined Last 12 Months",
+       "type": "integer"
+      },
+      "members_left_last_12_months": {
+       "description": "Count of members left in the last 12 months",
+       "title": "Members Left Last 12 Months",
+       "type": "integer"
+      },
+      "monthly_rs_peered_members_count": {
+       "description": "Count of members who have peered at the route server since last month (includes new members)",
+       "title": "Monthly Rs Peered Members Count",
+       "type": "integer"
+      },
+      "monthly_rs_depeered_members_count": {
+       "description": "Count of members who have de-peered from the route server since last month",
+       "title": "Monthly Rs Depeered Members Count",
+       "type": "integer"
+      },
+      "monthly_rs_peered_members": {
+       "description": "List of member ASes who have peered at the route server since last month (includes new members)",
+       "items": {
+        "type": "integer"
+       },
+       "title": "Monthly Rs Peered Members",
+       "type": "array"
+      },
+      "monthly_rs_depeered_members": {
+       "description": "List of member ASes who have de-peered from the route server since last month",
+       "items": {
+        "type": "integer"
+       },
+       "title": "Monthly Rs Depeered Members",
+       "type": "array"
+      },
+      "last_generated": {
+       "description": "Date and time of statistics generation",
+       "format": "date-time",
+       "title": "Last Generated",
+       "type": "string"
+      }
+     },
+     "title": "PerIXPStatsResponse",
+     "type": "object"
+    },
+    "NetlossFilters": {
+     "properties": {
+      "country": {
+       "title": "Country",
+       "type": "string"
+      },
+      "shutdown_type": {
+       "enum": [
+        "shutdown",
+        "blocking"
+       ],
+       "title": "Shutdown Type",
+       "type": "string"
+      },
+      "start_date": {
+       "description": "Start date for the shutdown",
+       "examples": [
+        "2024-03-10"
+       ],
+       "format": "date",
+       "title": "Start date",
+       "type": "string"
+      },
+      "end_date": {
+       "description": "End date for the shutdown, defaults to today",
+       "examples": [
+        "2024-03-10"
+       ],
+       "format": "date",
+       "title": "End date",
+       "type": "string"
+      }
+     },
+     "required": [
+      "country",
+      "shutdown_type",
+      "start_date"
+     ],
+     "title": "NetlossFilters",
+     "type": "object"
+    },
+    "NetLossCalculation": {
+     "properties": {
+      "risk": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The risk of a shutdown in the given country between the given dates between 0% and 100%",
+       "title": "Risk"
+      },
+      "shutdown": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/NetLossIndicators"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The estimated metrics for the time period if there was a shutdown"
+      },
+      "BAU": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/NetLossIndicators"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "The actual metrics for the period"
+      },
+      "country": {
+       "title": "Country",
+       "type": "string"
+      },
+      "duration": {
+       "description": "The length of the shutdown in days",
+       "title": "Duration",
+       "type": "number"
+      },
+      "deprecations": {
+       "description": "A list of deprecation/warning messages relating to this data",
+       "items": {
+        "type": "string"
+       },
+       "title": "Deprecations",
+       "type": "array"
+      }
+     },
+     "required": [
+      "risk",
+      "shutdown",
+      "BAU",
+      "country",
+      "duration",
+      "deprecations"
+     ],
+     "title": "NetLossCalculation",
+     "type": "object"
+    },
+    "NetLossIndicators": {
+     "properties": {
+      "GDP": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "GDP"
+      },
+      "unemployment": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Unemployment"
+      }
+     },
+     "required": [
+      "GDP",
+      "unemployment"
+     ],
+     "title": "NetLossIndicators",
+     "type": "object"
+    },
+    "CountryQuery": {
+     "properties": {
+      "country": {
+       "description": "ISO 3166 alpha-2 code for the country",
+       "q": "country_code",
+       "title": "Country",
+       "type": "string"
+      }
+     },
+     "title": "CountryQuery",
+     "type": "object"
+    },
+    "QuarterQuery": {
+     "properties": {
+      "quarter": {
+       "description": "The quarter of the year (1-4), defaults to the most recent for which we have data if country is not specified",
+       "title": "Quarter",
+       "type": "integer"
+      }
+     },
+     "title": "QuarterQuery",
+     "type": "object"
+    },
+    "YearQuery": {
+     "properties": {
+      "year": {
+       "description": "4-digit representation of the year",
+       "title": "Year",
+       "type": "integer"
+      }
+     },
+     "title": "YearQuery",
+     "type": "object"
+    },
+    "DNSEcosystemIndicators": {
+     "properties": {
+      "dnssec": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "dnssec_validation": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "dnssec",
+      "dnssec_validation"
+     ],
+     "title": "DNSEcosystemIndicators",
+     "type": "object"
+    },
+    "DimensionData_DNSEcosystemIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/DNSEcosystemIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[DNSEcosystemIndicators]",
+     "type": "object"
+    },
+    "DimensionData_EnablingInfrastructureIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/EnablingInfrastructureIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[EnablingInfrastructureIndicators]",
+     "type": "object"
+    },
+    "DimensionData_EnablingTechnologiesIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/EnablingTechnologiesIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[EnablingTechnologiesIndicators]",
+     "type": "object"
+    },
+    "DimensionData_MarketStructureIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/MarketStructureIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[MarketStructureIndicators]",
+     "type": "object"
+    },
+    "DimensionData_MobileConnectivityIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/MobileConnectivityIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[MobileConnectivityIndicators]",
+     "type": "object"
+    },
+    "DimensionData_NetworksIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/NetworksIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[NetworksIndicators]",
+     "type": "object"
+    },
+    "DimensionData_RoutingHygieneIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/RoutingHygieneIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[RoutingHygieneIndicators]",
+     "type": "object"
+    },
+    "DimensionData_SecurityThreatIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/SecurityThreatIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[SecurityThreatIndicators]",
+     "type": "object"
+    },
+    "DimensionData_TrafficLocalizationIndicators_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this dimension",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "indicators": {
+       "$ref": "#/components/schemas/TrafficLocalizationIndicators"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "indicators"
+     ],
+     "title": "DimensionData[TrafficLocalizationIndicators]",
+     "type": "object"
+    },
+    "EnablingInfrastructureIndicators": {
+     "properties": {
+      "datacenters": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "number_of_ixps": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "datacenters",
+      "number_of_ixps"
+     ],
+     "title": "EnablingInfrastructureIndicators",
+     "type": "object"
+    },
+    "EnablingTechnologiesIndicators": {
+     "properties": {
+      "https": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "ipv6": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "https",
+      "ipv6"
+     ],
+     "title": "EnablingTechnologiesIndicators",
+     "type": "object"
+    },
+    "IndicatorData": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this indicator",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      }
+     },
+     "required": [
+      "weight",
+      "value"
+     ],
+     "title": "IndicatorData",
+     "type": "object"
+    },
+    "InfrastructureDimensions": {
+     "properties": {
+      "enabling_infrastructure": {
+       "$ref": "#/components/schemas/DimensionData_EnablingInfrastructureIndicators_"
+      },
+      "mobile_connectivity": {
+       "$ref": "#/components/schemas/DimensionData_MobileConnectivityIndicators_"
+      }
+     },
+     "required": [
+      "enabling_infrastructure",
+      "mobile_connectivity"
+     ],
+     "title": "InfrastructureDimensions",
+     "type": "object"
+    },
+    "MarketReadinessDimensions": {
+     "properties": {
+      "market_structure": {
+       "$ref": "#/components/schemas/DimensionData_MarketStructureIndicators_"
+      },
+      "traffic_localization": {
+       "$ref": "#/components/schemas/DimensionData_TrafficLocalizationIndicators_"
+      }
+     },
+     "required": [
+      "market_structure",
+      "traffic_localization"
+     ],
+     "title": "MarketReadinessDimensions",
+     "type": "object"
+    },
+    "MarketStructureIndicators": {
+     "properties": {
+      "affordability": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "as_hegemony": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "market_concentration": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "affordability",
+      "as_hegemony",
+      "market_concentration"
+     ],
+     "title": "MarketStructureIndicators",
+     "type": "object"
+    },
+    "MobileConnectivityIndicators": {
+     "properties": {
+      "network_coverage": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "spectrum_allocation": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "network_coverage",
+      "spectrum_allocation"
+     ],
+     "title": "MobileConnectivityIndicators",
+     "type": "object"
+    },
+    "NetworksIndicators": {
+     "properties": {
+      "download": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "jitter": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "latency": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "upload": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "download",
+      "jitter",
+      "latency",
+      "upload"
+     ],
+     "title": "NetworksIndicators",
+     "type": "object"
+    },
+    "PerformanceDimensions": {
+     "properties": {
+      "fixed_networks": {
+       "$ref": "#/components/schemas/DimensionData_NetworksIndicators_"
+      },
+      "mobile_networks": {
+       "$ref": "#/components/schemas/DimensionData_NetworksIndicators_"
+      }
+     },
+     "required": [
+      "fixed_networks",
+      "mobile_networks"
+     ],
+     "title": "PerformanceDimensions",
+     "type": "object"
+    },
+    "PillarData_InfrastructureDimensions_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this pillar",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "dimensions": {
+       "$ref": "#/components/schemas/InfrastructureDimensions"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "dimensions"
+     ],
+     "title": "PillarData[InfrastructureDimensions]",
+     "type": "object"
+    },
+    "PillarData_MarketReadinessDimensions_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this pillar",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "dimensions": {
+       "$ref": "#/components/schemas/MarketReadinessDimensions"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "dimensions"
+     ],
+     "title": "PillarData[MarketReadinessDimensions]",
+     "type": "object"
+    },
+    "PillarData_PerformanceDimensions_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this pillar",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "dimensions": {
+       "$ref": "#/components/schemas/PerformanceDimensions"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "dimensions"
+     ],
+     "title": "PillarData[PerformanceDimensions]",
+     "type": "object"
+    },
+    "PillarData_SecurityDimensions_": {
+     "properties": {
+      "weight": {
+       "title": "Weight",
+       "type": "number"
+      },
+      "value": {
+       "description": "The score for this pillar",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "dimensions": {
+       "$ref": "#/components/schemas/SecurityDimensions"
+      }
+     },
+     "required": [
+      "weight",
+      "value",
+      "dimensions"
+     ],
+     "title": "PillarData[SecurityDimensions]",
+     "type": "object"
+    },
+    "PillarsData": {
+     "properties": {
+      "infrastructure": {
+       "$ref": "#/components/schemas/PillarData_InfrastructureDimensions_"
+      },
+      "market_readiness": {
+       "$ref": "#/components/schemas/PillarData_MarketReadinessDimensions_"
+      },
+      "performance": {
+       "$ref": "#/components/schemas/PillarData_PerformanceDimensions_"
+      },
+      "security": {
+       "$ref": "#/components/schemas/PillarData_SecurityDimensions_"
+      }
+     },
+     "required": [
+      "infrastructure",
+      "market_readiness",
+      "performance",
+      "security"
+     ],
+     "title": "PillarsData",
+     "type": "object"
+    },
+    "ResilienceData": {
+     "properties": {
+      "country": {
+       "title": "Country",
+       "type": "string"
+      },
+      "year": {
+       "title": "Year",
+       "type": "integer"
+      },
+      "quarter": {
+       "title": "Quarter",
+       "type": "integer"
+      },
+      "value": {
+       "description": "The resilience score for this country",
+       "maximum": 1,
+       "minimum": 0,
+       "title": "Value",
+       "type": "number"
+      },
+      "pillars": {
+       "$ref": "#/components/schemas/PillarsData"
+      }
+     },
+     "required": [
+      "country",
+      "year",
+      "quarter",
+      "value",
+      "pillars"
+     ],
+     "title": "ResilienceData",
+     "type": "object"
+    },
+    "ResilienceResponse": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/ResilienceData"
+       },
+       "title": "Data",
+       "type": "array"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "ResilienceResponse",
+     "type": "object"
+    },
+    "RoutingHygieneIndicators": {
+     "properties": {
+      "manrs": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "upstream_redundancy": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "manrs",
+      "upstream_redundancy"
+     ],
+     "title": "RoutingHygieneIndicators",
+     "type": "object"
+    },
+    "SecurityDimensions": {
+     "properties": {
+      "dns_ecosystem": {
+       "$ref": "#/components/schemas/DimensionData_DNSEcosystemIndicators_"
+      },
+      "enabling_technologies": {
+       "$ref": "#/components/schemas/DimensionData_EnablingTechnologiesIndicators_"
+      },
+      "routing_hygiene": {
+       "$ref": "#/components/schemas/DimensionData_RoutingHygieneIndicators_"
+      },
+      "security_threat": {
+       "$ref": "#/components/schemas/DimensionData_SecurityThreatIndicators_"
+      }
+     },
+     "required": [
+      "dns_ecosystem",
+      "enabling_technologies",
+      "routing_hygiene",
+      "security_threat"
+     ],
+     "title": "SecurityDimensions",
+     "type": "object"
+    },
+    "SecurityThreatIndicators": {
+     "properties": {
+      "ddos_potential": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "global_cybersecurity_index": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "secure_internet_servers": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "ddos_potential",
+      "global_cybersecurity_index",
+      "secure_internet_servers"
+     ],
+     "title": "SecurityThreatIndicators",
+     "type": "object"
+    },
+    "TrafficLocalizationIndicators": {
+     "properties": {
+      "domain_count": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "egdi": {
+       "$ref": "#/components/schemas/IndicatorData"
+      },
+      "peering_efficiency": {
+       "$ref": "#/components/schemas/IndicatorData"
+      }
+     },
+     "required": [
+      "domain_count",
+      "egdi",
+      "peering_efficiency"
+     ],
+     "title": "TrafficLocalizationIndicators",
+     "type": "object"
+    },
+    "ShutdownCause": {
+     "enum": [
+      "elections",
+      "exams",
+      "government_action",
+      "protests",
+      "war_conflict"
+     ],
+     "title": "ShutdownCause",
+     "type": "string"
+    },
+    "ShutdownSummary": {
+     "properties": {
+      "country": {
+       "title": "Country",
+       "type": "string"
+      },
+      "start_date": {
+       "format": "date-time",
+       "title": "Start Date",
+       "type": "string"
+      },
+      "end_date": {
+       "anyOf": [
+        {
+         "format": "date-time",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "End Date"
+      },
+      "type": {
+       "$ref": "#/components/schemas/ShutdownType"
+      },
+      "verification_level": {
+       "$ref": "#/components/schemas/ShutdownVerificationLevel"
+      },
+      "cause": {
+       "$ref": "#/components/schemas/ShutdownCause"
+      },
+      "affected_regions": {
+       "title": "Affected Regions",
+       "type": "string"
+      },
+      "affected_services": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Affected Services",
+       "type": "array"
+      }
+     },
+     "required": [
+      "country",
+      "start_date",
+      "end_date",
+      "type",
+      "verification_level",
+      "cause",
+      "affected_regions",
+      "affected_services"
+     ],
+     "title": "ShutdownSummary",
+     "type": "object"
+    },
+    "ShutdownType": {
+     "enum": [
+      "national",
+      "regional",
+      "content_blocking"
+     ],
+     "title": "ShutdownType",
+     "type": "string"
+    },
+    "ShutdownVerificationLevel": {
+     "enum": [
+      "acknowledged",
+      "confirmed",
+      "unconfirmed"
+     ],
+     "title": "ShutdownVerificationLevel",
+     "type": "string"
+    },
+    "ShutdownsResponse": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/ShutdownSummary"
+       },
+       "title": "Data",
+       "type": "array"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "ShutdownsResponse",
+     "type": "object"
+    },
+    "TopsitesFilter": {
+     "properties": {
+      "topsites": {
+       "default": false,
+       "description": "Whether to return results for the top 1000 websites",
+       "title": "Topsites",
+       "type": "boolean"
+      }
+     },
+     "title": "TopsitesFilter",
+     "type": "object"
+    },
+    "CountryPath": {
+     "properties": {
+      "country": {
+       "description": "ISO 3166 alpha-2 code for the country",
+       "title": "Country",
+       "type": "string"
+      }
+     },
+     "required": [
+      "country"
+     ],
+     "title": "CountryPath",
+     "type": "object"
+    },
+    "DataResponse_HTTPVersionsData_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/HTTPVersionsData"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[HTTPVersionsData]",
+     "type": "object"
+    },
+    "HTTPVersionsData": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "version09": {
+       "title": "Version09",
+       "type": "number"
+      },
+      "version10": {
+       "title": "Version10",
+       "type": "number"
+      },
+      "version11": {
+       "title": "Version11",
+       "type": "number"
+      },
+      "version20": {
+       "title": "Version20",
+       "type": "number"
+      },
+      "version30": {
+       "title": "Version30",
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "version09",
+      "version10",
+      "version11",
+      "version20",
+      "version30"
+     ],
+     "title": "HTTPVersionsData",
+     "type": "object"
+    },
+    "DNSSECPerCountryData": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "signed": {
+       "title": "Signed",
+       "type": "boolean"
+      },
+      "ds_in_root": {
+       "title": "Ds In Root",
+       "type": "boolean"
+      },
+      "tld": {
+       "title": "Tld",
+       "type": "string"
+      }
+     },
+     "required": [
+      "date",
+      "signed",
+      "ds_in_root",
+      "tld"
+     ],
+     "title": "DNSSECPerCountryData",
+     "type": "object"
+    },
+    "DataResponse_DNSSECPerCountryData_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/DNSSECPerCountryData"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[DNSSECPerCountryData]",
+     "type": "object"
+    },
+    "DataResponse_TLSVersionsData_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/TLSVersionsData"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[TLSVersionsData]",
+     "type": "object"
+    },
+    "TLSVersionsData": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "version10": {
+       "title": "Version10",
+       "type": "number"
+      },
+      "version11": {
+       "title": "Version11",
+       "type": "number"
+      },
+      "version12": {
+       "title": "Version12",
+       "type": "number"
+      },
+      "version13": {
+       "title": "Version13",
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "version10",
+      "version11",
+      "version12",
+      "version13"
+     ],
+     "title": "TLSVersionsData",
+     "type": "object"
+    },
+    "DataResponse_ROVAdoptionData_": {
+     "properties": {
+      "data": {
+       "items": {
+        "$ref": "#/components/schemas/ROVAdoptionData"
+       },
+       "title": "Data",
+       "type": "array"
+      },
+      "deprecations": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "Any deprecation messages returned by the endpoint",
+       "title": "Deprecations"
+      }
+     },
+     "required": [
+      "data"
+     ],
+     "title": "DataResponse[ROVAdoptionData]",
+     "type": "object"
+    },
+    "ROVAdoptionData": {
+     "properties": {
+      "date": {
+       "format": "date",
+       "title": "Date",
+       "type": "string"
+      },
+      "partial": {
+       "title": "Partial",
+       "type": "number"
+      },
+      "full": {
+       "title": "Full",
+       "type": "number"
+      }
+     },
+     "required": [
+      "date",
+      "partial",
+      "full"
+     ],
+     "title": "ROVAdoptionData",
+     "type": "object"
+    },
+    "DateIPVersionFilters": {
+     "properties": {
+      "start_date": {
+       "description": "First date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ],
+       "format": "date",
+       "q": "date__gte",
+       "title": "Start date",
+       "type": "string"
+      },
+      "end_date": {
+       "description": "Last date for which you want the data, in YYYY-MM-DD format.",
+       "examples": [
+        "2024-03-10"
+       ],
+       "format": "date",
+       "q": "date__lte",
+       "title": "End date",
+       "type": "string"
+      },
+      "ip_version": {
+       "default": "4",
+       "description": "Which IP version to query for",
+       "enum": [
+        "4",
+        "6"
+       ],
+       "title": "IP version",
+       "type": "string"
+      }
+     },
+     "title": "DateIPVersionFilters",
+     "type": "object"
+    }
+   },
+   "securitySchemes": {
+    "GlobalAuth": {
+     "type": "http",
+     "scheme": "bearer"
+    }
+   }
+  },
+  "servers": [
+   {
+    "url": "https://pulse-api.internetsociety.org",
+    "description": ""
+   }
+  ]
+ }
+}

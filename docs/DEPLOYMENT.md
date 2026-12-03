@@ -1,0 +1,93 @@
+# Deployment
+
+GIXO has three parts: a PostgreSQL database, the ingestion worker, and the Next.js web app. All three read the same `DATABASE_URL`.
+
+## Current status (2026-12-03)
+
+| Part | Status |
+|---|---|
+| Code, tests, CI | On GitHub. 40 tests pass. The **Live verification** workflow runs on every push to `main` and `gixo-build`. |
+| Live ingestion | **Verified in CI** against the real providers: 60 LIVE exchanges, 68 with measured history, 9/9 invariants (run of 2026-12-03 04:47 UTC; evidence on the `ci-evidence` branch). |
+| Production database | **Not provisioned yet.** Needs a `DATABASE_URL` (Neon or Supabase). |
+| Scheduled ingestion | Workflow is in place; it skips with a warning until the `DATABASE_URL` repository secret exists. |
+| Vercel deployment | **Not deployed yet.** Needs the repository imported into a Vercel project with `DATABASE_URL`. |
+
+Nothing below has been done on your behalf; each step needs your accounts.
+
+## 1. Database
+
+Either provider works; GIXO uses plain PostgreSQL (no extensions).
+
+- **Neon:** create a project, copy the connection string. Use the **direct** (non-pooled) string for the worker and migrations, because the worker sets the session time zone. The pooled string is fine for Vercel.
+- **Supabase:** Project Settings → Database → connection string. Use the session-mode string (port 5432) for the worker.
+
+Then apply the schema once:
+
+```bash
+DATABASE_URL='postgres://…' npm run db:migrate
+```
+
+Free tiers are enough to start. Storage grows mainly with 5-minute samples; those older than 35 days are pruned once a coarser real series covers the same period (`GIXO_FINE_RETENTION_DAYS`).
+
+## 2. Ingestion worker
+
+### Option A: GitHub Actions (default, no extra hosting)
+
+1. GitHub → repository → Settings → Secrets and variables → Actions → New repository secret:
+   - `DATABASE_URL` (required)
+   - `PEERINGDB_API_KEY` (optional, recommended)
+   - `ISOC_PULSE_API_TOKEN` (optional)
+2. Actions → **Scheduled ingestion** → Run workflow → job `directory`, then `history`, then `traffic`. This seeds the database (directory takes a few minutes; PeeringDB is rate-limited).
+3. From then on it runs by itself: traffic every 15 minutes, directory + history daily at 02:23 UTC.
+
+Scheduled workflows only run from the **default branch**, so merge `gixo-build` into `main` first. GitHub runs schedules on a best-effort basis (a few minutes late is normal) and pauses them after 60 days without repository activity.
+
+### Option B: persistent worker
+
+On any always-on host with Node 20+:
+
+```bash
+npm ci
+DATABASE_URL='postgres://…' npm run worker
+```
+
+Traffic every `GIXO_TRAFFIC_INTERVAL_SECONDS` (default 900), directory + history daily. Use this when you want LIVE status to stay steady between runs.
+
+## 3. Web app on Vercel
+
+1. vercel.com → Add New → Project → import `thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-`.
+2. Framework preset: Next.js (detected). Build command `next build`.
+3. Environment variables:
+   - `DATABASE_URL` (required)
+   - `GIXO_ADMIN_TOKEN` (optional): enables the Test Source / Refresh Source buttons, which require this token. Leave unset to disable them on a public site.
+4. Deploy. Pages render from the database; with no database configured they show a setup notice instead of data.
+
+## 4. Check it works
+
+```bash
+DATABASE_URL='postgres://…' npm run verify:data
+```
+
+This prints the invariants report (the same one CI publishes). Then open `/health` on the deployed site: the last job, failing sources and recent errors are listed there.
+
+## Local development
+
+```bash
+npm ci
+# any PostgreSQL 14+; e.g. docker run -e POSTGRES_PASSWORD=gixo -p 5432:5432 postgres:16
+export DATABASE_URL=postgres://postgres:gixo@localhost:5432/postgres
+npm run db:migrate
+npm run ingest -- --job directory
+npm run ingest -- --job traffic
+npm run dev
+```
+
+To work offline with real data, restore the database dump published by CI:
+
+```bash
+git fetch origin ci-evidence
+git show origin/ci-evidence:gixo.dump > gixo.dump
+pg_restore --no-owner -d "$DATABASE_URL" gixo.dump && npm run db:migrate
+```
+
+The dump is a snapshot; as it ages, exchanges correctly show as RECENT rather than LIVE.
