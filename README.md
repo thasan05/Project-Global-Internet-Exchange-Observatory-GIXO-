@@ -36,12 +36,13 @@ The solid path is the running system. The dotted path is a safety check that nev
 
 ### The GitHub workflows
 
-There are only **two** workflows. The Actions tab shows many different run names because GitHub labels each run with the commit message or pull request title that triggered it. Every run is one of these two:
+There are **three** workflows. The Actions tab shows many different run names because GitHub labels each run with the commit message or pull request title that triggered it. Every run is one of these three:
 
 | Workflow | When it runs | What it does | Touches the real database? |
 |---|---|---|---|
 | **Scheduled ingestion** ([`ingest.yml`](.github/workflows/ingest.yml)) | Every 15 min (`traffic`), daily at 02:23 UTC (`directory` + `history`), or by hand via **Run workflow** | The real worker. Fetches fresh data and writes it to Neon using the `DATABASE_URL` repository secret. | **Yes** |
 | **Live verification** ([`live-verification.yml`](.github/workflows/live-verification.yml)) | Every push to `main` or `gixo-build` | Starts a temporary empty database, runs the full ingestion against the real sources, and checks nine rules (no negative traffic, no future timestamps, nothing LIVE without a sample under 30 min old, no two exchanges merged into one…). Publishes the report to the `ci-evidence` branch, then discards the database. | No |
+| **CI** ([`ci.yml`](.github/workflows/ci.yml)) | Every pull request and every push to `main` | Type check, unit and integration tests, production build. No secrets, no live sources. | No |
 
 Manual ingestion jobs:
 
