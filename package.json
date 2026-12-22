@@ -20,9 +20,11 @@
     "ingest:history": "tsx --env-file-if-exists=.env.local scripts/ingest.ts --job history",
     "worker": "tsx --env-file-if-exists=.env.local scripts/ingest.ts --loop",
     "fixtures:record": "tsx --env-file-if-exists=.env.local scripts/record-fixtures.ts",
-    "verify:data": "tsx --env-file-if-exists=.env.local scripts/verify-data.ts"
+    "verify:data": "tsx --env-file-if-exists=.env.local scripts/verify-data.ts",
+    "report:weekly": "tsx --env-file-if-exists=.env.local scripts/weekly-report.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@neon/config": "^1.14.16",
