@@ -110,3 +110,35 @@ The status is enforced again at read time: if the newest sample has aged past 30
 ## 9. Licensing and attribution
 
 PCH data is used under CC BY-NC-SA 3.0 Unported, with attribution, for non-commercial research. PeeringDB, IXPDB, IX-F exports and operator traffic APIs are attributed on every page that uses them, with links to the original source.
+
+## 10. Weekly reports
+
+The [weekly reports](/reports) say what changed in GIXO's records from one Monday to the next (UTC). They follow the same rule as the rest of the site: every statement comes from stored records.
+
+**Facts come first.** SQL and TypeScript compute a list of facts for the week. Each fact has a finished sentence, the table, key and timestamp of the stored rows behind it, and links to its sources. The page shows all of them. Without any AI, the report is these sentences.
+
+| Fact | How it is computed | What it does not claim |
+|---|---|---|
+| **New exchange** | The exchange record was created in the week, after the directory's first ever read. | That the exchange itself is new. What a directory listed in its first read is the starting point, not news. |
+| **Delisted exchange** | A directory listed it in the last read before the week or in a read during it, and not in the week's last successful read. | That the exchange has closed. Other directories that still list it are named. |
+| **Membership change** | The difference between two stored PeeringDB member counts: the last in the seven days before the week and the last in it. | Which networks left. GIXO does not keep departed members, so it names only networks first recorded in that time. |
+| **Traffic record, published** | The all-time peak that the operator publishes (DE-CIX) went up between two stored readings. | |
+| **Traffic record, stored** | The highest stored rate of an in / out feed is above everything stored for that feed before the week, with at least 28 days of comparable history. | A record since the exchange opened: the sentence gives the date the stored history starts. |
+| **Stale source** | A traffic feed with no new sample for 24 hours at the end of the week, or another source with no successful read for 3 days, that was delivering when the week began. | Anything about sources GIXO was not calling. An outage of GIXO's own worker is not blamed on a source. |
+
+**Comparable history.** Older samples are consolidated to 30 minutes, 2 hours or a day. Some IXP Manager feeds keep the peak 5-minute rate in those samples (25 of 50 in the database snapshot of 2026-12-03); the rest keep only the average. Any new 5-minute sample can beat an old average, so for the second group 5-minute samples are compared only with 5-minute samples.
+
+**Possible counter errors.** A record more than 1.5 times both neighbouring samples is still reported, as published, with the neighbouring values and a warning.
+
+**Unknown is not "no change".** When GIXO has no successful read or no earlier value to compare with, the report says N/A. The last section states how many ingestion runs and directory reads the week had. Long lists are cut after ten items; the rest are counted, and their rows stay in the stored evidence.
+
+### Optional AI wording
+
+When an API key is configured, a language model (Claude, by Anthropic) may reword the sentences. It cannot add information:
+
+1. It receives only the computed facts, never the database, raw responses or the web.
+2. For every sentence it must list the facts it used.
+3. The server rejects a sentence that cites an unknown fact, contains a figure (with its unit) that is not in the cited facts, leaves out the exchange it is about, drops a "no", "N/A" or a warning, reverses a direction, or adds a name, cause or superlative. The template sentence is used in its place. Facts the model leaves out also keep their template sentence.
+4. The result is stored as a draft. Visitors see the template sentences until a person has read and approved the draft. Approved wording is labelled, and the template version stays one click away.
+
+These checks compare words and figures. They cannot prove that a sentence means exactly what its facts mean, which is why a person decides.

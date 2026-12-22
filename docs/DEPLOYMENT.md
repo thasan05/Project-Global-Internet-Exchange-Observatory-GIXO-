@@ -77,13 +77,29 @@ DATABASE_URL='postgres://…' npm run worker
 
 Traffic every `GIXO_TRAFFIC_INTERVAL_SECONDS` (default 900), directory + history daily. Use this when you want LIVE status to stay steady between runs.
 
+### Weekly report
+
+The **Weekly report** workflow runs on Mondays at 05:47 UTC and stores the report shown at `/reports`. It uses the same `DATABASE_URL` secret and needs nothing else. To generate a week by hand, run the workflow with the Monday it starts on, or:
+
+```bash
+npm run report:weekly -- --week 2026-12-14
+```
+
+A stored week is not changed by a second run; add `--force` to compute it again.
+
+Optional AI wording (off by default):
+
+1. Add the repository secret `ANTHROPIC_API_KEY`. The generator then sends the computed facts to `claude-sonnet-5-6`, one request per generated report, and stores the reworded version as a draft.
+2. `GIXO_AI_MONTHLY_REQUEST_CAP` (repository variable, default 10) limits the requests per calendar month. When it is used up, the report keeps the template sentences.
+3. Set `GIXO_ADMIN_TOKEN` on the web app. A draft is only shown to visitors after someone opens the report page, enters that token under **Review the AI wording**, reads the draft and approves it. Approved wording can be rejected again later.
+
 ## 3. Web app on Vercel
 
 1. vercel.com → Add New → Project → import `thasan05/Project-Global-Internet-Exchange-Observatory-GIXO-`.
 2. Framework preset: Next.js (detected). Build command `next build`.
 3. Environment variables:
    - `DATABASE_URL` (required): the **pooled** Neon string (`-pooler` host). Neon's Vercel integration can set this for you.
-   - `GIXO_ADMIN_TOKEN` (optional): enables the Test Source / Refresh Source buttons, which require this token. Leave unset to disable them on a public site.
+   - `GIXO_ADMIN_TOKEN` (optional): enables the Test Source / Refresh Source buttons and the review of AI-worded reports, which require this token. Leave unset to disable them on a public site.
 4. Deploy. Pages render from the database; with no database configured they show a setup notice instead of data.
 
 ## 4. Check it works
