@@ -36,7 +36,7 @@ The solid path is the running system. The dotted path is a safety check that nev
 
 ### The GitHub workflows
 
-There are **three** workflows. The Actions tab shows many different run names because GitHub labels each run with the commit message or pull request title that triggered it. Every run is one of these three:
+The Actions tab shows many different run names because GitHub labels each run with the commit message or pull request title that triggered it. Every run belongs to one of a few workflows:
 
 | Workflow | When it runs | What it does | Touches the real database? |
 |---|---|---|---|
