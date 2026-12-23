@@ -37,10 +37,14 @@ Redis was considered and left out: request deduplication, rate limiting and circ
 | `src/lib/ingestion/aggregate.ts` | Status refresh, daily/monthly aggregates, availability snapshots, fine-sample pruning |
 | `src/lib/ingestion/store.ts` | Idempotent upserts, logs, raw responses |
 | `src/lib/queries.ts` | Every read query used by pages and API routes |
+| `src/lib/reports/facts.ts` | Weekly report: computes every fact, with its sentence and the stored rows behind it |
+| `src/lib/reports/rewrite.ts` | Weekly report: optional AI rewording and the checks that reject unsupported sentences |
+| `src/lib/reports/weekly.ts` | Weekly report: generate, store, read, review |
 | `src/app/` | Next.js App Router pages and `/api/*` routes |
 | `db/migrations/` | Plain SQL migrations, applied in order by `npm run db:migrate` |
 | `scripts/ingest.ts` | Worker / CLI entry point |
 | `scripts/verify-data.ts` | Data invariants report (used by CI) |
+| `scripts/weekly-report.ts` | Generates the weekly report |
 | `scripts/record-fixtures.ts` | Records real provider responses, with provenance, as test fixtures |
 | `scripts/audit/` | The original endpoint audit scripts and their raw results |
 
@@ -90,9 +94,11 @@ All timestamps are `timestamptz` in UTC; all rates are `bigint` bits/s.
 | `availability_snapshots` | Daily count of exchanges per region and status (starts at first ingestion; not backfilled) |
 | `ingestion_jobs`, `ingestion_logs` | Every job run and every warning/error |
 | `source_raw_responses` | Latest raw response per source (excerpt, size, SHA-256), for the read-only viewer |
+| `weekly_reports` | One row per week: the computed facts with their evidence, and an optional AI-worded draft with its review status |
+| `ai_requests` | One row per Claude API request, counted against the monthly cap |
 | `exchanges_now` (view) | `exchanges` with status downgraded at read time when the newest sample has aged out. All read paths use it. |
 
-Migrations: `0001_init.sql` (schema), `0002_availability_snapshots.sql`, `0003_exchanges_now.sql`, `0004_database_timezone_utc.sql`.
+Migrations: `0001_init.sql` (schema), `0002_availability_snapshots.sql`, `0003_exchanges_now.sql`, `0004_database_timezone_utc.sql`, `0005_weekly_reports.sql`.
 
 **Connections.** `src/lib/db.ts` picks the pooled `DATABASE_URL` for web requests and the direct `DATABASE_URL_UNPOOLED` for scripts (migrations, worker, verification). The default driver is node-postgres (on Vercel its pool is attached with `attachDatabasePool`); `GIXO_DB_DRIVER=neon-websocket` switches to Neon's serverless driver over port 443.
 
@@ -103,6 +109,7 @@ Migrations: `0001_init.sql` (schema), `0002_availability_snapshots.sql`, `0003_e
 | `traffic` | every 15 min | IXP Manager `day`, DE-CIX `2days`, status refresh, aggregates for the last 2 days |
 | `directory` | daily 02:23 UTC | PeeringDB, IXPDB, PCH, DE-CIX discovery, IX-F, ISOC Pulse, status refresh |
 | `history` | daily, after directory | IXP Manager week/month/year, DE-CIX 1month/1year, aggregates, pruning |
+| weekly report | Mondays 05:47 UTC | Facts for the last complete week, optional AI wording as a draft |
 
 GitHub's scheduler is best-effort: runs can start several minutes late, and GitHub disables schedules in repositories with no activity for 60 days. Late runs can briefly push exchanges from LIVE to RECENT, which is the honest outcome. For consistently fresh data, run `npm run worker` on a persistent host instead.
 
@@ -110,5 +117,6 @@ GitHub's scheduler is best-effort: runs can start several minutes late, and GitH
 
 - **Unit:** unit conversions, timestamp handling, freshness classification, HTTP retry/backoff/429/timeout/circuit behaviour.
 - **Integration:** the full runner against a real PostgreSQL (PGlite) with stubbed provider responses, covering unavailable APIs, timeouts, malformed JSON, missing fields, stale and all-zero feeds, duplicates and partial outages.
+- **Weekly report:** facts against a seeded history, every evidence row looked up again, and a stubbed model that invents figures, cites unknown facts, refuses or fails. No test calls the Claude API.
 - **Recorded responses:** `tests/fixtures/recorded/` holds real responses captured by CI, each with provenance. The IXPDB regression test replays the real provider list.
 - **Live verification (CI):** every push runs the pipeline against the real providers and checks invariants (no negative rates, no future timestamps, no split aggregates, no synthetic totals, LIVE only with a sample < 30 min old, no PeeringDB exchanges merged).

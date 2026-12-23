@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, BookOpen, Database, FlaskConical, Globe2, LayoutGrid, Network, Server, Waypoints } from "lucide-react";
+import { Activity, BookOpen, Database, FlaskConical, Globe2, LayoutGrid, Network, Newspaper, Server, Waypoints } from "lucide-react";
 
 const ITEMS = [
   { href: "/", label: "Overview", icon: LayoutGrid },
@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/networks", label: "Autonomous systems", icon: Network },
   { href: "/sources", label: "Data sources", icon: Database },
   { href: "/research", label: "Research", icon: FlaskConical },
+  { href: "/reports", label: "Weekly reports", icon: Newspaper },
   { href: "/health", label: "System health", icon: Server },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];

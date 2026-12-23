@@ -3,34 +3,50 @@ import { HttpClient } from "../src/lib/ingestion/http";
 import { runJob } from "../src/lib/ingestion/runner";
 import * as Q from "../src/lib/queries";
 import { createTestDb } from "./helpers/pglite";
-import { stubFetch } from "./helpers/stub";
+import { stubFetchAt } from "./helpers/stub";
 
-// Run the stubbed pipeline with "now" = real time so that the stored samples fall in the current window.
+/**
+ * The read queries compare stored samples with the database's now(), which is real time. So the stubbed
+ * samples are placed relative to real time (`ageMs` = how long ago the audit moment was), and the tests
+ * give the same result on any date.
+ */
+async function ingestedDb(ageMs: number) {
+  const db = await createTestDb();
+  const fetchImpl = stubFetchAt(new Date(Date.now() - ageMs));
+  const http = () => new HttpClient({ fetchImpl, sleep: async () => undefined, defaultHostSpacingMs: 0 });
+  await runJob(db, "directory", { env: {}, http: http() });
+  await runJob(db, "traffic", { env: {}, http: http() });
+  return db;
+}
+
 describe("read queries", () => {
   let db: Awaited<ReturnType<typeof createTestDb>>;
   beforeAll(async () => {
-    db = await createTestDb();
-    const http = () => new HttpClient({ fetchImpl: stubFetch, sleep: async () => undefined, defaultHostSpacingMs: 0 });
-    await runJob(db, "directory", { env: {}, http: http() });
-    await runJob(db, "traffic", { env: {}, http: http() });
+    db = await ingestedDb(24 * 3600_000);
   });
   afterAll(async () => db.close());
 
   it("overview / map / ranking / lists execute and never invent current traffic", async () => {
     const o = await Q.getOverview(db);
     expect(o.totalExchanges).toBe(6);
-    // Stub samples are from 2026-12-01, so outside the 30-minute window: no current traffic, reported as null (N/A), not 0.
-    if (Date.now() - new Date("2026-12-01T20:41:27Z").getTime() > 30 * 60_000) {
-      expect(o.current.inboundBps).toBeNull();
-      expect(o.current.directionalExchanges).toBe(0);
-      expect(await Q.getRanking(db)).toEqual([]);
-    }
+    // The samples are a day old, so outside the 30-minute window: no current traffic, reported as null (N/A), not 0.
+    expect(o.current.inboundBps).toBeNull();
+    expect(o.current.throughputBps).toBeNull();
+    expect(o.current.directionalExchanges).toBe(0);
+    expect(await Q.getRanking(db)).toEqual([]);
     const m = await Q.getMapPoints(db);
     expect(m.points.length + m.withoutCoordinates).toBe(6);
     const l = await Q.listExchanges(db, { q: "inex", sort: "members" });
     expect(l.rows[0].name).toBe("INEX LAN1");
     expect(l.rows[0].memberAsns).toBe(1);
     expect((await Q.listExchanges(db, { status: "RECENT", region: "Europe", provider: "peeringdb", sort: "status" })).total).toBeGreaterThan(0);
+  });
+
+  it("a network listed by two sources at one exchange is one membership", async () => {
+    const before = (await Q.getOverview(db)).members.memberships;
+    await db.query("insert into exchange_members (exchange_id, asn, provider) select exchange_id, asn, 'ixf' from exchange_members where provider = 'peeringdb' on conflict do nothing");
+    expect((await Q.getOverview(db)).members.memberships).toBe(before);
+    await db.query("delete from exchange_members where provider = 'ixf'");
   });
 
   it("series keep gaps as nulls", async () => {
@@ -70,5 +86,31 @@ describe("read queries", () => {
     expect((await Q.getAvailabilityHistory(db)).length).toBeGreaterThan(0);
     await Q.getDistribution(db);
     expect((await Q.getDailyAggregatesCsvRows(db)).length).toBeGreaterThan(0);
+  });
+});
+
+describe("read queries with samples inside the 30-minute window", () => {
+  let db: Awaited<ReturnType<typeof createTestDb>>;
+  beforeAll(async () => {
+    db = await ingestedDb(0);
+  });
+  afterAll(async () => db.close());
+
+  it("current traffic is exactly the newest stored samples", async () => {
+    const o = await Q.getOverview(db);
+    expect(o.current).toMatchObject({
+      directionalExchanges: 1,
+      inboundBps: 860690528264,
+      outboundBps: 860765277696,
+      aggregateOnlyExchanges: 1,
+      aggregateOnlyBps: 20154973385759,
+      // DE-CIX total + the larger INEX direction. Directions are never added together.
+      throughputBps: 20154973385759 + 860765277696,
+    });
+    expect((await Q.getRanking(db)).map((r) => [r.name, r.throughputBps])).toEqual([
+      ["DE-CIX Frankfurt", 20154973385759],
+      ["INEX LAN1", 860765277696],
+    ]);
+    expect((await Q.listExchanges(db, { status: "LIVE" })).rows.map((r) => r.name)).toEqual(["DE-CIX Frankfurt", "INEX LAN1"]);
   });
 });

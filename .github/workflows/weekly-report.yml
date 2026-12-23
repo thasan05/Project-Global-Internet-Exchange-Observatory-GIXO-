@@ -1,0 +1,61 @@
+# Computes and stores the weekly "what changed" report for the last complete week (Monday to Monday, UTC).
+# Requires the repository secret DATABASE_URL. ANTHROPIC_API_KEY is optional: without it the report is
+# complete and uses the template sentences; with it, a reworded draft waits for a person's approval.
+name: Weekly report
+
+on:
+  schedule:
+    - cron: "47 5 * * 1"   # Mondays, well after the daily directory + history run that starts at 02:23 UTC
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Monday the week starts on, YYYY-MM-DD (empty = last complete week)"
+        required: false
+        default: ""
+      force:
+        description: "Compute the week again if it is already stored"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GIXO_AI_MONTHLY_REQUEST_CAP: ${{ vars.GIXO_AI_MONTHLY_REQUEST_CAP }}
+    steps:
+      - name: Check configuration
+        id: cfg
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::DATABASE_URL secret is not set; skipping the weekly report. See docs/DEPLOYMENT.md."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.skip != 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.skip != 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.cfg.outputs.skip != 'true'
+      - name: Generate report
+        if: steps.cfg.outputs.skip != 'true'
+        env:
+          WEEK: ${{ github.event.inputs.week }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          args=()
+          if [ -n "$WEEK" ]; then args+=(--week "$WEEK"); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          npx tsx scripts/weekly-report.ts "${args[@]}"
