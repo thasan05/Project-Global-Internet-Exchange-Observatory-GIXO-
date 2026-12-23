@@ -57,10 +57,12 @@ export interface Overview {
   members: { asns: number; networks: number; memberships: number; lastSeen: string | null };
   sources: { total: number; verified: number; healthy: number; trafficTotal: number; trafficHealthy: number; lastSuccess: string | null };
   lastJob: { job_type: string; status: string; finished_at: string | null } | null;
+  /** When the worker last read the traffic feeds. Nothing can be LIVE for long after that. */
+  lastTrafficJobAt: string | null;
 }
 
 export async function getOverview(db: Db): Promise<Overview> {
-  const [counts, cur, mem, src, job] = await Promise.all([
+  const [counts, cur, mem, src, job, trafficJob] = await Promise.all([
     db.query<{ status: string; n: number }>("select status, count(*)::int as n from exchanges_now group by status"),
     db.query<Record<string, unknown>>(
       `with ${CURRENT_CTE}
@@ -77,7 +79,8 @@ export async function getOverview(db: Db): Promise<Overview> {
     db.query<Record<string, unknown>>(
       `select count(distinct asn)::int as asns,
               (select count(distinct n.peeringdb_id)::int from networks n where exists (select 1 from exchange_members m where m.asn = n.asn)) as networks,
-              count(*)::int as memberships, max(last_seen_at) as last_seen
+              -- PeeringDB and IX-F often list the same network at the same exchange: that is one membership
+              count(distinct (exchange_id, asn))::int as memberships, max(last_seen_at) as last_seen
        from exchange_members`,
     ),
     db.query<Record<string, unknown>>(
@@ -91,6 +94,7 @@ export async function getOverview(db: Db): Promise<Overview> {
     db.query<{ job_type: string; status: string; finished_at: string | null }>(
       "select job_type, status, finished_at from ingestion_jobs where finished_at is not null order by finished_at desc limit 1",
     ),
+    db.query<{ at: string | null }>("select max(finished_at) as at from ingestion_jobs where job_type in ('traffic', 'all') and status in ('succeeded', 'partial')"),
   ]);
   const c = cur.rows[0] ?? {};
   const m = mem.rows[0] ?? {};
@@ -121,6 +125,7 @@ export async function getOverview(db: Db): Promise<Overview> {
       lastSuccess: iso(s.last_success),
     },
     lastJob: job.rows[0] ? { ...job.rows[0], finished_at: iso(job.rows[0].finished_at) } : null,
+    lastTrafficJobAt: iso(trafficJob.rows[0]?.at),
   };
 }
 

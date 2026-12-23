@@ -15,7 +15,7 @@ export default async function HealthPage() {
       getSources(db),
       db.query<Record<string, unknown>>(
         `select (select count(*)::int from traffic_measurements) as measurements, (select count(*)::int from exchanges) as exchanges,
-                (select count(*)::int from exchange_members) as memberships, (select count(*)::int from ingestion_logs) as logs,
+                (select count(*)::int from ingestion_logs) as logs,
                 pg_database_size(current_database()) as bytes`,
       ),
     ]);

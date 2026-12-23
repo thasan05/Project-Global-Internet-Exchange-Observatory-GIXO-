@@ -42,6 +42,13 @@ describe("read queries", () => {
     expect((await Q.listExchanges(db, { status: "RECENT", region: "Europe", provider: "peeringdb", sort: "status" })).total).toBeGreaterThan(0);
   });
 
+  it("a network listed by two sources at one exchange is one membership", async () => {
+    const before = (await Q.getOverview(db)).members.memberships;
+    await db.query("insert into exchange_members (exchange_id, asn, provider) select exchange_id, asn, 'ixf' from exchange_members where provider = 'peeringdb' on conflict do nothing");
+    expect((await Q.getOverview(db)).members.memberships).toBe(before);
+    await db.query("delete from exchange_members where provider = 'ixf'");
+  });
+
   it("series keep gaps as nulls", async () => {
     const ex = (await db.query<{ id: number }>("select id from exchanges where name='INEX LAN1'")).rows[0];
     const src = (await db.query<{ id: string }>("select id from data_sources where exchange_id=$1 and kind='traffic'", [ex.id])).rows[0];

@@ -6,7 +6,7 @@ GIXO collects, stores and visualises publicly available data about Internet Exch
 
 Every number comes from a stored, timestamped record with a named source. If something is not known it is shown as **N/A**. GIXO generates no traffic values, no simulated history, and does not count unmonitored exchanges as zero. The traffic it shows is the traffic of a **published sample** of exchanges, not of the internet as a whole. See [Methodology](docs/METHODOLOGY.md).
 
-> **In one line:** GIXO automatically collects public data on internet exchanges worldwide every 15 minutes, stores it in a Neon Postgres database, and shows it on a dashboard. Every number is real and timestamped, and a separate GitHub check re-tests the pipeline against live sources on every change.
+> **In one line:** GIXO automatically collects public data on internet exchanges worldwide, stores it in a Neon Postgres database, and shows it on a dashboard. Every number is real and timestamped, and a separate GitHub check re-tests the pipeline against live sources on every change.
 
 ## How it works
 
@@ -15,7 +15,7 @@ An Internet Exchange Point (IXP) is a place where networks connect and swap traf
 ```mermaid
 flowchart TD
     A["Public data sources<br/>PeeringDB · IXPDB · PCH · DE-CIX · IXP Manager"] --> B
-    B["Scheduled ingestion<br/>GitHub Actions · every 15 min + daily"] --> C
+    B["Scheduled ingestion<br/>GitHub Actions · several times a day"] --> C
     C[("Neon database<br/>Postgres · stores everything")] --> D
     D["Website<br/>Next.js on Vercel · reads only"] --> E(["Visitors"])
 
@@ -40,7 +40,7 @@ The Actions tab shows many different run names because GitHub labels each run wi
 
 | Workflow | When it runs | What it does | Touches the real database? |
 |---|---|---|---|
-| **Scheduled ingestion** ([`ingest.yml`](.github/workflows/ingest.yml)) | Every 15 min (`traffic`), daily at 02:23 UTC (`directory` + `history`), or by hand via **Run workflow** | The real worker. Fetches fresh data and writes it to Neon using the `DATABASE_URL` repository secret. | **Yes** |
+| **Scheduled ingestion** ([`ingest.yml`](.github/workflows/ingest.yml)) | Asked for every 15 min (`traffic`), but GitHub delays and drops scheduled runs: in December 2026 it ran about 4 times a day, so exchanges are LIVE only for half an hour after each run. Daily at 02:23 UTC (`directory` + `history`), or by hand via **Run workflow** | The real worker. Fetches fresh data and writes it to Neon using the `DATABASE_URL` repository secret. | **Yes** |
 | **Live verification** ([`live-verification.yml`](.github/workflows/live-verification.yml)) | Every push to `main` or `gixo-build` | Starts a temporary empty database, runs the full ingestion against the real sources, and checks nine rules (no negative traffic, no future timestamps, nothing LIVE without a sample under 30 min old, no two exchanges merged into one…). Publishes the report to the `ci-evidence` branch, then discards the database. | No |
 | **CI** ([`ci.yml`](.github/workflows/ci.yml)) | Every pull request and every push to `main` | Type check, unit and integration tests, production build. No secrets, no live sources. | No |
 
@@ -88,7 +88,7 @@ The **Weekly report** workflow ([`weekly-report.yml`](.github/workflows/weekly-r
 
 - **Discovers exchanges** from PeeringDB, Euro-IX IXPDB and Packet Clearing House, merging records only on strict evidence (shared PeeringDB id, or exact name + country + city).
 - **Discovers traffic feeds** automatically: IXP Manager grapher endpoints (from IXPDB's registry and PeeringDB `url_stats`) and DE-CIX location APIs.
-- **Ingests real measurements** every 15 minutes and history (week, month, year) daily, in bits/s, UTC, with source attribution and measurement type.
+- **Ingests real measurements** several times a day (each run also fills in the 5-minute samples since the last one) and history (week, month, year) daily, in bits/s, UTC, with source attribution and measurement type.
 - **Classifies every exchange** as LIVE, RECENT, HISTORICAL, METADATA ONLY, UNAVAILABLE or UNKNOWN, by the age of its newest real sample. A responding API alone never makes an exchange LIVE.
 - **Tracks source health:** response time, HTTP status, errors, circuit breakers, raw responses and logs per endpoint.
 - **Dashboard:** overview, world map, exchange directory and profiles, traffic analytics (1 h to 1 y), autonomous systems, data sources, research with CSV export, weekly reports, system health and methodology.

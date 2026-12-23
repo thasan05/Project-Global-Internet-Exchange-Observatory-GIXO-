@@ -24,7 +24,7 @@ Routing data (RIPE RIS, RouteViews, CAIDA) was audited but is **not used as traf
 
 Ingestion runs server-side on a schedule, never from a visitor's browser.
 
-- **Traffic job**, every 15 minutes: IXP Manager `day` series and DE-CIX `2days` series.
+- **Traffic job**, scheduled every 15 minutes (GitHub starts it about 4 times a day; each run also stores the 5-minute samples it missed): IXP Manager `day` series and DE-CIX `2days` series.
 - **Directory job**, daily: PeeringDB, IXPDB, PCH, IX-F exports, DE-CIX location discovery, ISOC Pulse.
 - **History job**, daily: IXP Manager `week` / `month` / `year` and DE-CIX `1month` / `1year` series, followed by daily and monthly aggregation.
 

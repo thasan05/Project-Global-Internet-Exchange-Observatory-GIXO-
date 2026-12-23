@@ -89,8 +89,14 @@ export default async function OverviewPage() {
     <div className="mx-auto max-w-[1400px]">
       <section className="mb-8">
         <h1 className="max-w-4xl font-cond text-[2.1rem] font-semibold leading-[1.15] sm:text-[2.5rem]">
-          Of {formatInt(o.totalExchanges)} internet exchanges we can identify, {formatInt(live)} publish traffic we can read right now.
+          Of {formatInt(o.totalExchanges)} internet exchanges we can identify,{" "}
+          {live > 0 ? `${formatInt(live)} publish traffic we can read right now.` : `${formatInt(o.monitoredEver)} have published traffic we could read.`}
         </h1>
+        {live === 0 && o.lastTrafficJobAt && (
+          <p className="mt-2 max-w-3xl">
+            No figure counts as live at the moment. GIXO last read the traffic feeds <When at={o.lastTrafficJobAt} />, and a sample is called live only while it is under 30 minutes old.
+          </p>
+        )}
         <p className="mt-2 max-w-3xl text-muted">
           GIXO measures the public slice of the exchange ecosystem. The rest is mapped, counted and labelled for what it is: directory data without a traffic feed.
         </p>
@@ -148,7 +154,7 @@ export default async function OverviewPage() {
         <Section title="Highest measured throughput, now" note={<Link className="text-recent underline" href="/exchanges#ranking">Full ranking</Link>}>
           <Panel className="overflow-x-auto">
             {ranking.length === 0 ? (
-              <p className="p-5 text-sm text-muted">No exchange has reported a sample in the last 30 minutes.</p>
+              <p className="p-5 text-sm text-muted">GIXO holds no sample from the last 30 minutes, so there is nothing current to rank. The feeds were last read <When at={o.lastTrafficJobAt} />.</p>
             ) : (
               <table className="data">
                 <thead>

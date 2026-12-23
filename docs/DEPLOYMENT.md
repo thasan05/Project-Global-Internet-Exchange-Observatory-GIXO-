@@ -62,7 +62,7 @@ Free tiers are enough to start. Storage grows mainly with 5-minute samples; thos
    - `PEERINGDB_API_KEY` (optional, recommended)
    - `ISOC_PULSE_API_TOKEN` (optional)
 2. Actions → **Scheduled ingestion** → Run workflow → job `directory`, then `history`, then `traffic`. This seeds the database (directory takes a few minutes; PeeringDB is rate-limited).
-3. From then on it runs by itself: traffic every 15 minutes, directory + history daily at 02:23 UTC.
+3. From then on it runs by itself: traffic on a 15-minute schedule (GitHub delays and drops many of these; expect about 4 runs a day), directory + history daily at 02:23 UTC.
 
 Scheduled workflows only run from the **default branch**, so merge `gixo-build` into `main` first. GitHub runs schedules on a best-effort basis (a few minutes late is normal) and pauses them after 60 days without repository activity.
 

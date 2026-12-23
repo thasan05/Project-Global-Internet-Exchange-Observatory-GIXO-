@@ -88,6 +88,9 @@ function parseList<T>(res: HttpResponse, schema: z.ZodType<T>, label: string): T
   return out;
 }
 
+/** PeeringDB keeps sample records such as "PeeringDB Example IX" (Example Town, Antarctica) in its live data. They are not real. */
+export const isPdbExample = (name: string) => /^peeringdb example\b/i.test(name.trim());
+
 export class PeeringDbAdapter implements SourceAdapter<PdbRaw, PdbNormalized> {
   readonly provider = "peeringdb" as const;
   readonly settings = {
@@ -160,7 +163,7 @@ export class PeeringDbAdapter implements SourceAdapter<PdbRaw, PdbNormalized> {
       arr.push(f);
       facsByIx.set(l.ix_id, arr);
     }
-    const exchanges = raw.ix.map((x) => {
+    const exchanges = raw.ix.filter((x) => !isPdbExample(x.name)).map((x) => {
       const facs = facsByIx.get(x.id) ?? [];
       // Centroid of facilities that are in the exchange's own city (avoids remote-peering facilities skewing the point).
       const local = facs.filter((f) => f.latitude != null && f.longitude != null && (!x.city || (f.city ?? "").toLowerCase() === x.city.toLowerCase()));

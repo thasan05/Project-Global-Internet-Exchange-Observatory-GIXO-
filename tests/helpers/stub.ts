@@ -28,6 +28,8 @@ function routes(url: string, shiftSeconds: number): { status: number; body: unkn
         { id: 48, org_id: 3, name: "INEX LAN1", aka: "", name_long: "Internet Neutral Exchange Association", city: "Dublin", country: "IE", region_continent: "Europe", website: "https://www.inex.ie", url_stats: "https://www.inex.ie/ixp/statistics/ixp", net_count: 100, status: "ok" },
         { id: 31, org_id: 4, name: "DE-CIX Frankfurt", aka: "", name_long: "DE-CIX Frankfurt", city: "Frankfurt", country: "DE", region_continent: "Europe", website: "https://www.de-cix.net", url_stats: "", net_count: 1000, status: "ok" },
         { id: 900, org_id: 5, name: "Exchange7", aka: "", name_long: "", city: "Somewhere", country: "US", region_continent: "North America", website: "", url_stats: "https://ixp.exchange7.net/grapher/infrastructure?id=1&type=png&period=day", net_count: 3, status: "ok" },
+        // PeeringDB's own sample record, published in its live data. It must never become an exchange.
+        { id: 4095, org_id: 6, name: "PeeringDB Example IX", aka: "", name_long: "", city: "Example Town", country: "AQ", region_continent: "Antarctica", website: "", url_stats: "", net_count: 0, status: "ok" },
       ] } };
     if (ep === "fac") return { status: 200, body: { data: [{ id: 10, name: "Fac Dublin", city: "Dublin", country: "IE", latitude: 53.34, longitude: -6.26 }] } };
     if (ep === "ixfac") return { status: 200, body: { data: [{ ix_id: 48, fac_id: 10 }] } };
