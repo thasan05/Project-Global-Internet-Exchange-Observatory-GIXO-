@@ -54,6 +54,10 @@ Manual ingestion jobs:
 
 A run marked *cancelled* was replaced by a newer push. A job marked *partial* finished, but a few individual feeds refused or timed out; those are listed on the site's Data Sources page.
 
+### Weekly report
+
+The **Weekly report** workflow ([`weekly-report.yml`](.github/workflows/weekly-report.yml)) runs every Monday and stores a "what changed" report for the week before: new and delisted exchanges, membership changes, traffic records and sources that went stale. It appears at `/reports`, and every sentence links to the stored records it was computed from. No AI is needed. If `ANTHROPIC_API_KEY` is set, Claude may reword the sentences; the server checks each one against the facts, and a person has to approve the result before visitors see it. See [Methodology, section 10](docs/METHODOLOGY.md).
+
 ### Branches
 
 | Branch | Purpose |
@@ -87,7 +91,7 @@ A run marked *cancelled* was replaced by a newer push. A job marked *partial* fi
 - **Ingests real measurements** every 15 minutes and history (week, month, year) daily, in bits/s, UTC, with source attribution and measurement type.
 - **Classifies every exchange** as LIVE, RECENT, HISTORICAL, METADATA ONLY, UNAVAILABLE or UNKNOWN, by the age of its newest real sample. A responding API alone never makes an exchange LIVE.
 - **Tracks source health:** response time, HTTP status, errors, circuit breakers, raw responses and logs per endpoint.
-- **Dashboard:** overview, world map, exchange directory and profiles, traffic analytics (1 h to 1 y), autonomous systems, data sources, research with CSV export, system health and methodology.
+- **Dashboard:** overview, world map, exchange directory and profiles, traffic analytics (1 h to 1 y), autonomous systems, data sources, research with CSV export, weekly reports, system health and methodology.
 
 ## Verified status
 
@@ -130,6 +134,7 @@ npm run dev
 | `npm run ingest -- --job directory\|traffic\|history\|all` | Run one ingestion job |
 | `npm run worker` | Long-running worker |
 | `npm run verify:data` | Data invariants report |
+| `npm run report:weekly` | Generate the weekly "what changed" report |
 | `npm run fixtures:record` | Record real provider responses as fixtures |
 
 ## Documentation
